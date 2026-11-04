@@ -241,3 +241,11 @@
         radial-gradient(50rem 40rem at 70% 100%, #fde9f3, transparent 60%);
     background-attachment: fixed;
 }
+
+/* halaman publik selalu tampil terang: kunci bahan kaca ke versi terang walau sistem dalam mode gelap */
+@utility tema-terang {
+    --kaca: rgba(255, 255, 255, 0.62);
+    --kaca-padat: rgba(255, 255, 255, 0.86);
+    --kaca-tepi: rgba(255, 255, 255, 0.8);
+    --kaca-bayang: 0 10px 30px rgba(37, 99, 235, 0.08), 0 1px 2px rgba(11, 31, 58, 0.04);
+}

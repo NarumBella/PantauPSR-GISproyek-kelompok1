@@ -54,7 +54,7 @@ export default function Welcome({ statistik, contoh }: Props) {
                 .lp-apung { animation: lp-apung 6s ease-in-out infinite; }
                 @media (prefers-reduced-motion: reduce) { .lp-apung { animation: none; } }
             `}</style>
-            <div className="latar-terang text-malam min-h-screen overflow-x-clip [color-scheme:light]">
+            <div className="latar-terang tema-terang text-malam min-h-screen overflow-x-clip [color-scheme:light]">
                 {/* kepala */}
                 <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-5 sm:px-6">
                     <Link href={route('home')} className="flex items-center gap-2.5">
