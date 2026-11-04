@@ -1,0 +1,23 @@
+# Basis data PostgreSQL + PostGIS untuk Pantau PSR.
+# Kredensial dibaca dari .env (DB_DATABASE, DB_USERNAME, DB_PASSWORD).
+# Jalankan: docker compose up -d
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: pantaupsr-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - pantaupsr-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_DATABASE}"]
+      interval: 5s
+      retries: 20
+
+volumes:
+  pantaupsr-data:

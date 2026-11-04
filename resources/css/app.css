@@ -1,0 +1,243 @@
+@import 'tailwindcss';
+
+@plugin 'tailwindcss-animate';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+    /*
+     * Palet "Langit" Pantau PSR: biru malam untuk teks, kobalt untuk aksi, latar gradasi langit-lavender
+     * dengan panel kaca. Warna status (sesuai, perlu dicek, tidak sesuai) sengaja tetap hijau-kuning-merah.
+     */
+    --color-malam: #0b1f3a;
+    --color-malam-2: #13294b;
+    --color-kobalt: #2563eb;
+    --color-kobalt-tua: #1d4fd1;
+    --color-langit: #dce8ff;
+    --color-langit-muda: #eef4ff;
+    --color-lavender: #ece8ff;
+    --color-abu: #5b6b85;
+    --color-sesuai: #1f9d55;
+    --color-dicek: #e0a100;
+    --color-tidak: #e5484d;
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar-background);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+:root {
+    --background: #eef3fc;
+    --foreground: #0b1f3a;
+    --card: rgba(255, 255, 255, 0.62);
+    --card-foreground: #0b1f3a;
+    --popover: #ffffff;
+    --popover-foreground: #0b1f3a;
+    --primary: #2563eb;
+    --primary-foreground: #ffffff;
+    --secondary: #e3ecfb;
+    --secondary-foreground: #0b1f3a;
+    --muted: #e8eef9;
+    --muted-foreground: #5b6b85;
+    --accent: #e3ecfb;
+    --accent-foreground: #0b1f3a;
+    --destructive: #e5484d;
+    --destructive-foreground: #ffffff;
+    --border: #d6e0f0;
+    --input: #cbd7ea;
+    --ring: #2563eb;
+    --chart-1: #2563eb;
+    --chart-2: #1f9d55;
+    --chart-3: #e0a100;
+    --chart-4: #e5484d;
+    --chart-5: #8b5cf6;
+    --radius: 0.875rem;
+    --sidebar-background: rgba(255, 255, 255, 0.55);
+    --sidebar-foreground: #33415c;
+    --sidebar-primary: #0b1f3a;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #ffffff;
+    --sidebar-accent-foreground: #0b1f3a;
+    --sidebar-border: rgba(255, 255, 255, 0.75);
+    --sidebar-ring: #2563eb;
+
+    /* warna status data (lolos uji buta warna terhadap permukaan kaca terang) */
+    --status-ok: #1a9a72;
+    --status-cek: #e0a100;
+    --status-tidak: #e5484d;
+    --data-1: #2563eb;
+
+    /* bahan kaca dan latar */
+    --kaca: rgba(255, 255, 255, 0.62);
+    --kaca-padat: rgba(255, 255, 255, 0.86);
+    --kaca-tepi: rgba(255, 255, 255, 0.8);
+    --kaca-bayang: 0 10px 30px rgba(37, 99, 235, 0.08), 0 1px 2px rgba(11, 31, 58, 0.04);
+    --latar-1: #c9dcff;
+    --latar-2: #ece6ff;
+    --latar-3: #fde9f3;
+}
+
+.dark {
+    --background: #081326;
+    --foreground: #e6edf8;
+    --card: rgba(18, 34, 64, 0.55);
+    --card-foreground: #e6edf8;
+    --popover: #0f1d36;
+    --popover-foreground: #e6edf8;
+    --primary: #5b8dff;
+    --primary-foreground: #ffffff;
+    --secondary: #14254a;
+    --secondary-foreground: #e6edf8;
+    --muted: #12213f;
+    --muted-foreground: #93a3bf;
+    --accent: #1a2d57;
+    --accent-foreground: #dce8ff;
+    --destructive: #f0566b;
+    --destructive-foreground: #ffffff;
+    --border: #1e3157;
+    --input: #243961;
+    --ring: #5b8dff;
+    --chart-1: #5b8dff;
+    --chart-2: #3ccf7f;
+    --chart-3: #f2bd3a;
+    --chart-4: #f0566b;
+    --chart-5: #a78bfa;
+    --sidebar-background: rgba(12, 26, 50, 0.6);
+    --sidebar-foreground: #c4d0e4;
+    --sidebar-primary: #5b8dff;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: rgba(255, 255, 255, 0.09);
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: rgba(255, 255, 255, 0.07);
+    --sidebar-ring: #5b8dff;
+
+    /* versi gelap: tiap langkah divalidasi ulang terhadap permukaan #14243f */
+    --status-ok: #22a37a;
+    --status-cek: #c4870e;
+    --status-tidak: #e55a77;
+    --data-1: #5b8dff;
+
+    --kaca: rgba(18, 34, 64, 0.55);
+    --kaca-padat: rgba(15, 29, 54, 0.85);
+    --kaca-tepi: rgba(255, 255, 255, 0.08);
+    --kaca-bayang: 0 10px 30px rgba(0, 0, 0, 0.25);
+    --latar-1: #12306b;
+    --latar-2: #2a1f5c;
+    --latar-3: #0c2a4a;
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+@layer base {
+    body {
+        background-image:
+            radial-gradient(60rem 40rem at 0% 0%, var(--latar-1), transparent 60%),
+            radial-gradient(50rem 40rem at 100% 15%, var(--latar-2), transparent 60%),
+            radial-gradient(50rem 40rem at 70% 100%, var(--latar-3), transparent 60%);
+        background-attachment: fixed;
+    }
+}
+
+/* panel kaca: dipakai untuk kartu, sidebar, dan panel di atas peta */
+@utility kaca {
+    background: var(--kaca);
+    border: 1px solid var(--kaca-tepi);
+    box-shadow: var(--kaca-bayang);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* versi lebih padat untuk tabel dan teks panjang agar tetap mudah dibaca */
+@utility kaca-padat {
+    background: var(--kaca-padat);
+    border: 1px solid var(--kaca-tepi);
+    box-shadow: var(--kaca-bayang);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+/* latar gradasi langit versi terang, untuk halaman publik yang selalu tampil terang */
+@utility latar-terang {
+    background-color: #eef3fc;
+    background-image:
+        radial-gradient(60rem 40rem at 0% 0%, #c9dcff, transparent 60%),
+        radial-gradient(50rem 40rem at 100% 15%, #ece6ff, transparent 60%),
+        radial-gradient(50rem 40rem at 70% 100%, #fde9f3, transparent 60%);
+    background-attachment: fixed;
+}

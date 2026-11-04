@@ -1,0 +1,430 @@
+import GrafikDeret from '@/components/grafik-deret';
+import { LencanaHasil, LencanaLaporan } from '@/components/lencana';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import AppLayout from '@/layouts/app-layout';
+import { angka, bulanTahun, HASIL, STATUS_CITRA } from '@/lib/status';
+import { cn } from '@/lib/utils';
+import type { BreadcrumbItem, DeretWaktu, HasilVerifikasi, Kebun, Laporan, SharedData, StatusCitra } from '@/types';
+import { Head, Link, usePage } from '@inertiajs/react';
+import type { Feature, FeatureCollection, Polygon } from 'geojson';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+import { ArrowLeft, Crosshair, Droplets, FilePlus2, Search, TreePine, X } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Circle, CircleMarker, GeoJSON, LayersControl, MapContainer, TileLayer, Tooltip, useMap, useMapEvents } from 'react-leaflet';
+
+interface PropKebun {
+    id: number;
+    kode: string;
+    pemilik: string;
+    kecamatan: string;
+    koperasi: string;
+    luas_ha: number;
+    tahap_klaim: string | null;
+    status_citra: StatusCitra | null;
+    hasil_verifikasi: HasilVerifikasi | null;
+    di_kawasan_hutan: boolean;
+    di_buffer_sungai: boolean;
+    lat: number;
+    lng: number;
+}
+
+type FiturKebun = Feature<Polygon, PropKebun>;
+
+interface Props {
+    kebun: FeatureCollection<Polygon, PropKebun>;
+    lapisan: Record<'kabupaten' | 'hutan' | 'sungai' | 'buffer_sungai', FeatureCollection>;
+    pilih: number | null;
+}
+
+interface Detail {
+    kebun: Kebun;
+    deret: DeretWaktu[];
+    laporan: Laporan[];
+}
+
+interface HasilRadius {
+    jumlah: number;
+    total_luas_ha: number;
+    kebun: { id: number; kode: string; pemilik: string; luas_ha: number; hasil_verifikasi: HasilVerifikasi; jarak_m: number }[];
+}
+
+const breadcrumbs: BreadcrumbItem[] = [{ title: 'Peta Kebun', href: '/peta' }];
+const PUSAT: [number, number] = [0.36, 101.1];
+
+/** Terbang ke kebun yang dipilih. */
+function FokusKebun({ fitur }: { fitur: FiturKebun | undefined }) {
+    const map = useMap();
+    useEffect(() => {
+        if (!fitur) return;
+        const t = setTimeout(() => map.flyToBounds(L.geoJSON(fitur).getBounds(), { maxZoom: 17, duration: 0.8 }), 100);
+        return () => clearTimeout(t);
+    }, [fitur, map]);
+    return null;
+}
+
+function PantauPeta({ onZoom, onKlik, awal }: { onZoom: (z: number) => void; onKlik: (ll: L.LatLng) => void; awal: FeatureCollection }) {
+    const map = useMapEvents({ zoomend: (e) => onZoom(e.target.getZoom()), click: (e) => onKlik(e.latlng) });
+    // ukuran kontainer baru final setelah tata letak selesai; hitung ulang lalu tampilkan semua kebun
+    useEffect(() => {
+        const t = setTimeout(() => {
+            map.invalidateSize();
+            if (awal.features.length) map.fitBounds(L.geoJSON(awal).getBounds(), { padding: [30, 30] });
+        }, 50);
+        return () => clearTimeout(t);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [map]); // hanya sekali saat peta dibuat
+    return null;
+}
+
+export default function Peta({ kebun, lapisan, pilih }: Props) {
+    const { auth } = usePage<SharedData>().props;
+    const [dipilih, setDipilih] = useState<number | null>(pilih);
+    const [detail, setDetail] = useState<Detail | null>(null);
+    const [memuat, setMemuat] = useState(false);
+    const [filterHasil, setFilterHasil] = useState<HasilVerifikasi | 'semua'>('semua');
+    const [cari, setCari] = useState('');
+    const [zoom, setZoom] = useState(10);
+    const [modeRadius, setModeRadius] = useState(false);
+    const [radiusKm, setRadiusKm] = useState(5);
+    const [titikRadius, setTitikRadius] = useState<L.LatLng | null>(null);
+    const [hasilRadius, setHasilRadius] = useState<HasilRadius | null>(null);
+
+    const terlihat = useMemo(() => {
+        const q = cari.trim().toLowerCase();
+        return kebun.features.filter((f) => {
+            const p = f.properties;
+            if (filterHasil !== 'semua' && p.hasil_verifikasi !== filterHasil) return false;
+            return !q || [p.kode, p.pemilik, p.kecamatan, p.koperasi].some((s) => s.toLowerCase().includes(q));
+        });
+    }, [kebun, filterHasil, cari]);
+
+    const fiturDipilih = kebun.features.find((f) => f.properties.id === dipilih);
+    const jumlah = useMemo(() => {
+        const c: Record<string, number> = { ok: 0, cek: 0, bad: 0 };
+        kebun.features.forEach((f) => f.properties.hasil_verifikasi && c[f.properties.hasil_verifikasi]++);
+        return c;
+    }, [kebun]);
+
+    useEffect(() => {
+        if (!dipilih) return setDetail(null);
+        setMemuat(true);
+        fetch(route('kebun.show', dipilih), { headers: { Accept: 'application/json' } })
+            .then((r) => r.json())
+            .then(setDetail)
+            .finally(() => setMemuat(false));
+    }, [dipilih]);
+
+    const klikPeta = (ll: L.LatLng) => {
+        if (!modeRadius) return;
+        setTitikRadius(ll);
+        fetch(route('peta.sekitar', { lat: ll.lat.toFixed(6), lng: ll.lng.toFixed(6), radius_km: radiusKm }), { headers: { Accept: 'application/json' } })
+            .then((r) => r.json())
+            .then(setHasilRadius);
+    };
+
+    const gaya = (f?: Feature) => {
+        const p = f?.properties as PropKebun;
+        const warna = p.hasil_verifikasi ? HASIL[p.hasil_verifikasi].warna : '#666';
+        const aktif = p.id === dipilih;
+        return { color: aktif ? '#0b1f3a' : warna, weight: aktif ? 3 : 2, fillColor: warna, fillOpacity: 0.35 };
+    };
+
+    return (
+        <AppLayout breadcrumbs={breadcrumbs}>
+            <Head title="Peta Kebun" />
+            {/* peta penuh dengan panel kaca melayang di kanan (desktop); di HP panel turun ke bawah peta */}
+            <div className="relative flex flex-col gap-3 px-3 pb-3 lg:block lg:h-[calc(100svh-4rem)] lg:flex-none">
+                <div className={cn('kaca relative h-[60vh] overflow-hidden rounded-2xl p-0 lg:h-full', modeRadius && '[&_.leaflet-container]:cursor-crosshair')}>
+                    <MapContainer center={PUSAT} zoom={10} className="h-full w-full" preferCanvas={false}>
+                        <PantauPeta onZoom={setZoom} onKlik={klikPeta} awal={pilih ? { type: 'FeatureCollection', features: [] } : kebun} />
+                        <FokusKebun fitur={fiturDipilih} />
+                        <LayersControl position="topleft">
+                            <LayersControl.BaseLayer checked name="OpenStreetMap">
+                                <TileLayer attribution="&copy; OpenStreetMap" url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" maxZoom={19} />
+                            </LayersControl.BaseLayer>
+                            <LayersControl.BaseLayer name="Citra satelit (Esri)">
+                                <TileLayer
+                                    attribution="Tiles &copy; Esri"
+                                    url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+                                    maxZoom={19}
+                                />
+                            </LayersControl.BaseLayer>
+                            <LayersControl.Overlay checked name="Batas kabupaten (BPS)">
+                                <GeoJSON
+                                    data={lapisan.kabupaten}
+                                    style={(f) => ({
+                                        color: '#0b1f3a',
+                                        weight: f?.properties.nama === 'Kampar' ? 2.5 : 1,
+                                        dashArray: f?.properties.nama === 'Kampar' ? undefined : '4 4',
+                                        fillOpacity: 0,
+                                    })}
+                                    onEachFeature={(f, l) => l.bindTooltip(f.properties.nama, { sticky: true })}
+                                    interactive={false}
+                                />
+                            </LayersControl.Overlay>
+                            <LayersControl.Overlay checked name="Kawasan hutan (contoh)">
+                                <GeoJSON data={lapisan.hutan} style={{ color: '#2e7d32', weight: 1.5, dashArray: '6 4', fillColor: '#2e7d32', fillOpacity: 0.15 }} />
+                            </LayersControl.Overlay>
+                            <LayersControl.Overlay checked name="Sungai dan buffer 100 m">
+                                <GeoJSON
+                                    data={{ type: 'FeatureCollection', features: [...lapisan.buffer_sungai.features, ...lapisan.sungai.features] } as FeatureCollection}
+                                    style={(f) =>
+                                        f?.geometry.type === 'LineString'
+                                            ? { color: '#1565c0', weight: 3 }
+                                            : { color: '#1565c0', weight: 1, dashArray: '3 3', fillColor: '#64b5f6', fillOpacity: 0.2 }
+                                    }
+                                />
+                            </LayersControl.Overlay>
+                        </LayersControl>
+
+                        <GeoJSON
+                            key={terlihat.map((f) => f.properties.id).join(',') + ':' + dipilih}
+                            data={{ type: 'FeatureCollection', features: terlihat } as FeatureCollection}
+                            style={gaya}
+                            onEachFeature={(f, l) => {
+                                l.bindTooltip(`${f.properties.kode} · ${f.properties.pemilik}`);
+                                l.on('click', (e) => {
+                                    L.DomEvent.stopPropagation(e);
+                                    setDipilih(f.properties.id);
+                                });
+                            }}
+                        />
+                        {/* poligon 2 ha terlalu kecil pada zoom kabupaten, jadi tampilkan titik pusatnya */}
+                        {zoom < 14 &&
+                            terlihat.map((f) => {
+                                const p = f.properties;
+                                const warna = p.hasil_verifikasi ? HASIL[p.hasil_verifikasi].warna : '#666';
+                                return (
+                                    <CircleMarker
+                                        key={p.id}
+                                        center={[p.lat, p.lng]}
+                                        radius={p.id === dipilih ? 9 : 6}
+                                        pathOptions={{ color: p.id === dipilih ? '#0b1f3a' : '#fff', weight: 2, fillColor: warna, fillOpacity: 1 }}
+                                        eventHandlers={{
+                                            click: (e) => {
+                                                L.DomEvent.stopPropagation(e);
+                                                setDipilih(p.id);
+                                            },
+                                        }}
+                                    >
+                                        <Tooltip>
+                                            {p.kode} · {p.pemilik}
+                                        </Tooltip>
+                                    </CircleMarker>
+                                );
+                            })}
+                        {modeRadius && titikRadius && (
+                            <Circle center={titikRadius} radius={radiusKm * 1000} pathOptions={{ color: '#0b1f3a', weight: 1.5, fillOpacity: 0.06 }} />
+                        )}
+                    </MapContainer>
+
+                    <div className="kaca absolute bottom-6 left-3 z-[1000] rounded-xl px-3 py-2 text-xs">
+                        <div className="mb-1 font-semibold">Hasil cek citra</div>
+                        {(Object.keys(HASIL) as HasilVerifikasi[]).map((h) => (
+                            <div key={h} className="flex items-center gap-2">
+                                <span className="size-3 rounded-sm" style={{ background: HASIL[h].warna }} />
+                                {HASIL[h].label} ({jumlah[h]})
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                <aside className="kaca-padat z-[1000] flex flex-col overflow-y-auto rounded-2xl lg:absolute lg:top-3 lg:right-6 lg:bottom-6 lg:w-[420px]">
+                    {dipilih ? (
+                        <PanelDetail detail={detail} memuat={memuat} bisaLapor={auth.user.peran === 'koperasi'} onTutup={() => setDipilih(null)} />
+                    ) : (
+                        <div className="flex flex-col gap-3 p-4">
+                            <div className="relative">
+                                <Search className="text-muted-foreground absolute top-2.5 left-2.5 size-4" />
+                                <Input value={cari} onChange={(e) => setCari(e.target.value)} placeholder="Cari kode, pemilik, kecamatan, koperasi" className="pl-8" />
+                            </div>
+                            <div className="flex flex-wrap gap-1.5">
+                                {(['semua', 'ok', 'cek', 'bad'] as const).map((h) => (
+                                    <Button key={h} size="sm" variant={filterHasil === h ? 'default' : 'outline'} onClick={() => setFilterHasil(h)}>
+                                        {h === 'semua' ? `Semua (${kebun.features.length})` : `${HASIL[h].label} (${jumlah[h]})`}
+                                    </Button>
+                                ))}
+                            </div>
+
+                            <div className="rounded-xl border bg-[rgb(255_255_255/0.5)] p-3 dark:bg-[rgb(255_255_255/0.04)]">
+                                <div className="flex items-center justify-between gap-2">
+                                    <div className="flex items-center gap-2 text-sm font-medium">
+                                        <Crosshair className="text-tidak size-4" /> Kueri radius (ST_DWithin)
+                                    </div>
+                                    <Button
+                                        size="sm"
+                                        variant={modeRadius ? 'default' : 'outline'}
+                                        onClick={() => {
+                                            setModeRadius(!modeRadius);
+                                            setTitikRadius(null);
+                                            setHasilRadius(null);
+                                        }}
+                                    >
+                                        {modeRadius ? 'Matikan' : 'Aktifkan'}
+                                    </Button>
+                                </div>
+                                {modeRadius && (
+                                    <div className="mt-3 space-y-2 text-sm">
+                                        <label className="flex items-center gap-2">
+                                            Radius
+                                            <Input
+                                                type="number"
+                                                min={0.5}
+                                                max={50}
+                                                step={0.5}
+                                                value={radiusKm}
+                                                onChange={(e) => setRadiusKm(Number(e.target.value))}
+                                                className="h-8 w-20"
+                                            />
+                                            km, lalu klik peta.
+                                        </label>
+                                        {hasilRadius && (
+                                            <div>
+                                                <p className="font-medium">
+                                                    {hasilRadius.jumlah} kebun, total {angka(hasilRadius.total_luas_ha)} ha
+                                                </p>
+                                                <ul className="mt-1 divide-y">
+                                                    {hasilRadius.kebun.map((k) => (
+                                                        <li key={k.id} className="flex items-center justify-between py-1">
+                                                            <button className="text-left hover:underline" onClick={() => setDipilih(k.id)}>
+                                                                {k.kode} · {k.pemilik}
+                                                            </button>
+                                                            <span className="text-muted-foreground text-xs">{angka(k.jarak_m / 1000, 1)} km</span>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
+
+                            <ul className="divide-y overflow-hidden rounded-xl border bg-[rgb(255_255_255/0.5)] dark:bg-[rgb(255_255_255/0.04)]">
+                                {terlihat.map(({ properties: p }) => (
+                                    <li key={p.id}>
+                                        <button onClick={() => setDipilih(p.id)} className="flex w-full flex-col gap-0.5 px-3 py-2 text-left hover:bg-[rgb(37_99_235/0.07)]">
+                                            <div className="flex items-center justify-between gap-2">
+                                                <span className="font-medium">
+                                                    {p.kode} · {p.pemilik}
+                                                </span>
+                                                <LencanaHasil hasil={p.hasil_verifikasi} />
+                                            </div>
+                                            <span className="text-muted-foreground text-xs">
+                                                {p.kecamatan} · {p.koperasi} · {angka(p.luas_ha)} ha · klaim {p.tahap_klaim}
+                                            </span>
+                                        </button>
+                                    </li>
+                                ))}
+                                {!terlihat.length && <li className="text-muted-foreground p-4 text-sm">Tidak ada kebun yang cocok.</li>}
+                            </ul>
+                        </div>
+                    )}
+                </aside>
+            </div>
+        </AppLayout>
+    );
+}
+
+function PanelDetail({ detail, memuat, bisaLapor, onTutup }: { detail: Detail | null; memuat: boolean; bisaLapor: boolean; onTutup: () => void }) {
+    if (memuat || !detail) return <div className="text-muted-foreground p-4 text-sm">Memuat data kebun...</div>;
+    const { kebun: k, deret, laporan } = detail;
+    const hasil = k.hasil_verifikasi;
+
+    return (
+        <div className="flex flex-col gap-4 p-4">
+            <div className="flex items-start justify-between gap-2">
+                <div>
+                    <button onClick={onTutup} className="text-muted-foreground mb-1 flex items-center gap-1 text-xs hover:underline">
+                        <ArrowLeft className="size-3" /> Daftar kebun
+                    </button>
+                    <h2 className="font-display text-xl font-semibold tracking-tight">
+                        {k.kode} · {k.pemilik}
+                    </h2>
+                    <p className="text-muted-foreground text-sm">
+                        {k.kecamatan}, Kampar · {k.koperasi?.nama}
+                    </p>
+                </div>
+                <button onClick={onTutup} aria-label="Tutup">
+                    <X className="size-4" />
+                </button>
+            </div>
+
+            <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
+                <div>
+                    <dt className="text-muted-foreground text-xs">Luas (PostGIS)</dt>
+                    <dd className="font-medium">{angka(k.luas_ha)} ha</dd>
+                </div>
+                <div>
+                    <dt className="text-muted-foreground text-xs">Tahap yang diklaim</dt>
+                    <dd className="font-medium">
+                        {k.tahap_klaim} ({bulanTahun(k.tanggal_klaim)})
+                    </dd>
+                </div>
+                <div>
+                    <dt className="text-muted-foreground text-xs">Status dari citra</dt>
+                    <dd className="font-medium">{k.status_citra ? STATUS_CITRA[k.status_citra] : '-'}</dd>
+                </div>
+                <div>
+                    <dt className="text-muted-foreground text-xs">Bulan tumbang</dt>
+                    <dd className="font-medium">{bulanTahun(k.bulan_tumbang)}</dd>
+                </div>
+            </dl>
+
+            {hasil && (
+                <div className="rounded-r-xl border-l-4 bg-[rgb(255_255_255/0.55)] px-3 py-2 dark:bg-[rgb(255_255_255/0.05)]" style={{ borderColor: HASIL[hasil].warna }}>
+                    <div className="mb-1">
+                        <LencanaHasil hasil={hasil} />
+                    </div>
+                    <p className="text-sm">{k.alasan_verifikasi}</p>
+                    {k.sumber_deteksi && <p className="text-muted-foreground mt-1 text-xs">Sumber deteksi: {k.sumber_deteksi}</p>}
+                </div>
+            )}
+
+            <div>
+                <h3 className="mb-1 text-sm font-semibold">Deret waktu Jan 2022 sampai Sep 2026</h3>
+                <GrafikDeret deret={deret} bulanTumbang={k.bulan_tumbang} />
+                <p className="text-muted-foreground mt-1 text-xs">Garis NDVI yang putus berarti citra optik bulan itu tertutup awan; radar VH tetap terbaca.</p>
+            </div>
+
+            <div className="space-y-1.5 text-sm">
+                <h3 className="font-semibold">Analisis spasial</h3>
+                <p className="flex items-start gap-2">
+                    <TreePine className={cn('mt-0.5 size-4 shrink-0', k.di_kawasan_hutan ? 'text-red-600' : 'text-emerald-600')} />
+                    {k.di_kawasan_hutan ? 'Poligon beririsan dengan kawasan hutan. Perlu klarifikasi status lahan.' : 'Tidak beririsan dengan kawasan hutan.'}
+                </p>
+                <p className="flex items-start gap-2">
+                    <Droplets className={cn('mt-0.5 size-4 shrink-0', k.di_buffer_sungai ? 'text-amber-600' : 'text-emerald-600')} />
+                    {k.di_buffer_sungai
+                        ? `Berada dalam buffer 100 m sungai (jarak ${k.jarak_sungai_m} m). Penanaman di sempadan sungai tidak dianjurkan.`
+                        : `Jarak ke sungai terdekat ${angka((k.jarak_sungai_m ?? 0) / 1000, 1)} km, di luar buffer 100 m.`}
+                </p>
+            </div>
+
+            <div>
+                <div className="mb-1 flex items-center justify-between">
+                    <h3 className="text-sm font-semibold">Riwayat laporan</h3>
+                    {bisaLapor && (
+                        <Button size="sm" variant="outline" asChild>
+                            <Link href={route('laporan.create', { kebun: k.id })}>
+                                <FilePlus2 className="size-4" /> Ajukan
+                            </Link>
+                        </Button>
+                    )}
+                </div>
+                <ul className="divide-y overflow-hidden rounded-xl border bg-[rgb(255_255_255/0.5)] text-sm dark:bg-[rgb(255_255_255/0.04)]">
+                    {laporan.map((l) => (
+                        <li key={l.id} className="flex items-center justify-between gap-2 px-3 py-2">
+                            <span>
+                                {l.tahap} · {bulanTahun(l.bulan_selesai)}
+                            </span>
+                            <LencanaLaporan status={l.status} />
+                        </li>
+                    ))}
+                    {!laporan.length && <li className="text-muted-foreground px-3 py-2">Belum ada laporan.</li>}
+                </ul>
+            </div>
+        </div>
+    );
+}
