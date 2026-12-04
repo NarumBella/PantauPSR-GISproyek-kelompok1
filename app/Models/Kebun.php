@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Kebun peserta PSR. Kolom geom (PostGIS) tidak diambil lewat Eloquent biasa;
+ * Kebun sawit rakyat yang dipantau (calon atau peserta PSR). Kolom geom (PostGIS) tidak diambil lewat Eloquent biasa;
  * pakai scope denganGeoJson() agar poligon dikirim sebagai GeoJSON.
  */
 class Kebun extends Model
@@ -24,6 +24,7 @@ class Kebun extends Model
         'di_kawasan_hutan' => 'boolean',
         'di_buffer_sungai' => 'boolean',
         'luas_ha' => 'float',
+        'tahun_tanam' => 'integer',
     ];
 
     public function koperasi(): BelongsTo

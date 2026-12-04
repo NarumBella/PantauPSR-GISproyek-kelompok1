@@ -23,8 +23,9 @@ class DashboardController extends Controller
                 'total_luas_ha' => round($kebun->sum('luas_ha'), 2),
                 'laporan_menunggu' => (clone $laporan)->where('status', 'diajukan')->count(),
                 'perlu_perhatian' => $kebun->whereIn('hasil_verifikasi', ['bad', 'cek'])->count(),
+                'belum_dilaporkan' => $kebun->whereNull('tahap_klaim')->count(),
             ],
-            'per_hasil' => $kebun->countBy('hasil_verifikasi'),
+            'per_hasil' => $kebun->whereNotNull('hasil_verifikasi')->countBy('hasil_verifikasi'),
             'per_status' => $kebun->countBy('status_citra'),
             'per_koperasi' => $kebun->groupBy('koperasi.nama')->map(fn ($g, $nama) => [
                 'koperasi' => $nama,

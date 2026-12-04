@@ -59,7 +59,11 @@ export interface Kebun {
     koperasi?: { id: number; nama: string };
     pemilik: string;
     kecamatan: string;
+    desa: string | null;
     luas_ha: number;
+    tahun_tanam: number | null;
+    kondisi_survei: string | null;
+    sumber_data: string | null;
     tahap_klaim: string | null;
     tanggal_klaim: string | null;
     ada_foto: boolean;

@@ -44,8 +44,8 @@ export default function DataKebun({ kebun }: { kebun: Kebun[] }) {
                                     <td className="px-3 py-2 whitespace-nowrap">{k.koperasi?.nama}</td>
                                     <td className="px-3 py-2 text-right">{angka(k.luas_ha)}</td>
                                     <td className="px-3 py-2 whitespace-nowrap">
-                                        {k.tahap_klaim}
-                                        <span className="text-muted-foreground block text-xs">{bulanTahun(k.tanggal_klaim)}</span>
+                                        {k.tahap_klaim ?? <span className="text-muted-foreground">Belum ada</span>}
+                                        {k.tahap_klaim && <span className="text-muted-foreground block text-xs">{bulanTahun(k.tanggal_klaim)}</span>}
                                     </td>
                                     <td className="px-3 py-2 whitespace-nowrap">{k.status_citra ? STATUS_CITRA[k.status_citra] : '-'}</td>
                                     <td className="px-3 py-2">

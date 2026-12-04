@@ -2,7 +2,7 @@
 
 WebGIS pemantauan Peremajaan Sawit Rakyat (PSR) di Kabupaten Kampar, Riau. Proyek UAS mata kuliah Sistem Informasi Geografis, Kelompok 1, Politeknik Caltex Riau.
 
-Sistem membandingkan tahap peremajaan yang dilaporkan koperasi dengan deret waktu citra satelit (NDVI Sentinel-2 dan VH Sentinel-1), lalu menampilkan hasilnya di peta untuk petugas verifikasi. Pada tahap progres ini data kebun dan citra masih **data dummy**.
+Sistem membandingkan tahap peremajaan yang dilaporkan koperasi dengan deret waktu citra satelit (NDVI Sentinel-2 dan VH Sentinel-1), lalu menampilkan hasilnya di peta untuk petugas verifikasi. Data kebun, citra, survei, dan sungai sudah **data asli** (lihat [Sumber data](#sumber-data)); koperasi, akun, dan kawasan hutan masih contoh karena data peserta PSR dari Disbunnakkeswan Kampar belum tersedia.
 
 **Teknologi:** Laravel 12 (PHP), React 19 + TypeScript + Inertia.js, Tailwind CSS, Leaflet, PostgreSQL 16 + PostGIS 3.4 (lewat Docker).
 
@@ -72,7 +72,7 @@ composer install
 npm install
 ```
 
-### 6. Siapkan aplikasi dan data dummy
+### 6. Siapkan aplikasi dan data
 
 ```bash
 php artisan key:generate
@@ -80,7 +80,12 @@ php artisan migrate:fresh --seed
 php artisan storage:link
 ```
 
-`migrate:fresh --seed` membuat semua tabel spasial lalu mengisi data dummy: 5 koperasi, 8 akun uji, 30 kebun di Kabupaten Kampar beserta deret NDVI/VH bulanan, batas kabupaten Riau, kawasan hutan, dan sungai.
+`migrate:fresh --seed` membuat semua tabel spasial lalu mengisi:
+
+- **data asli**: 30 kebun sawit rakyat hasil survei citra Kelompok 1 beserta deret NDVI Sentinel-2 dan VH Sentinel-1 bulanan Jan 2021 sampai Nov 2026, 30 titik survei dengan fotonya (menu Data Survei), sungai OpenStreetMap, dan batas kabupaten Riau;
+- **data contoh**: 5 koperasi, 8 akun uji, dan satu kawasan hutan.
+
+Kebun asli belum punya pemilik dan klaim tahap (pemilik tertulis "Belum diketahui"). Untuk mencoba alur verifikasi, masuk sebagai koperasi lalu ajukan laporan tahap: sistem langsung membandingkannya dengan citra asli kebun itu.
 
 ### 7. Jalankan
 
@@ -100,7 +105,7 @@ Kalau tidak sedang mengubah tampilan, terminal kedua bisa diganti dengan `npm ru
 
 ### 8. Masuk dengan akun uji
 
-Semua akun uji memakai kata sandi `password` (hanya untuk data dummy di lokal).
+Semua akun uji memakai kata sandi `password` (hanya untuk lokal).
 
 | Email | Peran |
 |---|---|
@@ -124,7 +129,7 @@ npm install
 php artisan migrate:fresh --seed
 ```
 
-> `migrate:fresh --seed` menghapus semua data lalu mengisi ulang data dummy. Pakai juga perintah ini kapan saja ingin mengembalikan data ke kondisi awal.
+> `migrate:fresh --seed` menghapus semua data lalu mengisi ulang data awal. Pakai juga perintah ini kapan saja ingin mengembalikan data ke kondisi awal.
 
 ## Masalah yang sering muncul
 
@@ -143,7 +148,9 @@ php artisan migrate:fresh --seed
 | Lokasi | Isi |
 |---|---|
 | `database/migrations/2026_11_04_000001_create_tabel_pantau_psr.php` | Tabel spasial (geometry SRID 4326 + indeks GIST) |
-| `database/seeders/` | Data dummy koperasi, akun, 30 kebun, deret waktu, lapisan referensi |
+| `database/seeders/` | Pengisi data: lapisan referensi, koperasi dan akun uji, kebun dan deret waktu asli, titik survei |
+| `database/data/` | Data asli yang dibaca seeder: `kebun_survei.json`, `deret_waktu_asli.json`, `survei_kelompok.csv`, `foto_survei/`, `sungai_kampar.geojson`, `riau_kabupaten.geojson` |
+| `scripts/` | Skrip Python pengambil data asli (citra Sentinel, sungai OSM) dan pembuat titik ilustrasi landing page |
 | `app/Services/DeteksiStatus.php` | Deteksi titik patahan NDVI/VH dan pembandingan klaim |
 | `app/Services/AnalisisSpasial.php` | Luas, overlay hutan, buffer sungai, validasi poligon (PostGIS) |
 | `app/Http/Controllers/` | Peta, kebun, laporan, dashboard, pengguna |
@@ -167,4 +174,21 @@ Lalu buat Pull Request di GitHub agar dicek anggota lain sebelum digabung ke `ma
 ## Sumber data
 
 - Batas kabupaten/kota Riau: [geoBoundaries](https://www.geoboundaries.org) IDN ADM2 (sumber BPS), lisensi CC BY 3.0 IGO.
-- Kebun, deret waktu citra, kawasan hutan, dan sungai: data contoh (dummy) untuk tahap progres.
+- Lokasi, poligon blok, dan tahun tanam kebun: peta sawit rakyat [Descals dkk. (2024)](https://zenodo.org/records/13379129), CC-BY-4.0, dipilih dan diverifikasi visual oleh Kelompok 1 pada citra Esri World Imagery.
+- Deret waktu: Copernicus Sentinel-2 L2A (NDVI, koreksi offset baseline 04.00, awan dibuang lewat SCL) dan Sentinel-1 RTC (VH), dibaca dari [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com).
+- Sungai: OpenStreetMap contributors, ODbL (`waterway=river`, dipotong ke batas Kampar).
+- Titik survei: spreadsheet survei Kelompok 1 dan foto citra Esri World Imagery (Esri, Maxar, Earthstar Geographics).
+- Koperasi, akun uji, dan kawasan hutan: data contoh (peta kawasan hutan KLHK belum tersedia terbuka).
+
+## Memperbarui data citra
+
+Data di `database/data/` sudah ikut di repo, jadi langkah ini **tidak perlu** untuk menjalankan aplikasi. Jalankan hanya bila ingin mengambil ulang citra terbaru atau mengganti daftar kebun (butuh Python 3.11 ke atas):
+
+```bash
+py -m venv scripts/.venv
+scripts/.venv/Scripts/python -m pip install -r scripts/requirements.txt
+scripts/.venv/Scripts/python scripts/deret_waktu_asli.py   # NDVI dan VH bulanan, sekitar 30 sampai 60 menit
+scripts/.venv/Scripts/python scripts/sungai_osm.py         # sungai OpenStreetMap, sekitar 1 menit
+php artisan migrate:fresh --seed
+php scripts/peta_landing.php                               # titik kebun di ilustrasi landing page
+```

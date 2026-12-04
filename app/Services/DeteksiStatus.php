@@ -8,9 +8,12 @@ use Carbon\Carbon;
 /**
  * Deteksi status kebun dari deret waktu bulanan dan pembandingan dengan tahap yang diklaim.
  * Aturan mengikuti Bab III proposal:
- *  - tumbang bila NDVI turun lebih dari 0,3 dari rata-rata 12 bulan sebelumnya (dan tidak pulih bulan berikutnya),
- *    atau, saat citra optik berawan, VH turun lebih dari 3 dB dua bulan berturut-turut;
- *  - tumbuh kembali bila tren NDVI sesudah tumbang naik;
+ *  - tumbang bila NDVI turun lebih dari 0,3 dari rata-rata 12 bulan sebelumnya dan penurunan itu terkonfirmasi:
+ *    pengamatan NDVI bersih berikutnya (paling lama 4 bulan) masih rendah, atau VH radar ikut turun lebih dari 1,5 dB.
+ *    Penurunan satu bulan yang lalu pulih (awan tipis, kabut) tidak dihitung tumbang;
+ *  - saat citra optik berawan, tumbang juga bila VH turun lebih dari 3 dB dua bulan berturut-turut;
+ *  - tumbuh kembali bila vegetasi pulih sesudah tumbang: mulai bulan ke-3 ada paling sedikit 4 pengamatan dengan
+ *    median NDVI 0,55 ke atas (tanaman penutup dan sawit muda), atau tren NDVI-nya naik;
  *  - tidak cukup data bila kurang dari 4 pengamatan optik bersih dalam 12 bulan terakhir.
  * Pembandingan klaim mengikuti Tabel 3.3.
  */
@@ -20,28 +23,41 @@ class DeteksiStatus
 
     public const AMBANG_VH_DB = 3.0;
 
+    /** Penurunan VH (dB) yang cukup untuk mengonfirmasi penurunan NDVI. */
+    public const KONFIRMASI_VH_DB = 1.5;
+
+    /** Jumlah bulan sesudah penurunan yang diperiksa untuk mencari pengamatan NDVI bersih berikutnya. */
+    public const BULAN_KONFIRMASI = 4;
+
+    /** Median NDVI sesudah tumbang yang menandai vegetasi sudah pulih (lahan terbuka umumnya di bawah 0,4). */
+    public const NDVI_PULIH = 0.55;
+
     public const TAHAP_AWAL = ['Tumbang dan chipping', 'Land clearing'];
 
     public const TAHAP = ['Tumbang dan chipping', 'Land clearing', 'Tanam', 'TBM'];
 
-    /** @param array<int, array{bulan: string, ndvi: ?float, vh_db: ?float}> $deret */
+    /** @param array<int, array{bulan: string, ndvi: ?float, vh_db: ?float}> $deret  ndvi/vh_db null = tidak ada pengamatan bulan itu */
     public function deteksi(array $deret): array
     {
         $nd = array_map(fn ($r) => $r['ndvi'] === null ? null : (float) $r['ndvi'], $deret);
-        $vh = array_map(fn ($r) => (float) $r['vh_db'], $deret);
+        $vh = array_map(fn ($r) => $r['vh_db'] === null ? null : (float) $r['vh_db'], $deret);
         $n = count($deret);
         $tumbang = null;
         $sumber = null;
 
         for ($t = 12; $t < $n && $tumbang === null; $t++) {
             $base = $this->rata(array_filter(array_slice($nd, $t - 12, 12), fn ($x) => $x !== null));
-            $vbase = $this->rata(array_slice($vh, $t - 12, 12));
+            $vbase = $this->rata(array_filter(array_slice($vh, $t - 12, 12), fn ($x) => $x !== null));
             if ($nd[$t] !== null && $base !== null && $nd[$t] < $base - self::AMBANG_NDVI) {
-                $berikut = array_values(array_filter(array_slice($nd, $t + 1, 2), fn ($x) => $x !== null));
-                if (! $berikut || $berikut[0] < $base - self::AMBANG_NDVI) {
-                    [$tumbang, $sumber] = [$t, 'NDVI Sentinel-2'];
+                $berikut = array_values(array_filter(array_slice($nd, $t + 1, self::BULAN_KONFIRMASI), fn ($x) => $x !== null));
+                $ndviTetapRendah = $berikut && $berikut[0] < $base - self::AMBANG_NDVI;
+                $vhTurun = $vbase !== null && array_filter(array_slice($vh, $t, 2),
+                    fn ($x) => $x !== null && $x < $vbase - self::KONFIRMASI_VH_DB);
+                if ($ndviTetapRendah || $vhTurun) {
+                    [$tumbang, $sumber] = [$t, $vhTurun ? 'NDVI Sentinel-2, dikonfirmasi VH Sentinel-1' : 'NDVI Sentinel-2'];
                 }
-            } elseif ($nd[$t] === null && $t + 1 < $n && $vh[$t] < $vbase - self::AMBANG_VH_DB && $vh[$t + 1] < $vbase - self::AMBANG_VH_DB) {
+            } elseif ($nd[$t] === null && $t + 1 < $n && $vbase !== null && $vh[$t] !== null && $vh[$t + 1] !== null
+                && $vh[$t] < $vbase - self::AMBANG_VH_DB && $vh[$t + 1] < $vbase - self::AMBANG_VH_DB) {
                 [$tumbang, $sumber] = [$t, 'VH Sentinel-1 (citra optik tertutup awan)'];
             }
         }
@@ -54,7 +70,8 @@ class DeteksiStatus
                     $sesudah[] = [$i, $v];
                 }
             }
-            $status = count($sesudah) >= 6 && $this->kemiringan($sesudah) > 0.004 ? 'tumbuh' : 'tumbang';
+            $pulih = count($sesudah) >= 4 && $this->median(array_column($sesudah, 1)) >= self::NDVI_PULIH;
+            $status = $pulih || (count($sesudah) >= 6 && $this->kemiringan($sesudah) > 0.004) ? 'tumbuh' : 'tumbang';
         } elseif ($bersih12 < 4) {
             $status = 'kurang';
         } else {
@@ -98,7 +115,10 @@ class DeteksiStatus
         $deret = $kebun->deretWaktu()->get(['bulan', 'ndvi', 'vh_db'])
             ->map(fn ($r) => ['bulan' => $r->bulan->toDateString(), 'ndvi' => $r->ndvi, 'vh_db' => $r->vh_db])->all();
         $d = $this->deteksi($deret);
-        [$hasil, $alasan] = $this->bandingkan((string) $kebun->tahap_klaim, (bool) $kebun->ada_foto, $d);
+        // kebun yang belum pernah dilaporkan koperasi: hanya status citra yang disimpan, tanpa hasil verifikasi
+        [$hasil, $alasan] = $kebun->tahap_klaim
+            ? $this->bandingkan($kebun->tahap_klaim, (bool) $kebun->ada_foto, $d)
+            : [null, 'Belum ada laporan tahap dari koperasi.'];
         $kebun->forceFill([
             'status_citra' => $d['status'],
             'bulan_tumbang' => $d['bulan_tumbang'],
@@ -108,6 +128,14 @@ class DeteksiStatus
         ])->save();
 
         return $kebun;
+    }
+
+    private function median(array $a): float
+    {
+        sort($a);
+        $n = count($a);
+
+        return $n % 2 ? $a[intdiv($n, 2)] : ($a[$n / 2 - 1] + $a[$n / 2]) / 2;
     }
 
     private function rata(array $a): ?float

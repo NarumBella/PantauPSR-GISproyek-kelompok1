@@ -5,6 +5,7 @@ use App\Http\Controllers\KebunController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PenggunaController;
 use App\Http\Controllers\PetaController;
+use App\Http\Controllers\SurveiController;
 use App\Models\DeretWaktu;
 use App\Models\Kebun;
 use Illuminate\Support\Facades\Route;
@@ -17,17 +18,25 @@ Route::get('/', function () {
             'kebun' => Kebun::count(),
             'luas_ha' => round((float) Kebun::sum('luas_ha'), 1),
             'bulan_citra' => DeretWaktu::distinct('bulan')->count('bulan'),
-            'per_hasil' => Kebun::selectRaw('hasil_verifikasi, count(*) AS n')->groupBy('hasil_verifikasi')->pluck('n', 'hasil_verifikasi'),
+            'per_hasil' => Kebun::whereNotNull('hasil_verifikasi')->selectRaw('hasil_verifikasi, count(*) AS n')->groupBy('hasil_verifikasi')->pluck('n', 'hasil_verifikasi'),
+            'per_status' => Kebun::whereNotNull('status_citra')->selectRaw('status_citra, count(*) AS n')->groupBy('status_citra')->pluck('n', 'status_citra'),
         ],
-        // deret NDVI 30 bulan terakhir beberapa kebun contoh untuk chip melayang (tanpa nama pemilik)
-        'contoh' => Kebun::whereIn('kode', ['K03', 'K06', 'K10', 'K04', 'K12', 'K23'])->orderBy('kode')
-            ->with(['deretWaktu' => fn ($q) => $q->where('bulan', '>=', '2024-04-01')])->get()
+        // deret NDVI asli 30 bulan terakhir beberapa kebun untuk chip melayang: kebun yang ditanam ulang lebih dulu
+        'contoh' => Kebun::whereNotNull('status_citra')
+            ->orderByRaw("CASE status_citra WHEN 'tumbuh' THEN 0 WHEN 'tumbang' THEN 1 ELSE 2 END")->orderBy('kode')->limit(6)
+            ->with(['deretWaktu' => fn ($q) => $q->where('bulan', '>=', now()->subMonths(30)->startOfMonth())])->get()
             ->map(fn (Kebun $k) => [
                 'kode' => $k->kode,
                 'kecamatan' => $k->kecamatan,
-                'hasil' => $k->hasil_verifikasi,
+                'status' => $k->status_citra,
                 'ndvi' => $k->deretWaktu->pluck('ndvi'),
             ]),
+        // satu kebun yang terdeteksi tumbang, untuk contoh "titik patahan" di bagian cara kerja
+        'tumbang' => ($t = Kebun::whereNotNull('bulan_tumbang')->orderBy('bulan_tumbang')->with('deretWaktu')->first()) ? [
+            'kode' => $t->kode,
+            'bulan' => $t->bulan_tumbang->locale('id')->translatedFormat('M Y'),
+            'ndvi' => $t->deretWaktu->pluck('ndvi'),
+        ] : null,
     ]);
 })->name('home');
 
@@ -54,6 +63,17 @@ Route::middleware(['auth', 'aktif'])->group(function () {
     });
     Route::patch('laporan/{laporan}/verifikasi', [LaporanController::class, 'verifikasi'])
         ->middleware('peran:admin,petugas')->name('laporan.verifikasi');
+
+    // data survei lapangan (riil): dilihat admin dan petugas, diimpor admin
+    Route::middleware('peran:admin,petugas')->group(function () {
+        Route::get('survei', [SurveiController::class, 'index'])->name('survei.index');
+        Route::get('survei/template', [SurveiController::class, 'template'])->name('survei.template');
+    });
+    Route::middleware('peran:admin')->group(function () {
+        Route::post('survei/impor', [SurveiController::class, 'impor'])->name('survei.impor');
+        Route::post('survei/foto', [SurveiController::class, 'foto'])->name('survei.foto');
+        Route::delete('survei/{titik}', [SurveiController::class, 'destroy'])->name('survei.destroy');
+    });
 
     Route::middleware('peran:admin')->group(function () {
         Route::get('pengguna', [PenggunaController::class, 'index'])->name('pengguna.index');

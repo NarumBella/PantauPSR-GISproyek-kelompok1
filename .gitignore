@@ -27,3 +27,6 @@ yarn-error.log
 # lokal
 /.claude
 /database/database.sqlite
+
+# lingkungan Python untuk skrip pengolahan citra
+/scripts/.venv

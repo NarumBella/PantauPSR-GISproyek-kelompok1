@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Kebun;
+use App\Models\TitikSurvei;
+use Illuminate\Support\Facades\Storage;
 use App\Services\AnalisisSpasial;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -28,6 +30,7 @@ class PetaController extends Controller
                     'koperasi' => $k->koperasi->nama,
                     'luas_ha' => $k->luas_ha,
                     'tahap_klaim' => $k->tahap_klaim,
+                    'kondisi_survei' => $k->kondisi_survei,
                     'status_citra' => $k->status_citra,
                     'hasil_verifikasi' => $k->hasil_verifikasi,
                     'di_kawasan_hutan' => $k->di_kawasan_hutan,
@@ -37,15 +40,13 @@ class PetaController extends Controller
                 ],
             ]);
 
-        // batas kabupaten disederhanakan (toleransi sekitar 200 m) agar ringan dikirim ke peramban
+        // geometri disederhanakan agar ringan dikirim ke peramban: batas kabupaten sekitar 200 m, sungai sekitar 30 m
+        // (analisis luas, overlay, dan buffer di AnalisisSpasial tetap memakai geometri asli)
         $lapisan = collect(DB::select("
             SELECT jenis, nama, sumber,
-                   ST_AsGeoJSON(CASE WHEN jenis = 'kabupaten' THEN ST_SimplifyPreserveTopology(geom, 0.002) ELSE geom END, 5) AS geojson
-            FROM lapisan_referensi
-            UNION ALL
-            SELECT 'buffer_sungai', nama || ' (buffer ".AnalisisSpasial::BUFFER_SUNGAI_M." m)', sumber,
-                   ST_AsGeoJSON(ST_Buffer(geom::geography, ".AnalisisSpasial::BUFFER_SUNGAI_M.")::geometry, 6)
-            FROM lapisan_referensi WHERE jenis = 'sungai'"))
+                   ST_AsGeoJSON(CASE jenis WHEN 'kabupaten' THEN ST_SimplifyPreserveTopology(geom, 0.002)
+                                           WHEN 'sungai' THEN ST_SimplifyPreserveTopology(geom, 0.0003) ELSE geom END, 5) AS geojson
+            FROM lapisan_referensi"))
             ->groupBy('jenis')
             ->map(fn ($baris) => [
                 'type' => 'FeatureCollection',
@@ -56,10 +57,32 @@ class PetaController extends Controller
                 ])->values(),
             ]);
 
+        // titik survei lapangan (data riil) hanya untuk admin dan petugas
+        $survei = $request->user()->punyaPeran('admin', 'petugas')
+            ? TitikSurvei::denganKoordinat()->orderBy('kode')->get()->map(fn (TitikSurvei $t) => [
+                'type' => 'Feature',
+                'geometry' => ['type' => 'Point', 'coordinates' => [(float) $t->lng, (float) $t->lat]],
+                'properties' => [
+                    'id' => $t->id,
+                    'kode' => $t->kode,
+                    'kondisi' => $t->kondisi_tanaman,
+                    'lokasi' => collect([$t->desa_kelurahan, $t->kecamatan, $t->kabupaten_kota])->filter()->implode(', '),
+                    'jalan' => $t->nama_jalan_akses,
+                    'tanggal' => $t->tanggal_survei?->toDateString(),
+                    'surveyor' => $t->surveyor,
+                    'foto_url' => $t->foto_path ? Storage::url($t->foto_path) : null,
+                    'lat' => (float) $t->lat,
+                    'lng' => (float) $t->lng,
+                ],
+            ])
+            : collect();
+
         return Inertia::render('peta', [
             'kebun' => ['type' => 'FeatureCollection', 'features' => $kebun],
             'lapisan' => $lapisan,
+            'survei' => ['type' => 'FeatureCollection', 'features' => $survei],
             'pilih' => $request->integer('kebun') ?: null,
+            'pilihSurvei' => $request->integer('survei') ?: null,
         ]);
     }
 

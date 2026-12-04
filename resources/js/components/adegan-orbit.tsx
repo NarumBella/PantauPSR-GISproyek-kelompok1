@@ -12,8 +12,9 @@ const CX = LEBAR / 2;
 const CY = TINGGI / 2;
 const DARI = -90;
 const KE = TINGGI + 90;
-// palet Langit versi gelap: titik status dicerahkan agar terbaca di atas biru malam
-const WARNA = { ok: '#3ccf7f', cek: '#f2bd3a', bad: '#ff6b70' } as const;
+// palet Langit versi gelap: titik status citra dicerahkan agar terbaca di atas biru malam
+const WARNA = { tua: '#f2bd3a', tumbang: '#ff6b70', tumbuh: '#3ccf7f', kurang: '#9fb0cc' } as const;
+const LABEL = { tua: 'Belum ditumbang', tumbang: 'Sudah tumbang', tumbuh: 'Tumbuh kembali', kurang: 'Kurang data' } as const;
 const ARANG = '#0b1f3a';
 const KREM = '#eef4ff';
 const LIMAU = '#7db4ff';
@@ -32,7 +33,8 @@ const derajat = (v: number, pos: string, neg: string) => {
     return `${d}°${String(m).padStart(2, '0')}' ${v < 0 ? neg : pos}`;
 };
 
-const jumlah = KEBUN.reduce<Record<string, number>>((a, k) => ((a[k.hasil] = (a[k.hasil] ?? 0) + 1), a), {});
+const jumlah = KEBUN.reduce<Record<string, number>>((a, k) => ((a[k.status] = (a[k.status] ?? 0) + 1), a), {});
+const LEGENDA = (Object.keys(LABEL) as (keyof typeof LABEL)[]).filter((s) => jumlah[s]);
 
 export default function AdeganOrbit({ className, ringkas = false }: { className?: string; ringkas?: boolean }) {
     return (
@@ -40,7 +42,7 @@ export default function AdeganOrbit({ className, ringkas = false }: { className?
             viewBox={`0 0 ${LEBAR} ${TINGGI}`}
             className={cn('adegan-orbit block h-auto w-full', className)}
             role="img"
-            aria-label="Ilustrasi satelit Sentinel-2 memindai kebun peserta PSR di Kabupaten Kampar"
+            aria-label="Ilustrasi satelit Sentinel-2 memindai 30 kebun sawit rakyat hasil survei di Kabupaten Kampar"
         >
             <style>{`
                 .adegan-orbit .pindai { animation: ao-pindai ${DURASI}s linear infinite; }
@@ -87,8 +89,8 @@ export default function AdeganOrbit({ className, ringkas = false }: { className?
                     const jeda = posisiPindai(k.x, k.y) * DURASI - DURASI;
                     return (
                         <g key={k.kode}>
-                            <circle className="denyut" cx={k.x} cy={k.y} r="5" fill="none" stroke={WARNA[k.hasil]} strokeWidth="1.6" style={{ animationDelay: `${jeda}s` }} />
-                            <circle cx={k.x} cy={k.y} r="4.2" fill={WARNA[k.hasil]} stroke={ARANG} strokeWidth="1.4" />
+                            <circle className="denyut" cx={k.x} cy={k.y} r="5" fill="none" stroke={WARNA[k.status]} strokeWidth="1.6" style={{ animationDelay: `${jeda}s` }} />
+                            <circle cx={k.x} cy={k.y} r="4.2" fill={WARNA[k.status]} stroke={ARANG} strokeWidth="1.4" />
                         </g>
                     );
                 })}
@@ -133,12 +135,12 @@ export default function AdeganOrbit({ className, ringkas = false }: { className?
                     <text x="26" y="50" fill={KREM} fillOpacity="0.65">
                         MSI 10 m · ulang 5 hari
                     </text>
-                    <rect x={LEBAR - 150} y="14" width="136" height="70" rx="10" fill="#13294b" stroke={KREM} strokeOpacity="0.12" />
-                    {(['ok', 'cek', 'bad'] as const).map((h, i) => (
-                        <g key={h} transform={`translate(${LEBAR - 138} ${32 + i * 17})`}>
-                            <circle r="4" fill={WARNA[h]} />
+                    <rect x={LEBAR - 160} y="14" width="146" height={20 + LEGENDA.length * 17} rx="10" fill="#13294b" stroke={KREM} strokeOpacity="0.12" />
+                    {LEGENDA.map((s, i) => (
+                        <g key={s} transform={`translate(${LEBAR - 148} ${32 + i * 17})`}>
+                            <circle r="4" fill={WARNA[s]} />
                             <text x="10" y="3.5" fill={KREM}>
-                                {{ ok: 'Sesuai', cek: 'Perlu dicek', bad: 'Tidak sesuai' }[h]} ({jumlah[h] ?? 0})
+                                {LABEL[s]} ({jumlah[s]})
                             </text>
                         </g>
                     ))}

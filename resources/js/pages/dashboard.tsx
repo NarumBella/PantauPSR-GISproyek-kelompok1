@@ -7,7 +7,7 @@ import type { BreadcrumbItem, HasilVerifikasi, Laporan, SharedData, StatusCitra 
 import { Head, Link, usePage } from '@inertiajs/react';
 
 interface Props {
-    ringkasan: { jumlah_kebun: number; total_luas_ha: number; laporan_menunggu: number; perlu_perhatian: number };
+    ringkasan: { jumlah_kebun: number; total_luas_ha: number; laporan_menunggu: number; perlu_perhatian: number; belum_dilaporkan: number };
     per_hasil: Partial<Record<HasilVerifikasi, number>>;
     per_status: Partial<Record<StatusCitra, number>>;
     per_koperasi: { koperasi: string; jumlah: number; luas_ha: number; ok: number; cek: number; bad: number }[];
@@ -54,10 +54,17 @@ export default function Dashboard({ ringkasan, per_hasil, per_status, per_kopera
                     <Card className="py-4">
                         <CardHeader className="px-4">
                             <CardTitle className="text-base">Klaim dibandingkan citra</CardTitle>
-                            <CardDescription>Hasil cek otomatis seluruh kebun</CardDescription>
+                            <CardDescription>Hasil cek otomatis kebun yang sudah dilaporkan koperasi</CardDescription>
                         </CardHeader>
                         <CardContent className="px-4">
-                            <KomposisiHasil perHasil={per_hasil} />
+                            {ringkasan.belum_dilaporkan < ringkasan.jumlah_kebun ? (
+                                <KomposisiHasil perHasil={per_hasil} />
+                            ) : (
+                                <p className="text-muted-foreground text-sm">Belum ada laporan tahap dari koperasi, jadi belum ada klaim yang dibandingkan dengan citra.</p>
+                            )}
+                            {ringkasan.belum_dilaporkan > 0 && ringkasan.belum_dilaporkan < ringkasan.jumlah_kebun && (
+                                <p className="text-muted-foreground mt-2 text-xs">{ringkasan.belum_dilaporkan} kebun belum dilaporkan.</p>
+                            )}
                         </CardContent>
                     </Card>
                     <Card className="py-4 lg:col-span-2">
@@ -89,7 +96,11 @@ export default function Dashboard({ ringkasan, per_hasil, per_status, per_kopera
                                         <p className="text-muted-foreground text-sm">{k.alasan_verifikasi}</p>
                                     </li>
                                 ))}
-                                {!perhatian.length && <li className="text-muted-foreground py-2 text-sm">Semua klaim sesuai citra.</li>}
+                                {!perhatian.length && (
+                                    <li className="text-muted-foreground py-2 text-sm">
+                                        {ringkasan.belum_dilaporkan === ringkasan.jumlah_kebun ? 'Belum ada klaim yang perlu dicek.' : 'Semua klaim sesuai citra.'}
+                                    </li>
+                                )}
                             </ul>
                         </CardContent>
                     </Card>
@@ -117,6 +128,7 @@ export default function Dashboard({ ringkasan, per_hasil, per_status, per_kopera
                                             <LencanaLaporan status={l.status} />
                                         </li>
                                     ))}
+                                    {!laporan_terbaru.length && <li className="text-muted-foreground py-1.5">Belum ada laporan.</li>}
                                 </ul>
                             </CardContent>
                         </Card>

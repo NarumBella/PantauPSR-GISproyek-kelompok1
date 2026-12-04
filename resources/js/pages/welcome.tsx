@@ -5,14 +5,20 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
 
 type Hasil = 'ok' | 'cek' | 'bad';
+type Status = 'tua' | 'tumbang' | 'tumbuh' | 'kurang';
 
 interface Props {
-    statistik: { kebun: number; luas_ha: number; bulan_citra: number; per_hasil: Partial<Record<Hasil, number>> };
-    contoh: { kode: string; kecamatan: string; hasil: Hasil; ndvi: (number | null)[] }[];
+    statistik: { kebun: number; luas_ha: number; bulan_citra: number; per_hasil: Partial<Record<Hasil, number>>; per_status: Partial<Record<Status, number>> };
+    contoh: { kode: string; kecamatan: string; status: Status; ndvi: (number | null)[] }[];
+    tumbang: { kode: string; bulan: string; ndvi: (number | null)[] } | null;
 }
 
 const WARNA: Record<Hasil, string> = { ok: '#1a9a72', cek: '#e0a100', bad: '#e5484d' };
 const LABEL: Record<Hasil, string> = { ok: 'Sesuai', cek: 'Perlu dicek', bad: 'Tidak sesuai' };
+// status dari citra: warna di atas latar terang dan versi cerah untuk latar biru malam
+const WARNA_STATUS: Record<Status, string> = { tua: '#c98a00', tumbang: '#e5484d', tumbuh: '#1a9a72', kurang: '#8a94a6' };
+const WARNA_STATUS_GELAP: Record<Status, string> = { tua: '#f2bd3a', tumbang: '#ff6b70', tumbuh: '#3ccf7f', kurang: '#9fb0cc' };
+const LABEL_STATUS: Record<Status, string> = { tua: 'Belum ditumbang', tumbang: 'Sudah tumbang', tumbuh: 'Tumbuh kembali', kurang: 'Tidak cukup data' };
 const angka = (n: number) => n.toLocaleString('id-ID');
 
 /** Posisi chip melayang di sekitar judul (persen dari lebar/tinggi area pembuka) dan jeda animasinya. */
@@ -42,9 +48,11 @@ function Sparkline({ ndvi, warna, skala = 1 }: { ndvi: (number | null)[]; warna:
     );
 }
 
-export default function Welcome({ statistik, contoh }: Props) {
+export default function Welcome({ statistik, contoh, tumbang }: Props) {
     const { auth } = usePage<SharedData>().props;
     const h = statistik.per_hasil;
+    const st = statistik.per_status;
+    const adaKlaim = Object.values(h).some(Boolean);
 
     return (
         <>
@@ -90,7 +98,7 @@ export default function Welcome({ statistik, contoh }: Props) {
                                         <span className="bg-kobalt flex size-9 items-center justify-center rounded-xl font-mono text-[10px] font-semibold text-white">
                                             {k.kode}
                                         </span>
-                                        <Sparkline ndvi={k.ndvi} warna={WARNA[k.hasil]} />
+                                        <Sparkline ndvi={k.ndvi} warna={WARNA_STATUS[k.status]} />
                                     </div>
                                 </div>
                             );
@@ -138,8 +146,8 @@ export default function Welcome({ statistik, contoh }: Props) {
                                 <p className="font-mono text-xs tracking-wider text-[#7db4ff] uppercase">Data di basis PostGIS</p>
                                 <h2 className="mt-3 text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">Tiap titik adalah kebun yang sedang dipantau.</h2>
                                 <p className="mt-4 leading-relaxed text-[#b8c6e0]">
-                                    Kebun berdenyut saat garis pindai satelit melewatinya. Warnanya hasil pencocokan tahap yang diklaim dengan pola NDVI dan radar
-                                    VH.
+                                    Kebun berdenyut saat garis pindai satelit melewatinya. Warnanya status kebun hasil deteksi deret waktu NDVI Sentinel-2 dan radar
+                                    VH Sentinel-1 asli sejak 2021.
                                 </p>
                             </div>
                             <dl className="grid grid-cols-3 gap-3">
@@ -155,12 +163,14 @@ export default function Welcome({ statistik, contoh }: Props) {
                                 ))}
                             </dl>
                             <ul className="flex flex-wrap gap-2 text-sm">
-                                {(['ok', 'cek', 'bad'] as const).map((k) => (
-                                    <li key={k} className="flex items-center gap-2 rounded-full bg-[#13294b] px-3 py-1.5">
-                                        <span className="size-2 rounded-full" style={{ background: { ok: '#3ccf7f', cek: '#f2bd3a', bad: '#ff6b70' }[k] }} />
-                                        {LABEL[k]} · {h[k] ?? 0}
-                                    </li>
-                                ))}
+                                {(['tua', 'tumbang', 'tumbuh', 'kurang'] as const)
+                                    .filter((k) => st[k])
+                                    .map((k) => (
+                                        <li key={k} className="flex items-center gap-2 rounded-full bg-[#13294b] px-3 py-1.5">
+                                            <span className="size-2 rounded-full" style={{ background: WARNA_STATUS_GELAP[k] }} />
+                                            {LABEL_STATUS[k]} · {st[k]}
+                                        </li>
+                                    ))}
                             </ul>
                         </div>
                     </div>
@@ -203,9 +213,9 @@ export default function Welcome({ statistik, contoh }: Props) {
                                 isi="NDVI yang jatuh lebih dari 0,3 di bawah rata-rata 12 bulan menandai penumbangan. Tren naik sesudahnya menandai tanaman baru."
                             >
                                 <div className="flex items-center justify-center">
-                                    <Sparkline ndvi={contoh.find((k) => k.kode === 'K10')?.ndvi ?? []} warna="#e5484d" skala={2.4} />
+                                    <Sparkline ndvi={tumbang?.ndvi ?? []} warna="#e5484d" skala={2.4} />
                                 </div>
-                                <p className="text-abu mt-2 font-mono text-[11px]">K10 · tumbang Jan 2025</p>
+                                <p className="text-abu mt-2 font-mono text-[11px]">{tumbang ? `${tumbang.kode} · tumbang ${tumbang.bulan}` : 'belum ada kebun tumbang'}</p>
                             </Kartu>
                             <Kartu
                                 no="03"
@@ -217,10 +227,11 @@ export default function Welcome({ statistik, contoh }: Props) {
                                         <li key={k} className="flex items-center gap-2">
                                             <span className="size-2.5 rounded-full" style={{ background: WARNA[k] }} />
                                             <span className="flex-1">{LABEL[k]}</span>
-                                            <span className="font-mono tabular-nums">{h[k] ?? 0} kebun</span>
+                                            {adaKlaim && <span className="font-mono tabular-nums">{h[k] ?? 0} kebun</span>}
                                         </li>
                                     ))}
                                 </ul>
+                                {!adaKlaim && <p className="text-abu mt-2 font-mono text-[11px]">menunggu laporan koperasi</p>}
                             </Kartu>
                         </ol>
                     </div>
@@ -313,7 +324,11 @@ export default function Welcome({ statistik, contoh }: Props) {
                             <p className="text-abu mt-3 text-sm leading-relaxed">
                                 Batas wilayah: geoBoundaries (BPS), CC BY 3.0 IGO.
                                 <br />
-                                Kebun dan deret citra: data contoh.
+                                Kebun: survei citra Kelompok 1, peta sawit Descals dkk. (2024), CC-BY-4.0.
+                                <br />
+                                Deret citra: Sentinel-1 dan Sentinel-2 (Copernicus) via Microsoft Planetary Computer.
+                                <br />
+                                Sungai: OpenStreetMap (ODbL). Kawasan hutan: data contoh.
                             </p>
                         </div>
                     </div>

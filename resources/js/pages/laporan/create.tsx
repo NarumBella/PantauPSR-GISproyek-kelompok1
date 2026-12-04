@@ -47,7 +47,7 @@ export default function AjukanLaporan({ kebun, tahap }: { kebun: KebunRingkas[];
                             <option value="">Pilih kebun</option>
                             {kebun.map((k) => (
                                 <option key={k.id} value={k.id}>
-                                    {k.kode} · {k.pemilik} ({k.kecamatan}) · tahap terakhir: {k.tahap_klaim}
+                                    {k.kode} · {k.pemilik} ({k.kecamatan}) · tahap terakhir: {k.tahap_klaim ?? 'belum ada'}
                                 </option>
                             ))}
                         </select>

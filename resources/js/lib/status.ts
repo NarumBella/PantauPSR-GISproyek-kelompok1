@@ -9,7 +9,7 @@ export const HASIL: Record<HasilVerifikasi, { label: string; warna: string; css:
 };
 
 export const STATUS_CITRA: Record<StatusCitra, string> = {
-    tua: 'Sawit tua',
+    tua: 'Belum ditumbang',
     tumbang: 'Sudah tumbang',
     tumbuh: 'Tumbuh kembali',
     kurang: 'Tidak cukup data',

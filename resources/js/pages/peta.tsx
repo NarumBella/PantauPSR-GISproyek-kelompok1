@@ -7,12 +7,15 @@ import { angka, bulanTahun, HASIL, STATUS_CITRA } from '@/lib/status';
 import { cn } from '@/lib/utils';
 import type { BreadcrumbItem, DeretWaktu, HasilVerifikasi, Kebun, Laporan, SharedData, StatusCitra } from '@/types';
 import { Head, Link, usePage } from '@inertiajs/react';
-import type { Feature, FeatureCollection, Polygon } from 'geojson';
+import type { Feature, FeatureCollection, Point, Polygon } from 'geojson';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { ArrowLeft, Crosshair, Droplets, FilePlus2, Search, TreePine, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { Circle, CircleMarker, GeoJSON, LayersControl, MapContainer, TileLayer, Tooltip, useMap, useMapEvents } from 'react-leaflet';
+import { Circle, CircleMarker, GeoJSON, LayerGroup, LayersControl, MapContainer, Popup, TileLayer, Tooltip, useMap, useMapEvents } from 'react-leaflet';
+
+/** Warna kebun yang belum punya klaim tahap (belum dilaporkan koperasi). */
+const WARNA_BELUM = '#64748b';
 
 interface PropKebun {
     id: number;
@@ -22,6 +25,7 @@ interface PropKebun {
     koperasi: string;
     luas_ha: number;
     tahap_klaim: string | null;
+    kondisi_survei: string | null;
     status_citra: StatusCitra | null;
     hasil_verifikasi: HasilVerifikasi | null;
     di_kawasan_hutan: boolean;
@@ -32,10 +36,26 @@ interface PropKebun {
 
 type FiturKebun = Feature<Polygon, PropKebun>;
 
+/** Titik survei lapangan (data riil hasil survei kelompok). */
+interface PropSurvei {
+    id: number;
+    kode: string;
+    kondisi: string | null;
+    lokasi: string;
+    jalan: string | null;
+    tanggal: string | null;
+    surveyor: string | null;
+    foto_url: string | null;
+    lat: number;
+    lng: number;
+}
+
 interface Props {
     kebun: FeatureCollection<Polygon, PropKebun>;
     lapisan: Record<'kabupaten' | 'hutan' | 'sungai' | 'buffer_sungai', FeatureCollection>;
     pilih: number | null;
+    survei: FeatureCollection<Point, PropSurvei>;
+    pilihSurvei: number | null;
 }
 
 interface Detail {
@@ -64,6 +84,17 @@ function FokusKebun({ fitur }: { fitur: FiturKebun | undefined }) {
     return null;
 }
 
+/** Terbang ke titik survei yang dipilih dari halaman Data Survei. */
+function FokusTitik({ titik }: { titik: PropSurvei | undefined }) {
+    const map = useMap();
+    useEffect(() => {
+        if (!titik) return;
+        const t = setTimeout(() => map.flyTo([titik.lat, titik.lng], 17, { duration: 0.8 }), 100);
+        return () => clearTimeout(t);
+    }, [titik, map]);
+    return null;
+}
+
 function PantauPeta({ onZoom, onKlik, awal }: { onZoom: (z: number) => void; onKlik: (ll: L.LatLng) => void; awal: FeatureCollection }) {
     const map = useMapEvents({ zoomend: (e) => onZoom(e.target.getZoom()), click: (e) => onKlik(e.latlng) });
     // ukuran kontainer baru final setelah tata letak selesai; hitung ulang lalu tampilkan semua kebun
@@ -78,7 +109,7 @@ function PantauPeta({ onZoom, onKlik, awal }: { onZoom: (z: number) => void; onK
     return null;
 }
 
-export default function Peta({ kebun, lapisan, pilih }: Props) {
+export default function Peta({ kebun, lapisan, pilih, survei, pilihSurvei }: Props) {
     const { auth } = usePage<SharedData>().props;
     const [dipilih, setDipilih] = useState<number | null>(pilih);
     const [detail, setDetail] = useState<Detail | null>(null);
@@ -102,8 +133,8 @@ export default function Peta({ kebun, lapisan, pilih }: Props) {
 
     const fiturDipilih = kebun.features.find((f) => f.properties.id === dipilih);
     const jumlah = useMemo(() => {
-        const c: Record<string, number> = { ok: 0, cek: 0, bad: 0 };
-        kebun.features.forEach((f) => f.properties.hasil_verifikasi && c[f.properties.hasil_verifikasi]++);
+        const c: Record<string, number> = { ok: 0, cek: 0, bad: 0, belum: 0 };
+        kebun.features.forEach((f) => c[f.properties.hasil_verifikasi ?? 'belum']++);
         return c;
     }, [kebun]);
 
@@ -126,9 +157,10 @@ export default function Peta({ kebun, lapisan, pilih }: Props) {
 
     const gaya = (f?: Feature) => {
         const p = f?.properties as PropKebun;
-        const warna = p.hasil_verifikasi ? HASIL[p.hasil_verifikasi].warna : '#666';
+        const warna = p.hasil_verifikasi ? HASIL[p.hasil_verifikasi].warna : WARNA_BELUM;
         const aktif = p.id === dipilih;
-        return { color: aktif ? '#0b1f3a' : warna, weight: aktif ? 3 : 2, fillColor: warna, fillOpacity: 0.35 };
+        // kebun yang belum dilaporkan koperasi: garis putus-putus, belum ada klaim untuk dicek
+        return { color: aktif ? '#0b1f3a' : warna, weight: aktif ? 3 : 2, fillColor: warna, fillOpacity: 0.35, dashArray: p.hasil_verifikasi ? undefined : '5 4' };
     };
 
     return (
@@ -138,8 +170,9 @@ export default function Peta({ kebun, lapisan, pilih }: Props) {
             <div className="relative flex flex-col gap-3 px-3 pb-3 lg:block lg:h-[calc(100svh-4rem)] lg:flex-none">
                 <div className={cn('kaca relative h-[60vh] overflow-hidden rounded-2xl p-0 lg:h-full', modeRadius && '[&_.leaflet-container]:cursor-crosshair')}>
                     <MapContainer center={PUSAT} zoom={10} className="h-full w-full" preferCanvas={false}>
-                        <PantauPeta onZoom={setZoom} onKlik={klikPeta} awal={pilih ? { type: 'FeatureCollection', features: [] } : kebun} />
+                        <PantauPeta onZoom={setZoom} onKlik={klikPeta} awal={pilih || pilihSurvei ? { type: 'FeatureCollection', features: [] } : kebun} />
                         <FokusKebun fitur={fiturDipilih} />
+                        <FokusTitik titik={survei.features.find((f) => f.properties.id === pilihSurvei)?.properties} />
                         <LayersControl position="topleft">
                             <LayersControl.BaseLayer checked name="OpenStreetMap">
                                 <TileLayer attribution="&copy; OpenStreetMap" url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" maxZoom={19} />
@@ -167,16 +200,54 @@ export default function Peta({ kebun, lapisan, pilih }: Props) {
                             <LayersControl.Overlay checked name="Kawasan hutan (contoh)">
                                 <GeoJSON data={lapisan.hutan} style={{ color: '#2e7d32', weight: 1.5, dashArray: '6 4', fillColor: '#2e7d32', fillOpacity: 0.15 }} />
                             </LayersControl.Overlay>
-                            <LayersControl.Overlay checked name="Sungai dan buffer 100 m">
+                            <LayersControl.Overlay checked name="Sungai OSM dan buffer 100 m">
                                 <GeoJSON
                                     data={{ type: 'FeatureCollection', features: [...lapisan.buffer_sungai.features, ...lapisan.sungai.features] } as FeatureCollection}
                                     style={(f) =>
-                                        f?.geometry.type === 'LineString'
-                                            ? { color: '#1565c0', weight: 3 }
+                                        f?.geometry.type.endsWith('LineString')
+                                            ? { color: '#1565c0', weight: 2 }
                                             : { color: '#1565c0', weight: 1, dashArray: '3 3', fillColor: '#64b5f6', fillOpacity: 0.2 }
                                     }
+                                    onEachFeature={(f, l) => f.geometry.type.endsWith('LineString') && l.bindTooltip(f.properties.nama, { sticky: true })}
                                 />
                             </LayersControl.Overlay>
+                            {survei.features.length > 0 && (
+                                <LayersControl.Overlay checked name={`Titik survei lapangan (${survei.features.length})`}>
+                                    <LayerGroup>
+                                        {survei.features.map(({ properties: t }) => (
+                                            <CircleMarker
+                                                key={t.id}
+                                                center={[t.lat, t.lng]}
+                                                radius={7}
+                                                pathOptions={{ color: '#2563eb', weight: 3, fillColor: '#ffffff', fillOpacity: 1 }}
+                                                eventHandlers={{ click: (e) => L.DomEvent.stopPropagation(e) }}
+                                            >
+                                                <Tooltip>Survei {t.kode}</Tooltip>
+                                                <Popup minWidth={230} maxWidth={260}>
+                                                    <div className="space-y-1.5 text-xs">
+                                                        {t.foto_url ? (
+                                                            <a href={t.foto_url} target="_blank" rel="noreferrer">
+                                                                <img src={t.foto_url} alt={`Foto survei ${t.kode}`} className="h-36 w-full rounded-md object-cover" />
+                                                            </a>
+                                                        ) : (
+                                                            <div className="bg-muted text-muted-foreground flex h-16 items-center justify-center rounded-md">Foto belum diunggah</div>
+                                                        )}
+                                                        <div className="text-sm font-semibold">Survei {t.kode}</div>
+                                                        {t.kondisi && <div>Kondisi: {t.kondisi}</div>}
+                                                        {t.lokasi && <div>{t.lokasi}</div>}
+                                                        {t.jalan && <div>{t.jalan}</div>}
+                                                        <div className="text-muted-foreground">
+                                                            {t.lat.toFixed(6)}, {t.lng.toFixed(6)}
+                                                            {t.tanggal && ` · ${bulanTahun(t.tanggal)}`}
+                                                            {t.surveyor && ` · ${t.surveyor}`}
+                                                        </div>
+                                                    </div>
+                                                </Popup>
+                                            </CircleMarker>
+                                        ))}
+                                    </LayerGroup>
+                                </LayersControl.Overlay>
+                            )}
                         </LayersControl>
 
                         <GeoJSON
@@ -228,6 +299,10 @@ export default function Peta({ kebun, lapisan, pilih }: Props) {
                                 {HASIL[h].label} ({jumlah[h]})
                             </div>
                         ))}
+                        <div className="flex items-center gap-2">
+                            <span className="size-3 rounded-sm border border-dashed" style={{ borderColor: WARNA_BELUM, background: `${WARNA_BELUM}59` }} />
+                            Belum dilaporkan ({jumlah.belum})
+                        </div>
                     </div>
                 </div>
 
@@ -312,7 +387,8 @@ export default function Peta({ kebun, lapisan, pilih }: Props) {
                                                 <LencanaHasil hasil={p.hasil_verifikasi} />
                                             </div>
                                             <span className="text-muted-foreground text-xs">
-                                                {p.kecamatan} · {p.koperasi} · {angka(p.luas_ha)} ha · klaim {p.tahap_klaim}
+                                                {p.kecamatan} · {p.status_citra ? STATUS_CITRA[p.status_citra] : (p.kondisi_survei ?? '-')} ·{' '}
+                                                {p.tahap_klaim ? `klaim ${p.tahap_klaim}` : 'belum ada klaim'}
                                             </span>
                                         </button>
                                     </li>
@@ -343,7 +419,7 @@ function PanelDetail({ detail, memuat, bisaLapor, onTutup }: { detail: Detail | 
                         {k.kode} · {k.pemilik}
                     </h2>
                     <p className="text-muted-foreground text-sm">
-                        {k.kecamatan}, Kampar · {k.koperasi?.nama}
+                        {[k.desa, k.kecamatan, 'Kampar'].filter(Boolean).join(', ')} · {k.koperasi?.nama}
                     </p>
                 </div>
                 <button onClick={onTutup} aria-label="Tutup">
@@ -358,9 +434,15 @@ function PanelDetail({ detail, memuat, bisaLapor, onTutup }: { detail: Detail | 
                 </div>
                 <div>
                     <dt className="text-muted-foreground text-xs">Tahap yang diklaim</dt>
-                    <dd className="font-medium">
-                        {k.tahap_klaim} ({bulanTahun(k.tanggal_klaim)})
-                    </dd>
+                    <dd className="font-medium">{k.tahap_klaim ? `${k.tahap_klaim} (${bulanTahun(k.tanggal_klaim)})` : 'Belum ada laporan'}</dd>
+                </div>
+                <div>
+                    <dt className="text-muted-foreground text-xs">Kondisi survei citra</dt>
+                    <dd className="font-medium">{k.kondisi_survei ?? '-'}</dd>
+                </div>
+                <div>
+                    <dt className="text-muted-foreground text-xs">Tahun tanam (peta 2021)</dt>
+                    <dd className="font-medium">{k.tahun_tanam ?? '-'}</dd>
                 </div>
                 <div>
                     <dt className="text-muted-foreground text-xs">Status dari citra</dt>
@@ -383,9 +465,14 @@ function PanelDetail({ detail, memuat, bisaLapor, onTutup }: { detail: Detail | 
             )}
 
             <div>
-                <h3 className="mb-1 text-sm font-semibold">Deret waktu Jan 2022 sampai Sep 2026</h3>
+                <h3 className="mb-1 text-sm font-semibold">
+                    Deret waktu {bulanTahun(deret[0]?.bulan)} sampai {bulanTahun(deret[deret.length - 1]?.bulan)}
+                </h3>
                 <GrafikDeret deret={deret} bulanTumbang={k.bulan_tumbang} />
-                <p className="text-muted-foreground mt-1 text-xs">Garis NDVI yang putus berarti citra optik bulan itu tertutup awan; radar VH tetap terbaca.</p>
+                <p className="text-muted-foreground mt-1 text-xs">
+                    Citra asli Sentinel-2 L2A dan Sentinel-1 RTC (Microsoft Planetary Computer), median bulanan blok kebun. Garis NDVI yang putus berarti citra
+                    optik bulan itu tertutup awan.
+                </p>
             </div>
 
             <div className="space-y-1.5 text-sm">

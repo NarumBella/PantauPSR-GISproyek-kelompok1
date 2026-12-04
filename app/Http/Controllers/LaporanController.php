@@ -68,7 +68,9 @@ class LaporanController extends Controller
             'alasan_cek_citra' => $kebun->alasan_verifikasi,
         ]);
 
-        return to_route('laporan.index')->with('pesan', "Laporan {$kebun->kode} terkirim. Hasil cek citra: ".strtoupper($kebun->hasil_verifikasi).'.');
+        $label = ['ok' => 'sesuai', 'cek' => 'perlu dicek', 'bad' => 'tidak sesuai'][$kebun->hasil_verifikasi] ?? '-';
+
+        return to_route('laporan.index')->with('pesan', "Laporan {$kebun->kode} terkirim. Hasil cek citra: {$label}.");
     }
 
     /** Petugas memutuskan laporan: setujui, tolak, atau jadwalkan kunjungan lapangan. */
