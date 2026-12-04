@@ -26,6 +26,9 @@ def tandai(data: dict) -> list[str]:
         v = [r['ndvi'] for deret in bulanan.values() for r in deret if r['bulan'] == b and r['ndvi'] is not None]
         if len(v) >= MIN_KEBUN:
             median_bulan[b] = statistics.median(v)
+    if not median_bulan:  # terlalu sedikit kebun (misalnya satu kebun hasil digitasi): tidak bisa dibandingkan antarkebun
+        data['bulan_kabut'] = []
+        return []
     acuan = statistics.median(median_bulan.values())
     kabut = [b for b, m in median_bulan.items() if m < acuan - AMBANG]
     for deret in bulanan.values():

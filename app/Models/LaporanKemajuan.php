@@ -11,7 +11,8 @@ class LaporanKemajuan extends Model
 
     protected $guarded = ['id'];
 
-    protected $casts = ['bulan_selesai' => 'date', 'diverifikasi_at' => 'datetime'];
+    protected $casts = ['bulan_selesai' => 'date', 'diverifikasi_at' => 'datetime', 'foto_diambil_at' => 'datetime',
+        'foto_lat' => 'float', 'foto_lng' => 'float'];
 
     public function kebun(): BelongsTo
     {

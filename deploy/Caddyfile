@@ -1,0 +1,5 @@
+# HTTPS otomatis untuk domain di variabel DOMAIN (.env). Tanpa domain, isi DOMAIN=:80 untuk HTTP biasa lewat IP VPS.
+{$DOMAIN} {
+	encode gzip
+	reverse_proxy app:8080
+}

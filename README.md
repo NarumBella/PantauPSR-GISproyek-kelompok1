@@ -6,6 +6,19 @@ Sistem membandingkan tahap peremajaan yang dilaporkan koperasi dengan deret wakt
 
 **Teknologi:** Laravel 12 (PHP), React 19 + TypeScript + Inertia.js, Tailwind CSS, Leaflet, PostgreSQL 16 + PostGIS 3.4 (lewat Docker).
 
+## Fitur
+
+| Fitur | Keterangan |
+|---|---|
+| Peta kebun | Poligon kebun, batas kabupaten, sungai OSM dan buffer 100 m, titik survei berfoto, kueri radius (ST_DWithin) |
+| Deteksi status dari citra | Deret NDVI Sentinel-2 dan VH Sentinel-1 bulanan asli; tumbang dikonfirmasi NDVI berikutnya atau radar; bulan berkabut asap dikecualikan |
+| Laporan dan verifikasi | Koperasi melapor tahap, sistem langsung mencocokkan dengan citra, petugas memutuskan |
+| Geotag foto lapangan | Lokasi GPS (EXIF) foto dicek terhadap poligon kebun; foto di luar kebun atau tanpa GPS ditandai |
+| Digitasi poligon | Menggambar dan mengubah batas kebun di peta (admin dan koperasi), divalidasi PostGIS: valid, di dalam Kampar, tidak tumpang tindih |
+| Asisten AI | Tanya-jawab dengan Claude API; semua angka dari tool yang menghitung pasti di PostGIS, sesuai hak akses pengguna (butuh `ANTHROPIC_API_KEY`) |
+| Data survei | Impor CSV dan foto survei, tautan otomatis ke kebun terdekat |
+| Dashboard dan pengguna | Ringkasan per peran, persetujuan akun koperasi, pengaturan peran |
+
 ---
 
 ## Panduan menjalankan di laptop sendiri
@@ -131,11 +144,26 @@ php artisan migrate:fresh --seed
 
 > `migrate:fresh --seed` menghapus semua data lalu mengisi ulang data awal. Pakai juga perintah ini kapan saja ingin mengembalikan data ke kondisi awal.
 
+## Asisten AI (opsional)
+
+Asisten AI memakai Claude API (model `claude-opus-5-5`, berbayar per token). Buat API key di https://console.anthropic.com lalu isi di `.env`:
+
+```dotenv
+ANTHROPIC_API_KEY=isi-key-anda
+```
+
+Tanpa key, menu Asisten AI tetap terbuka tetapi menampilkan pesan bahwa kredensial belum diatur. Jangan commit key ke Git.
+
+## Deploy
+
+Panduan demo lewat Cloudflare Tunnel dan deploy ke VPS (Docker, PostGIS, HTTPS otomatis) ada di [deploy/PANDUAN-DEPLOY.md](deploy/PANDUAN-DEPLOY.md).
+
 ## Masalah yang sering muncul
 
 | Pesan / gejala | Penyebab dan solusi |
 |---|---|
 | `could not find driver` | Ekstensi `pdo_pgsql` belum aktif. Lihat langkah 1. |
+| `cURL error 77: error setting certificate file` | Path sertifikat di `php.ini` (`curl.cainfo`, `openssl.cafile`) menunjuk berkas yang tidak ada. Arahkan ke `cacert.pem` yang ada, misalnya di folder `etc/ssl` Laragon. |
 | `SQLSTATE[08006] ... Connection refused` | Docker Desktop belum jalan atau container belum `healthy`. Jalankan `docker compose up -d` lalu tunggu. |
 | `password authentication failed` | `DB_PASSWORD` di `.env` diubah setelah container dibuat. Kembalikan ke kata sandi awal, atau hapus volume lalu buat ulang: `docker compose down -v`, `docker compose up -d`, `php artisan migrate:fresh --seed`. |
 | `ports are not available ... 5432` | Port 5432 dipakai PostgreSQL lain di laptop. Ganti `DB_PORT=5433` di `.env`, lalu `docker compose up -d` lagi. |
@@ -191,4 +219,11 @@ scripts/.venv/Scripts/python scripts/deret_waktu_asli.py   # NDVI dan VH bulanan
 scripts/.venv/Scripts/python scripts/sungai_osm.py         # sungai OpenStreetMap, sekitar 1 menit
 php artisan migrate:fresh --seed
 php scripts/peta_landing.php                               # titik kebun di ilustrasi landing page
+```
+
+Kebun baru hasil digitasi belum punya deret citra. Ambil citranya (sekitar 3 menit per kebun) dengan:
+
+```bash
+php artisan citra:perbarui          # semua kebun yang belum punya deret
+php artisan citra:perbarui D01      # kebun tertentu
 ```

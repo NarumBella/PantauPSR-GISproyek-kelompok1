@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AsistenController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KebunController;
 use App\Http\Controllers\LaporanController;
@@ -50,10 +51,20 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'aktif'])->group(function () {
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+    // AI agent tanya-jawab (Claude API); jawaban dibatasi hak akses pengguna
+    Route::get('asisten', [AsistenController::class, 'index'])->name('asisten');
+    Route::post('asisten/tanya', [AsistenController::class, 'tanya'])->middleware('throttle:20,1')->name('asisten.tanya');
+
     Route::get('peta', [PetaController::class, 'index'])->name('peta');
     Route::get('peta/sekitar', [PetaController::class, 'sekitar'])->name('peta.sekitar');
 
     Route::get('kebun', [KebunController::class, 'index'])->name('kebun.index');
+    // digitasi poligon kebun: admin untuk semua koperasi, koperasi untuk kebunnya sendiri
+    Route::middleware('peran:admin,koperasi')->group(function () {
+        Route::post('kebun/cek-poligon', [KebunController::class, 'cekPoligon'])->name('kebun.cek');
+        Route::post('kebun', [KebunController::class, 'store'])->name('kebun.store');
+        Route::patch('kebun/{kebun}/geometri', [KebunController::class, 'ubahGeometri'])->name('kebun.geometri');
+    });
     Route::get('kebun/{kebun}', [KebunController::class, 'show'])->name('kebun.show');
 
     Route::get('laporan', [LaporanController::class, 'index'])->name('laporan.index');

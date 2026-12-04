@@ -5,7 +5,7 @@ import { bulanTahun, STATUS_LAPORAN, tanggalPanjang } from '@/lib/status';
 import { cn } from '@/lib/utils';
 import type { BreadcrumbItem, Laporan, Paginasi, SharedData, StatusLaporan } from '@/types';
 import { Head, Link, router, usePage } from '@inertiajs/react';
-import { FilePlus2, ImageIcon } from 'lucide-react';
+import { FilePlus2, ImageIcon, MapPin, MapPinOff } from 'lucide-react';
 import { useState } from 'react';
 
 const breadcrumbs: BreadcrumbItem[] = [{ title: 'Laporan Kemajuan', href: '/laporan' }];
@@ -51,7 +51,8 @@ export default function DaftarLaporan({ laporan, filter }: { laporan: Paginasi<L
                                         {l.kebun?.kode} · {l.kebun?.pemilik}
                                     </Link>
                                     <p className="text-muted-foreground text-sm">
-                                        Tahap <b>{l.tahap}</b> selesai {bulanTahun(l.bulan_selesai)} · diajukan {l.pengaju?.name}, {tanggalPanjang(l.created_at)}
+                                        Tahap <b>{l.tahap}</b> selesai {bulanTahun(l.bulan_selesai)} · diajukan {l.pengaju?.name},{' '}
+                                        {tanggalPanjang(l.created_at)}
                                     </p>
                                 </div>
                                 <LencanaLaporan status={l.status} />
@@ -62,11 +63,16 @@ export default function DaftarLaporan({ laporan, filter }: { laporan: Paginasi<L
                                     <span className="text-muted-foreground text-xs">Cek citra otomatis:</span>
                                     <LencanaHasil hasil={l.hasil_cek_citra} />
                                     {l.foto_path && (
-                                        <a href={`/storage/${l.foto_path}`} target="_blank" className="ml-auto flex items-center gap-1 text-xs hover:underline">
+                                        <a
+                                            href={`/storage/${l.foto_path}`}
+                                            target="_blank"
+                                            className="ml-auto flex items-center gap-1 text-xs hover:underline"
+                                        >
                                             <ImageIcon className="size-3" /> Foto lapangan
                                         </a>
                                     )}
                                 </div>
+                                {l.foto_geotag && <LencanaGeotag laporan={l} />}
                                 <span>{l.alasan_cek_citra}</span>
                             </div>
                             {l.status !== 'diajukan' && l.verifikator && (
@@ -106,13 +112,47 @@ export default function DaftarLaporan({ laporan, filter }: { laporan: Paginasi<L
                                 key={i}
                                 href={t.url ?? '#'}
                                 preserveScroll
-                                className={cn('rounded-md border px-3 py-1 text-sm', t.active && 'bg-primary text-primary-foreground', !t.url && 'pointer-events-none opacity-40')}
-                                dangerouslySetInnerHTML={{ __html: t.label.replace('&laquo; Previous', '&laquo;').replace('Next &raquo;', '&raquo;') }}
+                                className={cn(
+                                    'rounded-md border px-3 py-1 text-sm',
+                                    t.active && 'bg-primary text-primary-foreground',
+                                    !t.url && 'pointer-events-none opacity-40',
+                                )}
+                                dangerouslySetInnerHTML={{
+                                    __html: t.label.replace('&laquo; Previous', '&laquo;').replace('Next &raquo;', '&raquo;'),
+                                }}
                             />
                         ))}
                     </nav>
                 )}
             </div>
         </AppLayout>
+    );
+}
+
+/** Status lokasi GPS foto lapangan terhadap poligon kebun (dibaca dari EXIF di server). */
+function LencanaGeotag({ laporan: l }: { laporan: Laporan }) {
+    const jarak = l.foto_jarak_m ?? 0;
+    const teks =
+        l.foto_geotag === 'di_kebun'
+            ? `Lokasi GPS foto di dalam kebun${jarak > 0 ? ` (selisih ${jarak} m)` : ''}`
+            : l.foto_geotag === 'di_luar'
+              ? `Lokasi GPS foto ${jarak >= 1000 ? `${(jarak / 1000).toLocaleString('id-ID', { maximumFractionDigits: 1 })} km` : `${jarak} m`} dari kebun`
+              : 'Foto tanpa data lokasi GPS';
+    return (
+        <span
+            className={cn(
+                'flex items-center gap-1.5 text-xs',
+                l.foto_geotag === 'di_kebun' ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300',
+            )}
+        >
+            {l.foto_geotag === 'tanpa_gps' ? <MapPinOff className="size-3.5" /> : <MapPin className="size-3.5" />}
+            {teks}
+            {l.foto_lat !== null && l.foto_lng !== null && (
+                <span className="text-muted-foreground">
+                    · {l.foto_lat.toFixed(5)}, {l.foto_lng.toFixed(5)}
+                    {l.foto_diambil_at && ` · diambil ${tanggalPanjang(l.foto_diambil_at)}`}
+                </span>
+            )}
+        </span>
     );
 }

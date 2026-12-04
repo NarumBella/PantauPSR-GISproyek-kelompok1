@@ -6,7 +6,11 @@ Pemakaian (dari folder proyek):
     py -m venv scripts/.venv
     scripts/.venv/Scripts/python -m pip install -r scripts/requirements.txt
     scripts/.venv/Scripts/python scripts/deret_waktu_asli.py
-Lama proses sekitar 15 sampai 30 menit, tergantung koneksi."""
+Lama proses sekitar 15 sampai 60 menit, tergantung koneksi dan luas wilayah.
+Untuk kebun tertentu (dipakai `php artisan citra:perbarui`):
+    scripts/.venv/Scripts/python scripts/deret_waktu_asli.py --masukan kebun.json --keluaran hasil.json --akhir 2026-11
+    (kebun.json berisi daftar {kode, lat, lng})"""
+import argparse
 import json
 import sys
 import time
@@ -23,10 +27,16 @@ from rasterio.windows import from_bounds
 from shapely.geometry import Point, shape
 
 sys.stdout.reconfigure(encoding='utf-8')
-MULAI, AKHIR = '2021-01-01', '2026-11-30'
-BUF = 50
 DATA = Path(__file__).resolve().parent.parent / 'database' / 'data'
-kebun = json.load(open(DATA / 'kebun_survei.json', encoding='utf-8'))
+arg = argparse.ArgumentParser(description='Deret NDVI Sentinel-2 dan VH Sentinel-1 bulanan per kebun')
+arg.add_argument('--masukan', default=str(DATA / 'kebun_survei.json'), help='JSON daftar kebun {kode, lat, lng}')
+arg.add_argument('--keluaran', default=str(DATA / 'deret_waktu_asli.json'))
+arg.add_argument('--akhir', default='2026-11', help='bulan terakhir, YYYY-MM')
+arg = arg.parse_args()
+TH_AKHIR, BL_AKHIR = map(int, arg.akhir.split('-'))
+MULAI, AKHIR = '2021-01-01', f'{arg.akhir}-28'
+BUF = 50
+kebun = json.load(open(arg.masukan, encoding='utf-8'))
 bbox = [min(k['lng'] for k in kebun) - 0.01, min(k['lat'] for k in kebun) - 0.01, max(k['lng'] for k in kebun) + 0.01, max(k['lat'] for k in kebun) + 0.01]
 cat = Client.open('https://planetarycomputer.microsoft.com/api/stac/v1', modifier=pc.sign_inplace)
 
@@ -94,7 +104,7 @@ for nama, daftar, f in [('S2', s2, baca_s2), ('S1', s1, baca_s1)]:
 
 bulan = []
 y, m = 2021, 1
-while (y, m) <= (2026, 11):
+while (y, m) <= (TH_AKHIR, BL_AKHIR):
     bulan.append(f'{y}-{m:02d}')
     y, m = (y + 1, 1) if m == 12 else (y, m + 1)
 
@@ -114,8 +124,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tandai_kabut import tandai  # noqa: E402
 
 print('bulan berkabut asap:', tandai(keluaran))
-json.dump(keluaran, open(DATA / 'deret_waktu_asli.json', 'w'), indent=1)
+json.dump(keluaran, open(arg.keluaran, 'w'), indent=1)
 print('selesai', f'{time.time() - mulai:.0f} detik')
 for k in kebun:
     d = hasil[k['kode']]
-    print(k['kode'], k['kondisi'], '| bulan NDVI:', sum(1 for r in d if r['ndvi'] is not None), '| bulan VH:', sum(1 for r in d if r['vh_db'] is not None))
+    print(k['kode'], k.get('kondisi', ''), '| bulan NDVI:', sum(1 for r in d if r['ndvi'] is not None), '| bulan VH:', sum(1 for r in d if r['vh_db'] is not None))

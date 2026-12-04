@@ -82,6 +82,7 @@ class PetaController extends Controller
             'lapisan' => $lapisan,
             'survei' => ['type' => 'FeatureCollection', 'features' => $survei],
             'pilih' => $request->integer('kebun') ?: null,
+            'pilihan' => KebunController::pilihan(),
             'pilihSurvei' => $request->integer('survei') ?: null,
         ]);
     }

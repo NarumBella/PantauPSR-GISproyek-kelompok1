@@ -93,6 +93,11 @@ export interface Laporan {
     bulan_selesai: string;
     catatan: string | null;
     foto_path: string | null;
+    foto_lat: number | null;
+    foto_lng: number | null;
+    foto_diambil_at: string | null;
+    foto_jarak_m: number | null;
+    foto_geotag: 'di_kebun' | 'di_luar' | 'tanpa_gps' | null;
     hasil_cek_citra: HasilVerifikasi | null;
     alasan_cek_citra: string | null;
     status: StatusLaporan;

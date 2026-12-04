@@ -66,12 +66,22 @@ export default function AjukanLaporan({ kebun, tahap }: { kebun: KebunRingkas[];
                         </div>
                         <div className="grid gap-2">
                             <Label htmlFor="bulan_selesai">Bulan selesai</Label>
-                            <Input id="bulan_selesai" type="month" value={data.bulan_selesai} onChange={(e) => setData('bulan_selesai', e.target.value)} required />
+                            <Input
+                                id="bulan_selesai"
+                                type="month"
+                                value={data.bulan_selesai}
+                                onChange={(e) => setData('bulan_selesai', e.target.value)}
+                                required
+                            />
                             <InputError message={errors.bulan_selesai} />
                         </div>
                     </div>
                     <div className="grid gap-2">
                         <Label htmlFor="foto">Foto lapangan bergeotag (opsional, maks. 5 MB)</Label>
+                        <p className="text-muted-foreground text-xs">
+                            Ambil foto langsung dengan kamera ponsel dengan lokasi (GPS) aktif. Sistem membaca lokasi foto dan mengeceknya terhadap
+                            batas kebun; foto tanpa lokasi atau diambil di luar kebun tidak dihitung sebagai bukti lapangan.
+                        </p>
                         <Input id="foto" type="file" accept="image/*" onChange={(e) => setData('foto', e.target.files?.[0] ?? null)} />
                         {progress && <progress value={progress.percentage} max="100" className="w-full" />}
                         <InputError message={errors.foto} />
