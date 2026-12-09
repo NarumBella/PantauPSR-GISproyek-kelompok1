@@ -21,7 +21,7 @@ export default function DataKebun({ kebun }: { kebun: Kebun[] }) {
             <Head title="Data Kebun" />
             <div className="flex flex-col gap-4 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h1 className="font-display text-2xl font-semibold tracking-tight">Data kebun peserta PSR</h1>
+                    <h1 className="font-display text-2xl font-semibold tracking-tight">Data kebun yang dipantau</h1>
                     <Input value={cari} onChange={(e) => setCari(e.target.value)} placeholder="Cari kebun" className="w-64" />
                 </div>
                 <div className="kaca-padat overflow-x-auto rounded-2xl">

@@ -129,7 +129,7 @@ export default function Welcome({ statistik, contoh, tumbang }: Props) {
                             <span className="block text-[#8a9bbd]">dicek dulu dari orbit.</span>
                         </h1>
                         <p className="text-abu mx-auto mt-6 max-w-xl text-lg leading-relaxed">
-                            Pantau PSR membaca deret waktu citra satelit tiap kebun peserta peremajaan sawit rakyat, lalu membandingkannya dengan
+                            Pantau PSR membaca deret waktu citra satelit tiap kebun sawit rakyat yang dipantau, lalu membandingkannya dengan
                             tahap yang dilaporkan koperasi. Petugas cukup turun ke lapangan untuk kebun yang memang meragukan.
                         </p>
                         <div className="mt-8 flex flex-wrap justify-center gap-3">

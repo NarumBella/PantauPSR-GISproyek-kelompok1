@@ -30,7 +30,7 @@ export default function AuthSplitLayout({ children, title, description }: AuthLa
                     <AdeganOrbit ringkas />
                 </div>
                 <p className="max-w-md text-sm leading-relaxed text-[#b8c6e0]">
-                    Kebun peserta peremajaan sawit rakyat di Kabupaten Kampar, dicek dari deret waktu citra Sentinel-1 dan Sentinel-2.
+                    Kebun sawit rakyat di Kabupaten Kampar dipantau dari deret waktu citra Sentinel-1 dan Sentinel-2.
                 </p>
             </aside>
 
