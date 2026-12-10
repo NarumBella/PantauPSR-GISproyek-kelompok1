@@ -46,7 +46,9 @@ class DeteksiStatus
         $sumber = null;
 
         for ($t = 12; $t < $n && $tumbang === null; $t++) {
-            $base = $this->rata(array_filter(array_slice($nd, $t - 12, 12), fn ($x) => $x !== null));
+            $sebelum = array_values(array_filter(array_slice($nd, $t - 12, 12), fn ($x) => $x !== null));
+            // median, bukan rata-rata: penumbangan bertahap tidak ikut menurunkan acuan
+            $base = $sebelum ? $this->median($sebelum) : null;
             $vbase = $this->rata(array_filter(array_slice($vh, $t - 12, 12), fn ($x) => $x !== null));
             if ($nd[$t] !== null && $base !== null && $nd[$t] < $base - self::AMBANG_NDVI) {
                 $berikut = array_values(array_filter(array_slice($nd, $t + 1, self::BULAN_KONFIRMASI), fn ($x) => $x !== null));

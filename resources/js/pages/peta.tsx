@@ -214,15 +214,16 @@ export default function Peta({ kebun, lapisan, pilih, survei, pilihSurvei, pilih
                         <FokusKebun fitur={fiturDipilih} />
                         <FokusTitik titik={survei.features.find((f) => f.properties.id === pilihSurvei)?.properties} />
                         <LayersControl position="topleft">
-                            <LayersControl.BaseLayer checked name="OpenStreetMap">
-                                <TileLayer attribution="&copy; OpenStreetMap" url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" maxZoom={19} />
-                            </LayersControl.BaseLayer>
-                            <LayersControl.BaseLayer name="Citra satelit (Esri)">
+                            {/* citra satelit sebagai peta dasar bawaan: kondisi kebun langsung terlihat */}
+                            <LayersControl.BaseLayer checked name="Citra satelit (Esri)">
                                 <TileLayer
                                     attribution="Tiles &copy; Esri"
                                     url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
                                     maxZoom={19}
                                 />
+                            </LayersControl.BaseLayer>
+                            <LayersControl.BaseLayer name="OpenStreetMap">
+                                <TileLayer attribution="&copy; OpenStreetMap" url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" maxZoom={19} />
                             </LayersControl.BaseLayer>
                             <LayersControl.Overlay checked name="Batas kabupaten (BPS)">
                                 <GeoJSON

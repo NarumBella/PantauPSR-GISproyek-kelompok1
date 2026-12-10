@@ -23,6 +23,7 @@ class LapisanReferensiSeeder extends Seeder
                 [$f['properties']['nama'], json_encode($f['geometry'])]
             );
         }
+        $this->batasKamparOsm();
 
         // titik [lat, lng] seperti di prototipe; WKT memakai urutan lng lat
         $hutan = [[0.120, 101.0605], [0.180, 101.0605], [0.190, 101.100], [0.115, 101.105]];
@@ -31,6 +32,32 @@ class LapisanReferensiSeeder extends Seeder
         DB::insert("INSERT INTO lapisan_referensi (jenis, nama, sumber, geom)
             VALUES ('hutan', 'Hutan Produksi Terbatas (contoh)', 'Data contoh, bukan peta KLHK', ST_GeomFromText(?, 4326))",
             ['POLYGON(('.$wkt([...$hutan, $hutan[0]]).'))']);
+
+        $this->sungai();
+    }
+
+    /**
+     * Ganti batas Kampar versi ringkas geoBoundaries (590 titik) dengan batas administrasi OpenStreetMap yang lebih detail
+     * (scripts/batas_kampar_osm.py). Kabupaten lain tetap dari geoBoundaries.
+     */
+    public function batasKamparOsm(): void
+    {
+        $berkas = database_path('data/kampar_osm.geojson');
+        if (! file_exists($berkas)) {
+            return;
+        }
+        $f = json_decode(file_get_contents($berkas), true)['features'][0];
+        DB::update(
+            "UPDATE lapisan_referensi SET geom = ST_Multi(ST_MakeValid(ST_SetSRID(ST_GeomFromGeoJSON(?), 4326))), sumber = ?
+             WHERE jenis = 'kabupaten' AND nama = 'Kampar'",
+            [json_encode($f['geometry']), $f['properties']['sumber']]
+        );
+    }
+
+    /** Sungai OpenStreetMap dipotong ke batas Kampar, ditambah buffer untuk tampilan peta. Aman dijalankan ulang. */
+    public function sungai(): void
+    {
+        DB::delete("DELETE FROM lapisan_referensi WHERE jenis IN ('sungai', 'buffer_sungai')");
 
         // sungai asli OpenStreetMap, dipotong ke batas Kabupaten Kampar
         $sungai = json_decode(file_get_contents(database_path('data/sungai_kampar.geojson')), true);

@@ -40,12 +40,13 @@ class PetaController extends Controller
                 ],
             ]);
 
-        // geometri disederhanakan agar ringan dikirim ke peramban: batas kabupaten sekitar 200 m, sungai sekitar 30 m
+        // geometri dikirim ringan ke peramban: Kampar utuh (wilayah kerja), kabupaten lain sekitar 50 m, sungai sekitar 30 m
         // (analisis luas, overlay, dan buffer di AnalisisSpasial tetap memakai geometri asli)
         $lapisan = collect(DB::select("
             SELECT jenis, nama, sumber,
-                   ST_AsGeoJSON(CASE jenis WHEN 'kabupaten' THEN ST_SimplifyPreserveTopology(geom, 0.002)
-                                           WHEN 'sungai' THEN ST_SimplifyPreserveTopology(geom, 0.0003) ELSE geom END, 5) AS geojson
+                   ST_AsGeoJSON(CASE WHEN jenis = 'kabupaten' AND nama = 'Kampar' THEN geom
+                                     WHEN jenis = 'kabupaten' THEN ST_SimplifyPreserveTopology(geom, 0.0005)
+                                     WHEN jenis = 'sungai' THEN ST_SimplifyPreserveTopology(geom, 0.0003) ELSE geom END, 5) AS geojson
             FROM lapisan_referensi"))
             ->groupBy('jenis')
             ->map(fn ($baris) => [

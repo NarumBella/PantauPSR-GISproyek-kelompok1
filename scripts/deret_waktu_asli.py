@@ -9,7 +9,9 @@ Pemakaian (dari folder proyek):
 Lama proses sekitar 15 sampai 60 menit, tergantung koneksi dan luas wilayah.
 Untuk kebun tertentu (dipakai `php artisan citra:perbarui`):
     scripts/.venv/Scripts/python scripts/deret_waktu_asli.py --masukan kebun.json --keluaran hasil.json --akhir 2026-11
-    (kebun.json berisi daftar {kode, lat, lng})"""
+    (kebun.json berisi daftar {kode, lat, lng, geom?})
+Bila kebun membawa poligon (geom, GeoJSON), nilai dihitung dari piksel di dalam poligon yang diperkecil 10 m dari tepinya
+(buffer negatif, agar tidak tercampur jalan atau kebun tetangga). Tanpa poligon dipakai kotak 100 x 100 m di sekitar titik."""
 import argparse
 import json
 import sys
@@ -23,8 +25,11 @@ import planetary_computer as pc
 import rasterio
 from pyproj import Transformer
 from pystac_client import Client
+from rasterio.features import geometry_mask
 from rasterio.windows import from_bounds
+from rasterio.windows import transform as transform_jendela
 from shapely.geometry import Point, shape
+from shapely.ops import transform as proyeksikan
 
 sys.stdout.reconfigure(encoding='utf-8')
 DATA = Path(__file__).resolve().parent.parent / 'database' / 'data'
@@ -43,6 +48,29 @@ cat = Client.open('https://planetarycomputer.microsoft.com/api/stac/v1', modifie
 s2 = list(cat.search(collections=['sentinel-2-l2a'], bbox=bbox, datetime=f'{MULAI}/{AKHIR}', query={'eo:cloud_cover': {'lt': 60}}).items())
 s1 = list(cat.search(collections=['sentinel-1-rtc'], bbox=bbox, datetime=f'{MULAI}/{AKHIR}').items())
 print('adegan S2:', len(s2), '| adegan S1:', len(s1), flush=True)
+
+BUFFER_TEPI_M = 10
+_poligon = {}
+
+
+def area(k, crs, transform_raster):
+    """Jendela baca dan fungsi masker untuk satu kebun pada CRS raster tertentu."""
+    t = Transformer.from_crs('EPSG:4326', crs, always_xy=True)
+    if k.get('geom'):
+        kunci = (k['kode'], str(crs))
+        if kunci not in _poligon:
+            poli = proyeksikan(lambda x, y, z=None: t.transform(x, y), shape(k['geom']))
+            kecil = poli.buffer(-BUFFER_TEPI_M)
+            _poligon[kunci] = kecil if not kecil.is_empty and kecil.area > 0 else poli
+        poli = _poligon[kunci]
+        w = from_bounds(*poli.bounds, transform_raster)
+
+        def masker(bentuk):
+            return geometry_mask([poli], out_shape=bentuk, transform=transform_jendela(w, transform_raster), invert=True)
+        return w, masker
+    x, y = t.transform(k['lng'], k['lat'])
+    return from_bounds(x - BUF, y - BUF, x + BUF, y + BUF, transform_raster), (lambda bentuk: np.ones(bentuk, dtype=bool))
+
 
 obs_s2 = defaultdict(list)   # kode -> [(tanggal, ndvi)]
 obs_s1 = defaultdict(list)   # kode -> [(tanggal, vh_db)]
@@ -66,16 +94,17 @@ def baca_s2(it):
     tgl = it.datetime.date().isoformat()
     offset = 1000.0 if float(it.properties.get('s2:processing_baseline', '0') or 0) >= 4.0 else 0.0
     with rasterio.open(it.assets['B04'].href) as sm, rasterio.open(it.assets['B08'].href) as sn, rasterio.open(it.assets['SCL'].href) as ss:
-        t = Transformer.from_crs('EPSG:4326', sm.crs, always_xy=True)
         for k in di:
-            x, y = t.transform(k['lng'], k['lat'])
-            w = from_bounds(x - BUF, y - BUF, x + BUF, y + BUF, sm.transform)
+            w, masker = area(k, sm.crs, sm.transform)
             m0 = sm.read(1, window=w, boundless=True, fill_value=0).astype('float32')
             n0 = sn.read(1, window=w, boundless=True, fill_value=0).astype('float32')
             m, n = np.clip(m0 - offset, 1, None), np.clip(n0 - offset, 1, None)
-            scl = ss.read(1, window=from_bounds(x - BUF, y - BUF, x + BUF, y + BUF, ss.transform), boundless=True, fill_value=0, out_shape=m.shape)
-            bersih = np.isin(scl, [4, 5]) & (m0 > 0) & (n0 > 0)
-            if bersih.mean() >= 0.6:
+            w_scl, _ = area(k, ss.crs, ss.transform)
+            scl = ss.read(1, window=w_scl, boundless=True, fill_value=0, out_shape=m.shape)
+            dalam = masker(m.shape)
+            bersih = np.isin(scl, [4, 5]) & (m0 > 0) & (n0 > 0) & dalam
+            # minimal 60 % piksel di dalam kebun bebas awan
+            if dalam.sum() > 0 and bersih.sum() / dalam.sum() >= 0.6:
                 obs_s2[k['kode']].append((tgl, float(np.median(((n - m) / (n + m))[bersih]))))
 
 
@@ -86,11 +115,10 @@ def baca_s1(it):
         return
     tgl = it.datetime.date().isoformat()
     with rasterio.open(it.assets['vh'].href) as s:
-        t = Transformer.from_crs('EPSG:4326', s.crs, always_xy=True)
         for k in di:
-            x, y = t.transform(k['lng'], k['lat'])
-            v = s.read(1, window=from_bounds(x - BUF, y - BUF, x + BUF, y + BUF, s.transform), boundless=True, fill_value=0).astype('float32')
-            v = v[np.isfinite(v) & (v > 0)]
+            w, masker = area(k, s.crs, s.transform)
+            v = s.read(1, window=w, boundless=True, fill_value=0).astype('float32')
+            v = v[masker(v.shape) & np.isfinite(v) & (v > 0)]
             if v.size >= 20:
                 obs_s1[k['kode']].append((tgl, float(10 * np.log10(np.median(v)))))
 

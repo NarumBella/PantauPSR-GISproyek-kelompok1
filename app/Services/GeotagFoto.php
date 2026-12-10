@@ -43,7 +43,17 @@ class GeotagFoto
      */
     public function periksa(string $path, int $kebunId): array
     {
-        $titik = $this->baca($path);
+        return $this->periksaTitik($this->baca($path), $kebunId);
+    }
+
+    /**
+     * Cek satu titik lokasi foto terhadap kebun (dipakai juga oleh skenario demo).
+     *
+     * @param  array{lat: float, lng: float, waktu: mixed}|null  $titik
+     * @return array{kolom: array<string, mixed>, di_kebun: bool, catatan: string}
+     */
+    public function periksaTitik(?array $titik, int $kebunId): array
+    {
         if (! $titik) {
             return [
                 'kolom' => ['foto_geotag' => 'tanpa_gps'],

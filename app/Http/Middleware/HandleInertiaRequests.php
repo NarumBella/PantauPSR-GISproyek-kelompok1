@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Kebun;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -49,6 +50,13 @@ class HandleInertiaRequests extends Middleware
             ],
             // jumlah pendaftar koperasi yang menunggu persetujuan, untuk lencana di menu admin
             'menungguPersetujuan' => fn () => $user?->punyaPeran('admin') ? User::where('status', 'menunggu')->count() : 0,
+            // angka agregat (tanpa data pribadi) untuk kartu di halaman masuk dan daftar
+            'statistikPublik' => fn () => $user ? null : [
+                'kebun' => Kebun::count(),
+                'luas_ha' => round((float) Kebun::sum('luas_ha'), 1),
+                'contoh' => Kebun::where('status_citra', 'tumbuh')->whereNotNull('bulan_tumbang')->orderByDesc('bulan_tumbang')
+                    ->first(['kode', 'kecamatan', 'bulan_tumbang'])?->only(['kode', 'kecamatan', 'bulan_tumbang']),
+            ],
         ]);
     }
 }

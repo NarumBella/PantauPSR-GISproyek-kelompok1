@@ -30,7 +30,10 @@ class PerbaruiCitraCommand extends Command
         } elseif (! $this->option('semua')) {
             $q->whereDoesntHave('deretWaktu');
         }
-        $kebun = $q->select('id', 'kode')->selectRaw('ST_Y(ST_Centroid(geom)) AS lat, ST_X(ST_Centroid(geom)) AS lng')->orderBy('kode')->get();
+        // titik di dalam poligon (aman untuk bentuk cekung) dan poligon lengkapnya; skrip citra menghitung piksel di dalam poligon
+        $kebun = $q->select('id', 'kode')
+            ->selectRaw('ST_Y(ST_PointOnSurface(geom)) AS lat, ST_X(ST_PointOnSurface(geom)) AS lng, ST_AsGeoJSON(geom, 7) AS geojson')
+            ->orderBy('kode')->get();
         if ($kebun->isEmpty()) {
             $this->info('Tidak ada kebun yang perlu diperbarui.');
 
@@ -40,7 +43,9 @@ class PerbaruiCitraCommand extends Command
         $akhir = $this->option('akhir') ?: now()->subMonth()->format('Y-m');
         $masukan = storage_path('app/citra_masukan.json');
         $keluaran = storage_path('app/citra_keluaran.json');
-        file_put_contents($masukan, json_encode($kebun->map(fn ($k) => ['kode' => $k->kode, 'lat' => (float) $k->lat, 'lng' => (float) $k->lng])));
+        file_put_contents($masukan, json_encode($kebun->map(fn ($k) => [
+            'kode' => $k->kode, 'lat' => (float) $k->lat, 'lng' => (float) $k->lng, 'geom' => json_decode($k->geojson, true),
+        ])));
         $this->info("Mengambil citra untuk {$kebun->count()} kebun sampai $akhir: ".$kebun->pluck('kode')->implode(', '));
         $mulai = microtime(true);
 

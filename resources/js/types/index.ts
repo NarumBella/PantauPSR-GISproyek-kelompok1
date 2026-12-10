@@ -27,6 +27,7 @@ export interface SharedData {
     auth: Auth;
     flash: { pesan: string | null };
     menungguPersetujuan: number;
+    statistikPublik?: { kebun: number; luas_ha: number; contoh: { kode: string; kecamatan: string; bulan_tumbang: string } | null } | null;
     [key: string]: unknown;
 }
 
