@@ -29,6 +29,25 @@ import {
     useMapEvents,
 } from 'react-leaflet';
 
+/** Ikuti peta dasar yang aktif, supaya garis batas bisa disesuaikan dengan latarnya. */
+function PantauDasar({ onUbah }: { onUbah: (satelit: boolean) => void }) {
+    useMapEvents({ baselayerchange: (e) => onUbah(e.name.startsWith('Citra')) });
+    return null;
+}
+
+/** Gaya batas kabupaten: di citra satelit garis terang dengan pendar, di OSM biru tua. */
+const gayaBatas = (satelit: boolean, lapis: 'pendar' | 'garis') => (f?: Feature) => {
+    const kampar = f?.properties?.nama === 'Kampar';
+    if (lapis === 'pendar') {
+        return kampar
+            ? { color: satelit ? '#fde68a' : '#0b1f3a', weight: satelit ? 9 : 7, opacity: satelit ? 0.35 : 0.12, fillOpacity: 0 }
+            : { weight: 0, opacity: 0, fillOpacity: 0 };
+    }
+    return kampar
+        ? { color: satelit ? '#fff7d6' : '#0b1f3a', weight: 2.5, opacity: 1, fillOpacity: 0 }
+        : { color: satelit ? '#ffffff' : '#0b1f3a', weight: satelit ? 1.2 : 1, opacity: satelit ? 0.75 : 1, dashArray: '4 4', fillOpacity: 0 };
+};
+
 /** Warna kebun yang belum punya klaim tahap (belum dilaporkan koperasi). */
 const WARNA_BELUM = '#64748b';
 
@@ -137,6 +156,7 @@ export default function Peta({ kebun, lapisan, pilih, survei, pilihSurvei, pilih
     }, [pilih]);
     // panel kanan bisa disembunyikan supaya peta terlihat penuh; muncul lagi saat kebun dipilih atau digitasi dimulai
     const [panelTampil, setPanelTampil] = useState(true);
+    const [dasarSatelit, setDasarSatelit] = useState(true);
     useEffect(() => {
         if (dipilih || digitasi) setPanelTampil(true);
     }, [dipilih, digitasi]);
@@ -219,6 +239,7 @@ export default function Peta({ kebun, lapisan, pilih, survei, pilihSurvei, pilih
                         />
                         <FokusKebun fitur={fiturDipilih} />
                         <FokusTitik titik={survei.features.find((f) => f.properties.id === pilihSurvei)?.properties} />
+                        <PantauDasar onUbah={setDasarSatelit} />
                         <LayersControl position="topleft">
                             {/* citra satelit sebagai peta dasar bawaan: kondisi kebun langsung terlihat */}
                             <LayersControl.BaseLayer checked name="Citra satelit (Esri)">
@@ -232,17 +253,21 @@ export default function Peta({ kebun, lapisan, pilih, survei, pilihSurvei, pilih
                                 <TileLayer attribution="&copy; OpenStreetMap" url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" maxZoom={19} />
                             </LayersControl.BaseLayer>
                             <LayersControl.Overlay checked name="Batas kabupaten (BPS)">
-                                <GeoJSON
-                                    data={lapisan.kabupaten}
-                                    style={(f) => ({
-                                        color: '#0b1f3a',
-                                        weight: f?.properties.nama === 'Kampar' ? 2.5 : 1,
-                                        dashArray: f?.properties.nama === 'Kampar' ? undefined : '4 4',
-                                        fillOpacity: 0,
-                                    })}
-                                    onEachFeature={(f, l) => l.bindTooltip(f.properties.nama, { sticky: true })}
-                                    interactive={false}
-                                />
+                                <LayerGroup>
+                                    {/* dua lapis: garis lebar transparan sebagai pendar, lalu garis tipis tajam di atasnya */}
+                                    <GeoJSON
+                                        key={`pendar-${dasarSatelit}`}
+                                        data={lapisan.kabupaten}
+                                        style={gayaBatas(dasarSatelit, 'pendar')}
+                                        interactive={false}
+                                    />
+                                    <GeoJSON
+                                        key={`garis-${dasarSatelit}`}
+                                        data={lapisan.kabupaten}
+                                        style={gayaBatas(dasarSatelit, 'garis')}
+                                        interactive={false}
+                                    />
+                                </LayerGroup>
                             </LayersControl.Overlay>
                             <LayersControl.Overlay checked name="Kawasan hutan (contoh)">
                                 <GeoJSON
