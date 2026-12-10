@@ -275,7 +275,8 @@ export default function Peta({ kebun, lapisan, pilih, survei, pilihSurvei, pilih
                                     style={{ color: '#2e7d32', weight: 1.5, dashArray: '6 4', fillColor: '#2e7d32', fillOpacity: 0.15 }}
                                 />
                             </LayersControl.Overlay>
-                            <LayersControl.Overlay checked name="Sungai OSM dan buffer 100 m">
+                            {/* sungai disembunyikan bawaan agar peta tidak ramai; tetap bisa dinyalakan dari tombol lapisan */}
+                            <LayersControl.Overlay name="Sungai OSM dan buffer 100 m">
                                 <GeoJSON
                                     data={
                                         {
