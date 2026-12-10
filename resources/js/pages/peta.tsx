@@ -13,7 +13,7 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import type { Feature, FeatureCollection, Point, Polygon } from 'geojson';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { ArrowLeft, Crosshair, Droplets, FilePlus2, PenLine, Search, TreePine, X } from 'lucide-react';
+import { ArrowLeft, Crosshair, Droplets, FilePlus2, PanelRightClose, PanelRightOpen, PenLine, Search, TreePine, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import {
     Circle,
@@ -135,6 +135,11 @@ export default function Peta({ kebun, lapisan, pilih, survei, pilihSurvei, pilih
     useEffect(() => {
         setDipilih(pilih);
     }, [pilih]);
+    // panel kanan bisa disembunyikan supaya peta terlihat penuh; muncul lagi saat kebun dipilih atau digitasi dimulai
+    const [panelTampil, setPanelTampil] = useState(true);
+    useEffect(() => {
+        if (dipilih || digitasi) setPanelTampil(true);
+    }, [dipilih, digitasi]);
     const [detail, setDetail] = useState<Detail | null>(null);
     const [memuat, setMemuat] = useState(false);
     const [filterHasil, setFilterHasil] = useState<HasilVerifikasi | 'semua'>('semua');
@@ -372,10 +377,32 @@ export default function Peta({ kebun, lapisan, pilih, survei, pilihSurvei, pilih
                     </div>
 
                     {/* pintasan Asisten AI di atas peta, di kiri panel daftar kebun */}
-                    {!digitasi && <AsistenPeta kode={fiturDipilih?.properties.kode} className="right-3 bottom-6 lg:right-[456px]" />}
+                    {!digitasi && (
+                        <AsistenPeta kode={fiturDipilih?.properties.kode} className={cn('right-3 bottom-6', panelTampil && 'lg:right-[456px]')} />
+                    )}
+
+                    <button
+                        onClick={() => setPanelTampil((t) => !t)}
+                        aria-expanded={panelTampil}
+                        aria-controls="panel-kebun"
+                        title={panelTampil ? 'Sembunyikan panel' : 'Tampilkan panel'}
+                        className={cn(
+                            'kaca-padat absolute top-3 right-3 z-[1001] hidden items-center gap-1.5 rounded-xl px-2.5 py-2 text-sm font-medium shadow-md lg:flex',
+                            panelTampil && 'lg:right-[456px]',
+                        )}
+                    >
+                        {panelTampil ? <PanelRightClose className="size-4" /> : <PanelRightOpen className="size-4" />}
+                        {!panelTampil && 'Daftar kebun'}
+                    </button>
                 </div>
 
-                <aside className="kaca-padat z-[1000] flex flex-col overflow-y-auto rounded-2xl lg:absolute lg:top-3 lg:right-6 lg:bottom-6 lg:w-[420px]">
+                <aside
+                    id="panel-kebun"
+                    className={cn(
+                        'kaca-padat z-[1000] flex flex-col overflow-y-auto rounded-2xl lg:absolute lg:top-3 lg:right-6 lg:bottom-6 lg:w-[420px]',
+                        !panelTampil && 'lg:hidden',
+                    )}
+                >
                     {digitasi ? (
                         <PanelDigitasi
                             mode={digitasi}
