@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 
 export type Appearance = 'light' | 'dark' | 'system';
 
+/** Tema bawaan bila pengguna belum pernah memilih: terang (bukan mengikuti tema sistem operasi). */
+const BAWAAN: Appearance = 'light';
+
 const prefersDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
 
 const applyTheme = (appearance: Appearance) => {
@@ -14,11 +17,11 @@ const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
 const handleSystemThemeChange = () => {
     const currentAppearance = localStorage.getItem('appearance') as Appearance;
-    applyTheme(currentAppearance || 'system');
+    applyTheme(currentAppearance || BAWAAN);
 };
 
 export function initializeTheme() {
-    const savedAppearance = (localStorage.getItem('appearance') as Appearance) || 'system';
+    const savedAppearance = (localStorage.getItem('appearance') as Appearance) || BAWAAN;
 
     applyTheme(savedAppearance);
 
@@ -27,7 +30,7 @@ export function initializeTheme() {
 }
 
 export function useAppearance() {
-    const [appearance, setAppearance] = useState<Appearance>('system');
+    const [appearance, setAppearance] = useState<Appearance>(BAWAAN);
 
     const updateAppearance = (mode: Appearance) => {
         setAppearance(mode);
@@ -37,7 +40,7 @@ export function useAppearance() {
 
     useEffect(() => {
         const savedAppearance = localStorage.getItem('appearance') as Appearance | null;
-        updateAppearance(savedAppearance || 'system');
+        updateAppearance(savedAppearance || BAWAAN);
 
         return () => mediaQuery.removeEventListener('change', handleSystemThemeChange);
     }, []);

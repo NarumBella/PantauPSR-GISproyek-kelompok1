@@ -77,8 +77,8 @@ export default function Welcome({ statistik, contoh, tumbang }: Props) {
                 {/* kepala */}
                 <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-5 sm:px-6">
                     <Link href={route('home')} className="flex items-center gap-2.5">
-                        <span className="bg-kobalt flex size-9 items-center justify-center rounded-xl">
-                            <AppLogoIcon className="size-6 text-white [--logo-titik:#ffd166] [--logo-urat:#2563eb]" />
+                        <span className="flex size-9 items-center justify-center rounded-xl bg-[#0b1f3a] ring-1 ring-white/15">
+                            <AppLogoIcon className="size-5 text-white" />
                         </span>
                         <span className="text-lg font-semibold tracking-tight whitespace-nowrap">Pantau PSR</span>
                     </Link>
@@ -129,8 +129,8 @@ export default function Welcome({ statistik, contoh, tumbang }: Props) {
                             <span className="block text-[#8a9bbd]">dicek dulu dari orbit.</span>
                         </h1>
                         <p className="text-abu mx-auto mt-6 max-w-xl text-lg leading-relaxed">
-                            Pantau PSR membaca deret waktu citra satelit tiap kebun sawit rakyat yang dipantau, lalu membandingkannya dengan
-                            tahap yang dilaporkan koperasi. Petugas cukup turun ke lapangan untuk kebun yang memang meragukan.
+                            Pantau PSR membaca deret waktu citra satelit tiap kebun sawit rakyat yang dipantau, lalu membandingkannya dengan tahap
+                            yang dilaporkan koperasi. Petugas cukup turun ke lapangan untuk kebun yang memang meragukan.
                         </p>
                         <div className="mt-8 flex flex-wrap justify-center gap-3">
                             <Link

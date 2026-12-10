@@ -1,5 +1,6 @@
 import AdeganOrbit from '@/components/adegan-orbit';
 import AppLogoIcon from '@/components/app-logo-icon';
+import { PesanKilat } from '@/components/pesan-kilat';
 import { Link } from '@inertiajs/react';
 
 interface AuthLayoutProps {
@@ -11,8 +12,8 @@ interface AuthLayoutProps {
 function Merek() {
     return (
         <>
-            <span className="bg-kobalt flex size-9 items-center justify-center rounded-xl">
-                <AppLogoIcon className="size-6 text-white [--logo-urat:#2563eb] [--logo-titik:#ffd166]" />
+            <span className="flex size-9 items-center justify-center rounded-xl bg-[#0b1f3a] ring-1 ring-white/15">
+                <AppLogoIcon className="size-5 text-white" />
             </span>
             <span className="text-lg font-semibold tracking-tight">Pantau PSR</span>
         </>
@@ -22,14 +23,16 @@ function Merek() {
 export default function AuthSplitLayout({ children, title, description }: AuthLayoutProps) {
     return (
         <div className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-            <aside className="bg-malam m-3 hidden flex-col justify-between gap-8 rounded-[28px] p-10 text-white shadow-[0_30px_60px_rgba(11,31,58,0.25)] lg:flex">
+            <PesanKilat />
+            {/* panel kaca yang mengikuti tema, sama seperti kotak formulir di kanan */}
+            <aside className="kaca text-malam m-3 hidden flex-col justify-between gap-8 rounded-[28px] p-10 lg:flex dark:text-white">
                 <Link href={route('home')} className="flex items-center gap-2.5">
                     <Merek />
                 </Link>
-                <div className="mx-auto w-full max-w-[420px] overflow-hidden rounded-3xl">
+                <div className="mx-auto w-full max-w-[420px] overflow-hidden rounded-3xl shadow-[0_24px_50px_-16px_rgba(11,31,58,0.45)] ring-1 ring-white/40 dark:ring-white/10">
                     <AdeganOrbit ringkas />
                 </div>
-                <p className="max-w-md text-sm leading-relaxed text-[#b8c6e0]">
+                <p className="text-abu max-w-md text-sm leading-relaxed dark:text-[#b8c6e0]">
                     Kebun sawit rakyat di Kabupaten Kampar dipantau dari deret waktu citra Sentinel-1 dan Sentinel-2.
                 </p>
             </aside>

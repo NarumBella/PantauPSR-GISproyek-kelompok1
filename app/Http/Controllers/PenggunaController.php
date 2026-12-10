@@ -28,8 +28,17 @@ class PenggunaController extends Controller
             'peran' => ['sometimes', Rule::in(User::PERAN)],
         ]);
         abort_if($pengguna->is($request->user()), 422, 'Tidak bisa mengubah akun sendiri.');
+        $lama = $pengguna->status;
         $pengguna->update($v);
 
-        return back()->with('pesan', "Akun {$pengguna->name} diperbarui.");
+        $pesan = match (true) {
+            isset($v['status']) && $v['status'] === 'aktif' && $lama !== 'aktif' => "Akun {$pengguna->name} disetujui. Pengguna kini bisa masuk ke Pantau PSR.",
+            isset($v['status']) && $v['status'] === 'ditolak' && $lama === 'aktif' => "Akun {$pengguna->name} dinonaktifkan.",
+            isset($v['status']) && $v['status'] === 'ditolak' => "Pendaftaran {$pengguna->name} ditolak.",
+            isset($v['peran']) => "Peran {$pengguna->name} diubah.",
+            default => "Akun {$pengguna->name} diperbarui.",
+        };
+
+        return back()->with('pesan', $pesan);
     }
 }

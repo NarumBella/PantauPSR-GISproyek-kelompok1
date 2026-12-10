@@ -95,6 +95,8 @@
 }
 
 :root {
+    /* beri tahu browser tema aktif, supaya kontrol bawaan (daftar pilihan select, scrollbar, kalender) ikut terang/gelap */
+    color-scheme: light;
     --background: #eef3fc;
     --foreground: #0b1f3a;
     --card: rgba(255, 255, 255, 0.62);
@@ -146,6 +148,7 @@
 }
 
 .dark {
+    color-scheme: dark;
     --background: #081326;
     --foreground: #e6edf8;
     --card: rgba(18, 34, 64, 0.55);
@@ -199,6 +202,13 @@
         @apply border-border;
     }
 
+    /* daftar pilihan dropdown memakai warna panel tema, bukan putih bawaan browser */
+    select option,
+    select optgroup {
+        background-color: var(--popover);
+        color: var(--popover-foreground);
+    }
+
     body {
         @apply bg-background text-foreground;
     }
@@ -236,8 +246,7 @@
 @utility latar-terang {
     background-color: #eef3fc;
     background-image:
-        radial-gradient(60rem 40rem at 0% 0%, #c9dcff, transparent 60%),
-        radial-gradient(50rem 40rem at 100% 15%, #ece6ff, transparent 60%),
+        radial-gradient(60rem 40rem at 0% 0%, #c9dcff, transparent 60%), radial-gradient(50rem 40rem at 100% 15%, #ece6ff, transparent 60%),
         radial-gradient(50rem 40rem at 70% 100%, #fde9f3, transparent 60%);
     background-attachment: fixed;
 }
@@ -248,4 +257,16 @@
     --kaca-padat: rgba(255, 255, 255, 0.86);
     --kaca-tepi: rgba(255, 255, 255, 0.8);
     --kaca-bayang: 0 10px 30px rgba(37, 99, 235, 0.08), 0 1px 2px rgba(11, 31, 58, 0.04);
+}
+
+/* pop-up pemberitahuan masuk dari atas */
+@keyframes muncul-kilat {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

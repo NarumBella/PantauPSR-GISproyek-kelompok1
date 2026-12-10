@@ -47,7 +47,10 @@ Route::get('/', function () {
 Route::middleware('auth')->group(function () {
     // halaman tunggu untuk pendaftar koperasi yang belum disetujui admin
     Route::get('akun/menunggu', function () {
-        return auth()->user()->status === 'aktif' ? to_route('dashboard') : Inertia::render('akun/menunggu');
+        // halaman tunggu memeriksa ulang secara berkala; begitu disetujui admin, pengguna langsung diarahkan ke dashboard
+        return auth()->user()->status === 'aktif'
+            ? to_route('dashboard')->with('pesan', 'Akun Anda sudah disetujui admin BPDP. Selamat datang di Pantau PSR!')
+            : Inertia::render('akun/menunggu', ['didaftarkan' => auth()->user()->created_at]);
     })->name('akun.menunggu');
 });
 

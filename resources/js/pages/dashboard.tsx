@@ -1,30 +1,47 @@
+import { BatangTunggal, HasilPerKoperasi, KomposisiHasil } from '@/components/grafik-dashboard';
 import { LencanaHasil, LencanaLaporan } from '@/components/lencana';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import AppLayout from '@/layouts/app-layout';
-import { BatangTunggal, HasilPerKoperasi, KomposisiHasil } from '@/components/grafik-dashboard';
 import { angka, bulanTahun, STATUS_CITRA } from '@/lib/status';
 import type { BreadcrumbItem, HasilVerifikasi, Laporan, SharedData, StatusCitra } from '@/types';
 import { Head, Link, usePage } from '@inertiajs/react';
+import { UserPlus } from 'lucide-react';
 
 interface Props {
     ringkasan: { jumlah_kebun: number; total_luas_ha: number; laporan_menunggu: number; perlu_perhatian: number; belum_dilaporkan: number };
     per_hasil: Partial<Record<HasilVerifikasi, number>>;
     per_status: Partial<Record<StatusCitra, number>>;
     per_koperasi: { koperasi: string; jumlah: number; luas_ha: number; ok: number; cek: number; bad: number }[];
-    perhatian: { id: number; kode: string; pemilik: string; kecamatan: string; tahap_klaim: string; hasil_verifikasi: HasilVerifikasi; alasan_verifikasi: string }[];
+    perhatian: {
+        id: number;
+        kode: string;
+        pemilik: string;
+        kecamatan: string;
+        tahap_klaim: string;
+        hasil_verifikasi: HasilVerifikasi;
+        alasan_verifikasi: string;
+    }[];
     laporan_terbaru: Laporan[];
 }
 
 const breadcrumbs: BreadcrumbItem[] = [{ title: 'Dashboard', href: '/dashboard' }];
 
 export default function Dashboard({ ringkasan, per_hasil, per_status, per_koperasi, perhatian, laporan_terbaru }: Props) {
-    const { auth } = usePage<SharedData>().props;
+    const { auth, menungguPersetujuan } = usePage<SharedData>().props;
     const n = Math.max(1, ringkasan.jumlah_kebun);
     const kartu = [
         { judul: 'Kebun dipantau', nilai: ringkasan.jumlah_kebun, ket: `${per_koperasi.length} koperasi` },
-        { judul: 'Total luas', nilai: `${angka(ringkasan.total_luas_ha, 1)} ha`, ket: `rata-rata ${angka(ringkasan.total_luas_ha / n)} ha per kebun` },
+        {
+            judul: 'Total luas',
+            nilai: `${angka(ringkasan.total_luas_ha, 1)} ha`,
+            ket: `rata-rata ${angka(ringkasan.total_luas_ha / n)} ha per kebun`,
+        },
         { judul: 'Laporan menunggu', nilai: ringkasan.laporan_menunggu, ket: 'belum diputuskan petugas' },
-        { judul: 'Perlu perhatian', nilai: ringkasan.perlu_perhatian, ket: `${angka((ringkasan.perlu_perhatian * 100) / n, 0)}% kebun perlu dicek atau tidak sesuai` },
+        {
+            judul: 'Perlu perhatian',
+            nilai: ringkasan.perlu_perhatian,
+            ket: `${angka((ringkasan.perlu_perhatian * 100) / n, 0)}% kebun perlu dicek atau tidak sesuai`,
+        },
     ];
 
     return (
@@ -39,6 +56,19 @@ export default function Dashboard({ ringkasan, per_hasil, per_status, per_kopera
                             : 'Ringkasan pemantauan peremajaan sawit rakyat di Kabupaten Kampar.'}
                     </p>
                 </div>
+
+                {auth.user.peran === 'admin' && menungguPersetujuan > 0 && (
+                    <Link
+                        href={route('pengguna.index')}
+                        className="flex items-center gap-3 rounded-2xl border border-amber-300/70 bg-amber-50 px-4 py-3 text-sm text-amber-950 transition-colors hover:bg-amber-100 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-100 dark:hover:bg-amber-500/15"
+                    >
+                        <UserPlus className="size-5 shrink-0" />
+                        <span className="flex-1">
+                            <b>{menungguPersetujuan} pendaftar koperasi</b> menunggu persetujuan Anda.
+                        </span>
+                        <span className="font-medium underline-offset-2 hover:underline">Tinjau sekarang</span>
+                    </Link>
+                )}
 
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                     {kartu.map((k) => (
@@ -60,7 +90,9 @@ export default function Dashboard({ ringkasan, per_hasil, per_status, per_kopera
                             {ringkasan.belum_dilaporkan < ringkasan.jumlah_kebun ? (
                                 <KomposisiHasil perHasil={per_hasil} />
                             ) : (
-                                <p className="text-muted-foreground text-sm">Belum ada laporan tahap dari koperasi, jadi belum ada klaim yang dibandingkan dengan citra.</p>
+                                <p className="text-muted-foreground text-sm">
+                                    Belum ada laporan tahap dari koperasi, jadi belum ada klaim yang dibandingkan dengan citra.
+                                </p>
                             )}
                             {ringkasan.belum_dilaporkan > 0 && ringkasan.belum_dilaporkan < ringkasan.jumlah_kebun && (
                                 <p className="text-muted-foreground mt-2 text-xs">{ringkasan.belum_dilaporkan} kebun belum dilaporkan.</p>
@@ -98,7 +130,9 @@ export default function Dashboard({ ringkasan, per_hasil, per_status, per_kopera
                                 ))}
                                 {!perhatian.length && (
                                     <li className="text-muted-foreground py-2 text-sm">
-                                        {ringkasan.belum_dilaporkan === ringkasan.jumlah_kebun ? 'Belum ada klaim yang perlu dicek.' : 'Semua klaim sesuai citra.'}
+                                        {ringkasan.belum_dilaporkan === ringkasan.jumlah_kebun
+                                            ? 'Belum ada klaim yang perlu dicek.'
+                                            : 'Semua klaim sesuai citra.'}
                                     </li>
                                 )}
                             </ul>
@@ -110,7 +144,12 @@ export default function Dashboard({ ringkasan, per_hasil, per_status, per_kopera
                                 <CardTitle className="text-base">Status dari citra</CardTitle>
                             </CardHeader>
                             <CardContent className="px-4">
-                                <BatangTunggal data={(Object.keys(STATUS_CITRA) as StatusCitra[]).map((s) => ({ label: STATUS_CITRA[s], nilai: per_status[s] ?? 0 }))} />
+                                <BatangTunggal
+                                    data={(Object.keys(STATUS_CITRA) as StatusCitra[]).map((s) => ({
+                                        label: STATUS_CITRA[s],
+                                        nilai: per_status[s] ?? 0,
+                                    }))}
+                                />
                             </CardContent>
                         </Card>
                         <Card className="py-4">

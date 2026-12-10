@@ -3,8 +3,8 @@ import AppLogoIcon from './app-logo-icon';
 export default function AppLogo() {
     return (
         <>
-            <div className="bg-kobalt flex aspect-square size-8 shrink-0 items-center justify-center rounded-xl">
-                <AppLogoIcon className="size-6 text-white [--logo-urat:#2563eb] [--logo-titik:#ffd166]" />
+            <div className="flex aspect-square size-8 shrink-0 items-center justify-center rounded-xl bg-[#0b1f3a] ring-1 ring-white/15">
+                <AppLogoIcon className="size-5 text-white" />
             </div>
             <div className="ml-1 grid flex-1 text-left">
                 <span className="font-display truncate text-[15px] leading-none font-semibold tracking-tight">Pantau PSR</span>
