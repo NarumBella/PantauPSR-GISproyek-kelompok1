@@ -3,8 +3,10 @@
 use App\Http\Controllers\AsistenController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EksporController;
+use App\Http\Controllers\EvaluasiController;
 use App\Http\Controllers\KebunController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\LogAsistenController;
 use App\Http\Controllers\PenggunaController;
 use App\Http\Controllers\PetaController;
 use App\Http\Controllers\SurveiController;
@@ -82,6 +84,8 @@ Route::middleware(['auth', 'aktif'])->group(function () {
 
     // data survei lapangan (riil): dilihat admin dan petugas, diimpor admin
     Route::middleware('peran:admin,petugas')->group(function () {
+        // evaluasi kinerja sistem terhadap target proposal
+        Route::get('evaluasi', [EvaluasiController::class, 'index'])->name('evaluasi');
         Route::get('survei', [SurveiController::class, 'index'])->name('survei.index');
         Route::get('survei/template', [SurveiController::class, 'template'])->name('survei.template');
     });
@@ -92,6 +96,9 @@ Route::middleware(['auth', 'aktif'])->group(function () {
     });
 
     Route::middleware('peran:admin')->group(function () {
+        // log asisten AI untuk audit dan uji konsistensi
+        Route::get('asisten/log', [LogAsistenController::class, 'index'])->name('asisten.log');
+        Route::get('asisten/log/ekspor.csv', [LogAsistenController::class, 'ekspor'])->name('asisten.log.ekspor');
         Route::get('pengguna', [PenggunaController::class, 'index'])->name('pengguna.index');
         Route::patch('pengguna/{pengguna}', [PenggunaController::class, 'update'])->name('pengguna.update');
     });

@@ -15,7 +15,7 @@ import {
 } from '@/components/ui/sidebar';
 import { type NavItem, type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
-import { Camera, ChevronLeft, ClipboardList, FilePlus2, LayoutGrid, Map, Sparkles, Sprout, Users } from 'lucide-react';
+import { Camera, ChevronLeft, ClipboardList, FilePlus2, LayoutGrid, Map, ScrollText, Sparkles, Sprout, Target, Users } from 'lucide-react';
 import AppLogo from './app-logo';
 
 export function AppSidebar() {
@@ -30,8 +30,12 @@ export function AppSidebar() {
     ];
     if (peran === 'koperasi') items.push({ title: 'Ajukan Laporan', url: '/laporan/buat', icon: FilePlus2 });
     if (peran !== 'koperasi') items.push({ title: 'Data Survei', url: '/survei', icon: Camera });
+    if (peran !== 'koperasi') items.push({ title: 'Evaluasi Target', url: '/evaluasi', icon: Target });
     items.push({ title: 'Asisten AI', url: '/asisten', icon: Sparkles });
-    if (peran === 'admin') items.push({ title: 'Pengguna', url: '/pengguna', icon: Users, badge: menungguPersetujuan });
+    if (peran === 'admin') {
+        items.push({ title: 'Log Asisten', url: '/asisten/log', icon: ScrollText });
+        items.push({ title: 'Pengguna', url: '/pengguna', icon: Users, badge: menungguPersetujuan });
+    }
 
     // melayang seperti panel kaca; bisa diciutkan jadi deretan ikon (tombol di kepala halaman, klik tepi sidebar, atau Ctrl+B)
     return (

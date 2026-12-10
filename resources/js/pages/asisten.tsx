@@ -103,7 +103,7 @@ export default function Asisten({ model }: { model: string }) {
                     <p className="text-muted-foreground text-sm">
                         Tanyakan kondisi kebun dalam bahasa sehari-hari. Asisten menjawab hanya dari hasil hitungan pasti di basis data PostGIS
                         {auth.user.peran === 'koperasi' ? ' untuk kebun anggota koperasi Anda' : ''}; langkah yang dipakai ditampilkan di bawah setiap
-                        jawaban.
+                        jawaban. Pertanyaan dan jawaban dicatat untuk audit.
                     </p>
                 </div>
 

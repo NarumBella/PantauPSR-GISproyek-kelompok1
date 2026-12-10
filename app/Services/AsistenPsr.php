@@ -35,6 +35,17 @@ Aturan:
 - Gunakan daftar atau tabel singkat bila membandingkan beberapa kebun.
 TEKS;
 
+    /** Batas panjang hasil tool yang disimpan di log (karakter). */
+    public const MAKS_HASIL_LOG = 6000;
+
+    /**
+     * Jejak pertanyaan terakhir untuk log audit. Tetap terisi walau terjadi galat di tengah jalan,
+     * sehingga controller bisa mencatat tool yang sempat dipanggil.
+     *
+     * @var array{langkah: list<array<string, mixed>>, model: ?string, putaran: int, token_masuk: int, token_keluar: int, token_cache: int, status: ?string}
+     */
+    public array $jejak = [];
+
     public function __construct(private ?Client $client = null) {}
 
     /**
@@ -47,6 +58,7 @@ TEKS;
         $messages = array_map(fn ($m) => ['role' => $m['role'] === 'assistant' ? 'assistant' : 'user', 'content' => $m['teks']], $riwayat);
         $messages[] = ['role' => 'user', 'content' => $pertanyaan];
         $langkah = [];
+        $this->jejak = ['langkah' => [], 'model' => null, 'putaran' => 0, 'token_masuk' => 0, 'token_keluar' => 0, 'token_cache' => 0, 'status' => null];
 
         for ($putaran = 0; $putaran < self::MAKS_PUTARAN; $putaran++) {
             $respons = $client->beta->messages->create(
@@ -61,7 +73,15 @@ TEKS;
                 betas: ['server-side-fallback-2026-07-01'],
             );
 
+            $this->jejak['putaran']++;
+            $this->jejak['model'] = $respons->model;
+            $this->jejak['token_masuk'] += $respons->usage->inputTokens;
+            $this->jejak['token_keluar'] += $respons->usage->outputTokens;
+            $this->jejak['token_cache'] += $respons->usage->cacheReadInputTokens ?? 0;
+
             if ($respons->stopReason === 'refusal') {
+                $this->jejak['status'] = 'ditolak';
+
                 return ['jawaban' => 'Maaf, pertanyaan ini tidak bisa dijawab oleh asisten.', 'langkah' => $langkah];
             }
             if ($respons->stopReason !== 'tool_use') {
@@ -71,6 +91,8 @@ TEKS;
                         $teks .= $blok->text;
                     }
                 }
+
+                $this->jejak['status'] = 'selesai';
 
                 return ['jawaban' => trim($teks) ?: 'Maaf, asisten tidak menghasilkan jawaban.', 'langkah' => $langkah];
             }
@@ -82,15 +104,27 @@ TEKS;
                     try {
                         $isi = json_encode($this->jalankan($user, $blok->name, $blok->input), JSON_UNESCAPED_UNICODE);
                         $hasilTool[] = ['type' => 'tool_result', 'toolUseID' => $blok->id, 'content' => $isi];
+                        $galat = false;
                     } catch (\Throwable $e) {
                         report($e);
-                        $hasilTool[] = ['type' => 'tool_result', 'toolUseID' => $blok->id, 'content' => 'Galat: '.$e->getMessage(), 'isError' => true];
+                        $isi = 'Galat: '.$e->getMessage();
+                        $hasilTool[] = ['type' => 'tool_result', 'toolUseID' => $blok->id, 'content' => $isi, 'isError' => true];
+                        $galat = true;
                     }
+                    // hasil tool ikut dicatat: angka di jawaban bisa dicocokkan dengan keluaran tool saat audit
+                    $this->jejak['langkah'][] = [
+                        'tool' => $blok->name,
+                        'input' => $blok->input,
+                        'hasil' => mb_strlen($isi) > self::MAKS_HASIL_LOG ? mb_substr($isi, 0, self::MAKS_HASIL_LOG).' …(dipotong)' : $isi,
+                        'galat' => $galat,
+                    ];
                 }
             }
             $messages[] = ['role' => 'assistant', 'content' => $respons->content];
             $messages[] = ['role' => 'user', 'content' => $hasilTool];
         }
+
+        $this->jejak['status'] = 'batas_putaran';
 
         return ['jawaban' => 'Maaf, pertanyaan ini butuh terlalu banyak langkah. Coba persempit pertanyaannya.', 'langkah' => $langkah];
     }

@@ -42,6 +42,7 @@ class PerbaruiCitraCommand extends Command
         $keluaran = storage_path('app/citra_keluaran.json');
         file_put_contents($masukan, json_encode($kebun->map(fn ($k) => ['kode' => $k->kode, 'lat' => (float) $k->lat, 'lng' => (float) $k->lng])));
         $this->info("Mengambil citra untuk {$kebun->count()} kebun sampai $akhir: ".$kebun->pluck('kode')->implode(', '));
+        $mulai = microtime(true);
 
         $hasil = Process::forever()->run(
             [$this->python(), base_path('scripts/deret_waktu_asli.py'), '--masukan', $masukan, '--keluaran', $keluaran, '--akhir', $akhir],
@@ -49,6 +50,7 @@ class PerbaruiCitraCommand extends Command
         );
         if ($hasil->failed()) {
             $this->error('Skrip citra gagal. Pastikan lingkungan Python sudah disiapkan (lihat README, bagian Memperbarui data citra).');
+            $this->catatRiwayat($kebun->pluck('kode')->all(), $akhir, $mulai, false);
 
             return self::FAILURE;
         }
@@ -73,8 +75,26 @@ class PerbaruiCitraCommand extends Command
         }
         @unlink($masukan);
         @unlink($keluaran);
+        $detik = $this->catatRiwayat($kebun->pluck('kode')->all(), $akhir, $mulai, true);
+        $this->info(sprintf('Selesai dalam %d detik (%.0f detik per kebun).', $detik, $detik / $kebun->count()));
 
         return self::SUCCESS;
+    }
+
+    /** Simpan lama proses untuk evaluasi target waktu analisis. */
+    private function catatRiwayat(array $kode, string $akhir, float $mulai, bool $berhasil): int
+    {
+        $detik = (int) round(microtime(true) - $mulai);
+        DB::table('riwayat_citra')->insert([
+            'jumlah_kebun' => count($kode),
+            'kode_kebun' => implode(',', $kode),
+            'bulan_akhir' => $akhir,
+            'durasi_detik' => $detik,
+            'berhasil' => $berhasil,
+            'created_at' => now(),
+        ]);
+
+        return $detik;
     }
 
     /** Python dari scripts/.venv bila ada, atau PYTHON_CITRA di .env, atau python3. */
