@@ -1,5 +1,7 @@
+import { CariKebunSidebar } from '@/components/cari-kebun-sidebar';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
+import { SakelarTema } from '@/components/sakelar-tema';
 import {
     Sidebar,
     SidebarContent,
@@ -9,10 +11,11 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
     SidebarRail,
+    useSidebar,
 } from '@/components/ui/sidebar';
 import { type NavItem, type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
-import { Camera, ClipboardList, FilePlus2, LayoutGrid, Map, Sparkles, Sprout, Users } from 'lucide-react';
+import { Camera, ChevronLeft, ClipboardList, FilePlus2, LayoutGrid, Map, Sparkles, Sprout, Users } from 'lucide-react';
 import AppLogo from './app-logo';
 
 export function AppSidebar() {
@@ -43,16 +46,35 @@ export function AppSidebar() {
                         </SidebarMenuButton>
                     </SidebarMenuItem>
                 </SidebarMenu>
+                <TombolCiut />
             </SidebarHeader>
 
             <SidebarContent>
+                <CariKebunSidebar />
                 <NavMain items={items} />
             </SidebarContent>
 
             <SidebarFooter>
+                <SakelarTema />
                 <NavUser />
             </SidebarFooter>
             <SidebarRail />
         </Sidebar>
+    );
+}
+
+// tombol bulat yang menempel di tepi kanan panel untuk menciutkan atau membuka sidebar
+function TombolCiut() {
+    const { state, toggleSidebar } = useSidebar();
+    return (
+        <button
+            type="button"
+            onClick={toggleSidebar}
+            aria-label={state === 'expanded' ? 'Ciutkan sidebar' : 'Buka sidebar'}
+            title={state === 'expanded' ? 'Ciutkan sidebar' : 'Buka sidebar'}
+            className="bg-sidebar text-sidebar-foreground hover:text-primary hover:border-primary/60 border-sidebar-border absolute top-7 -right-1 z-30 hidden size-6 items-center justify-center rounded-full border shadow-md backdrop-blur-xl transition-[color,border-color,box-shadow] hover:shadow-[0_0_12px_-2px_var(--primary)] md:flex"
+        >
+            <ChevronLeft className="size-3.5 transition-transform duration-300 group-data-[collapsible=icon]:rotate-180" />
+        </button>
     );
 }

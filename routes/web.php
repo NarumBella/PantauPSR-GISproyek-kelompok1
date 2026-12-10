@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AsistenController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EksporController;
 use App\Http\Controllers\KebunController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PenggunaController;
@@ -65,6 +66,10 @@ Route::middleware(['auth', 'aktif'])->group(function () {
         Route::post('kebun', [KebunController::class, 'store'])->name('kebun.store');
         Route::patch('kebun/{kebun}/geometri', [KebunController::class, 'ubahGeometri'])->name('kebun.geometri');
     });
+    // ekspor laporan sebagai bukti yang dapat diaudit (koperasi hanya kebunnya sendiri)
+    Route::get('kebun/ekspor.csv', [EksporController::class, 'semua'])->name('kebun.ekspor');
+    Route::get('kebun/{kebun}/laporan.pdf', [EksporController::class, 'pdf'])->name('kebun.laporan.pdf');
+    Route::get('kebun/{kebun}/laporan.csv', [EksporController::class, 'csv'])->name('kebun.laporan.csv');
     Route::get('kebun/{kebun}', [KebunController::class, 'show'])->name('kebun.show');
 
     Route::get('laporan', [LaporanController::class, 'index'])->name('laporan.index');

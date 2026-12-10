@@ -3,6 +3,7 @@ import GrafikDeret from '@/components/grafik-deret';
 import { LencanaHasil, LencanaLaporan } from '@/components/lencana';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { UnduhLaporanKebun } from '@/components/unduh-laporan';
 import AppLayout from '@/layouts/app-layout';
 import { angka, bulanTahun, HASIL, STATUS_CITRA } from '@/lib/status';
 import { cn } from '@/lib/utils';
@@ -572,6 +573,8 @@ function PanelDetail({
                     <dd className="font-medium">{bulanTahun(k.bulan_tumbang)}</dd>
                 </div>
             </dl>
+
+            <UnduhLaporanKebun id={k.id} kode={k.kode} />
 
             {hasil && (
                 <div
