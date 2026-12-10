@@ -40,20 +40,111 @@ function tokenXsrf() {
     return c ? decodeURIComponent(c.slice(11)) : '';
 }
 
-/** Format ringan: **tebal**, baris baru, dan daftar berawalan "-" atau angka. */
+/** Teks sebaris: **tebal** dan `kode`. */
+function Sebaris({ teks }: { teks: string }) {
+    return (
+        <>
+            {teks.split(/(\*\*[^*]+\*\*|`[^`]+`)/).map((b, j) =>
+                b.startsWith('**') ? (
+                    <b key={j}>{b.slice(2, -2)}</b>
+                ) : b.startsWith('`') ? (
+                    <code key={j} className="rounded bg-black/[0.06] px-1 text-[0.85em] dark:bg-white/10">
+                        {b.slice(1, -1)}
+                    </code>
+                ) : (
+                    b
+                ),
+            )}
+        </>
+    );
+}
+
+/** Sisipkan baris kosong di antara teks biasa dan tabel, supaya tabel yang menempel pada kalimat tetap dikenali. */
+function pisahkanTabel(teks: string) {
+    const hasil: string[] = [];
+    let sebelumnyaTabel = false;
+    for (const baris of teks.split('\n')) {
+        const tabel = baris.trim().startsWith('|');
+        if (hasil.length && baris.trim() !== '' && tabel !== sebelumnyaTabel) hasil.push('');
+        hasil.push(baris);
+        if (baris.trim() !== '') sebelumnyaTabel = tabel;
+    }
+    return hasil.join('\n');
+}
+
+const selTabel = (baris: string) =>
+    baris
+        .trim()
+        .replace(/^\||\|$/g, '')
+        .split('|')
+        .map((s) => s.trim());
+
+/**
+ * Format ringan untuk jawaban model: paragraf, **tebal**, `kode`, daftar berawalan "-", "*" atau angka,
+ * dan tabel markdown (baris berawalan "|"). Model yang berbeda memakai gaya markdown yang berbeda.
+ */
 function Teks({ teks }: { teks: string }) {
     return (
-        <div className="space-y-1.5 text-sm leading-relaxed">
-            {teks.split(/\n{2,}/).map((paragraf, i) => (
-                <p key={i} className="whitespace-pre-wrap">
-                    {paragraf.split(/(\*\*[^*]+\*\*)/).map((b, j) => (b.startsWith('**') ? <b key={j}>{b.slice(2, -2)}</b> : b))}
-                </p>
-            ))}
+        <div className="space-y-2 text-sm leading-relaxed">
+            {pisahkanTabel(teks)
+                .split(/\n{2,}/)
+                .map((paragraf, i) => {
+                    const baris = paragraf.split('\n').filter((b) => b.trim() !== '');
+                    if (baris.length >= 2 && baris.every((b) => b.trim().startsWith('|'))) {
+                        const [kepala, ...isi] = baris;
+                        const data = isi.filter((b) => !/^\s*\|?\s*:?-{2,}/.test(b));
+                        return (
+                            <div key={i} className="overflow-x-auto">
+                                <table className="w-full text-xs">
+                                    <thead>
+                                        <tr className="border-b border-[var(--kaca-tepi)] text-left">
+                                            {selTabel(kepala).map((s, j) => (
+                                                <th key={j} className="px-2 py-1 font-semibold">
+                                                    <Sebaris teks={s} />
+                                                </th>
+                                            ))}
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {data.map((b, r) => (
+                                            <tr key={r} className="border-b border-[var(--kaca-tepi)] last:border-0">
+                                                {selTabel(b).map((s, j) => (
+                                                    <td key={j} className="px-2 py-1">
+                                                        <Sebaris teks={s} />
+                                                    </td>
+                                                ))}
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        );
+                    }
+                    return (
+                        <p key={i} className="whitespace-pre-wrap">
+                            {baris.map((b, j) => {
+                                const butir = b.match(/^(\s*)[*-]\s+(.*)$/);
+                                return (
+                                    <span key={j}>
+                                        {j > 0 && '\n'}
+                                        {butir ? (
+                                            <>
+                                                {butir[1]}• <Sebaris teks={butir[2]} />
+                                            </>
+                                        ) : (
+                                            <Sebaris teks={b} />
+                                        )}
+                                    </span>
+                                );
+                            })}
+                        </p>
+                    );
+                })}
         </div>
     );
 }
 
-export default function Asisten({ model }: { model: string }) {
+export default function Asisten({ model, penyedia }: { model: string; penyedia: string }) {
     const { auth } = usePage<SharedData>().props;
     const [pesan, setPesan] = useState<Pesan[]>([]);
     const [masukan, setMasukan] = useState('');
@@ -176,7 +267,7 @@ export default function Asisten({ model }: { model: string }) {
                     </Button>
                 </form>
                 <p className="text-muted-foreground text-center text-xs">
-                    Model {model} (Claude API). Jawaban AI dapat keliru; keputusan verifikasi tetap di tangan petugas.
+                    Model {model} ({penyedia}). Jawaban AI dapat keliru; keputusan verifikasi tetap di tangan petugas.
                 </p>
             </div>
         </AppLayout>

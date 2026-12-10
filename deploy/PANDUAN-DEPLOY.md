@@ -47,7 +47,7 @@ APP_DEBUG=false
 APP_URL=https://pantaupsr.contoh.id        # domain yang sudah diarahkan (A record) ke IP VPS
 DOMAIN=pantaupsr.contoh.id                 # sama dengan APP_URL tanpa https://; tanpa domain isi :80
 DB_PASSWORD=kata-sandi-panjang-acak        # jangan pakai kata sandi lokal
-ANTHROPIC_API_KEY=                         # isi untuk mengaktifkan Asisten AI
+ASISTEN_API_KEY=                           # key Gemini (tingkat gratis) untuk mengaktifkan Asisten AI
 ```
 
 Lalu buat kunci aplikasi:
@@ -91,5 +91,5 @@ docker compose -f deploy/docker-compose.prod.yml --env-file .env up -d --build
 
 - Ganti kata sandi semua akun uji (`admin@pantaupsr.test` dan lainnya), atau hapus akun yang tidak dipakai.
 - Pastikan `APP_DEBUG=false`.
-- `ANTHROPIC_API_KEY` hanya di `.env` server; jangan di-commit ke Git.
+- `ASISTEN_API_KEY` (dan `ANTHROPIC_API_KEY` bila memakai Claude) hanya di `.env` server; jangan di-commit ke Git.
 - Batasi akses SSH (kunci SSH, bukan kata sandi) dan buka hanya port 22, 80, 443.

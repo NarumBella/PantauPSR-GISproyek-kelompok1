@@ -4,14 +4,21 @@ namespace App\Services;
 
 use Anthropic\Beta\Messages\BetaToolUseBlock;
 use Anthropic\Client;
+use App\Exceptions\AsistenGagal;
 use App\Models\Kebun;
 use App\Models\LaporanKemajuan;
 use App\Models\User;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 
 /**
  * AI agent tanya-jawab untuk petugas, admin, dan koperasi. Model bahasa hanya merangkai jawaban;
  * semua angka berasal dari tool yang menghitung pasti di PostGIS, dibatasi hak akses pengguna.
+ *
+ * Dua jalur penyedia (ASISTEN_PENYEDIA di .env): "claude" memakai Claude API lewat SDK Anthropic,
+ * selain itu memakai API kompatibel OpenAI (bawaan Groq; juga cocok untuk Gemini, OpenRouter, Ollama).
  */
 class AsistenPsr
 {
@@ -54,11 +61,31 @@ TEKS;
      */
     public function tanya(User $user, array $riwayat, string $pertanyaan): array
     {
+        $this->jejak = ['langkah' => [], 'model' => null, 'putaran' => 0, 'token_masuk' => 0, 'token_keluar' => 0, 'token_cache' => 0, 'status' => null];
+
+        return self::penyedia() === 'claude'
+            ? $this->tanyaClaude($user, $riwayat, $pertanyaan)
+            : $this->tanyaKompatibelOpenAi($user, $riwayat, $pertanyaan);
+    }
+
+    /** Penyedia yang dipakai: "claude" atau nama penyedia kompatibel OpenAI (bawaan "groq"). */
+    public static function penyedia(): string
+    {
+        return strtolower((string) config('services.asisten.penyedia', 'groq'));
+    }
+
+    /** Model yang dipakai penyedia aktif, untuk ditampilkan di halaman asisten. */
+    public static function modelAktif(): string
+    {
+        return self::penyedia() === 'claude' ? self::MODEL : (string) config('services.asisten.model');
+    }
+
+    private function tanyaClaude(User $user, array $riwayat, string $pertanyaan): array
+    {
         $client = $this->client ??= new Client(apiKey: config('services.anthropic.key') ?: null);
         $messages = array_map(fn ($m) => ['role' => $m['role'] === 'assistant' ? 'assistant' : 'user', 'content' => $m['teks']], $riwayat);
         $messages[] = ['role' => 'user', 'content' => $pertanyaan];
         $langkah = [];
-        $this->jejak = ['langkah' => [], 'model' => null, 'putaran' => 0, 'token_masuk' => 0, 'token_keluar' => 0, 'token_cache' => 0, 'status' => null];
 
         for ($putaran = 0; $putaran < self::MAKS_PUTARAN; $putaran++) {
             $respons = $client->beta->messages->create(
@@ -101,23 +128,8 @@ TEKS;
             foreach ($respons->content as $blok) {
                 if ($blok instanceof BetaToolUseBlock) {
                     $langkah[] = ['tool' => $blok->name, 'input' => $blok->input];
-                    try {
-                        $isi = json_encode($this->jalankan($user, $blok->name, $blok->input), JSON_UNESCAPED_UNICODE);
-                        $hasilTool[] = ['type' => 'tool_result', 'toolUseID' => $blok->id, 'content' => $isi];
-                        $galat = false;
-                    } catch (\Throwable $e) {
-                        report($e);
-                        $isi = 'Galat: '.$e->getMessage();
-                        $hasilTool[] = ['type' => 'tool_result', 'toolUseID' => $blok->id, 'content' => $isi, 'isError' => true];
-                        $galat = true;
-                    }
-                    // hasil tool ikut dicatat: angka di jawaban bisa dicocokkan dengan keluaran tool saat audit
-                    $this->jejak['langkah'][] = [
-                        'tool' => $blok->name,
-                        'input' => $blok->input,
-                        'hasil' => mb_strlen($isi) > self::MAKS_HASIL_LOG ? mb_substr($isi, 0, self::MAKS_HASIL_LOG).' …(dipotong)' : $isi,
-                        'galat' => $galat,
-                    ];
+                    [$isi, $galat] = $this->jalankanDanCatat($user, $blok->name, $blok->input);
+                    $hasilTool[] = ['type' => 'tool_result', 'toolUseID' => $blok->id, 'content' => $isi] + ($galat ? ['isError' => true] : []);
                 }
             }
             $messages[] = ['role' => 'assistant', 'content' => $respons->content];
@@ -127,6 +139,135 @@ TEKS;
         $this->jejak['status'] = 'batas_putaran';
 
         return ['jawaban' => 'Maaf, pertanyaan ini butuh terlalu banyak langkah. Coba persempit pertanyaannya.', 'langkah' => $langkah];
+    }
+
+    /**
+     * Jalur penyedia kompatibel OpenAI (Chat Completions + function calling), bawaan Groq.
+     * Loop manual: model meminta tool, server menjalankannya di PostGIS, hasilnya dikirim balik.
+     */
+    private function tanyaKompatibelOpenAi(User $user, array $riwayat, string $pertanyaan): array
+    {
+        $url = rtrim((string) config('services.asisten.url'), '/').'/chat/completions';
+        $key = (string) config('services.asisten.key');
+        $model = (string) config('services.asisten.model');
+        if ($key === '' && ! str_contains($url, 'localhost') && ! str_contains($url, '127.0.0.1')) {
+            throw new AsistenGagal('API key asisten belum diatur. Isi ASISTEN_API_KEY di file .env server.', 503);
+        }
+
+        $messages = [['role' => 'system', 'content' => self::SISTEM]];
+        foreach ($riwayat as $m) {
+            $messages[] = ['role' => $m['role'] === 'assistant' ? 'assistant' : 'user', 'content' => $m['teks']];
+        }
+        $messages[] = ['role' => 'user', 'content' => $pertanyaan];
+        $tools = array_map(fn ($t) => ['type' => 'function', 'function' => [
+            'name' => $t['name'], 'description' => $t['description'], 'parameters' => $t['inputSchema'],
+        ]], self::tools());
+        $langkah = [];
+
+        for ($putaran = 0; $putaran < self::MAKS_PUTARAN; $putaran++) {
+            $badan = [
+                'model' => $model,
+                'messages' => $messages,
+                'tools' => $tools,
+                'tool_choice' => 'auto',
+                'temperature' => 0.2,   // rendah agar pemilihan tool stabil dan jawaban konsisten
+                'max_completion_tokens' => 4096,
+            ];
+            // penalaran rendah cukup untuk memilih tool dan merangkum; jauh lebih cepat (Gemini dan gpt-oss mendukung)
+            if ($penalaran = config('services.asisten.penalaran')) {
+                $badan['reasoning_effort'] = $penalaran;
+            }
+            try {
+                // server penyedia gratis kadang penuh (500/503): coba ulang sekali setelah jeda singkat
+                $r = Http::withToken($key)->acceptJson()->timeout(90)
+                    ->retry(2, 2000, fn ($e) => $e instanceof RequestException && in_array($e->response->status(), [500, 502, 503], true), throw: false)
+                    ->post($url, $badan);
+            } catch (ConnectionException) {
+                throw new AsistenGagal('Server tidak dapat terhubung ke penyedia asisten. Periksa koneksi internet server.', 503);
+            }
+            if ($r->status() === 401 || $r->status() === 403) {
+                throw new AsistenGagal('API key asisten tidak valid. Periksa ASISTEN_API_KEY di file .env server.', 503);
+            }
+            if ($r->status() === 503) {
+                throw new AsistenGagal('Server penyedia asisten sedang penuh. Coba lagi beberapa saat lagi.', 503);
+            }
+            if ($r->status() === 429) {
+                throw new AsistenGagal('Kuota gratis penyedia asisten sedang habis. Coba lagi beberapa saat lagi.', 429);
+            }
+            if ($r->failed()) {
+                report(new \RuntimeException("Penyedia asisten {$r->status()}: ".mb_substr($r->body(), 0, 500)));
+                throw new AsistenGagal("Penyedia asisten mengembalikan galat ({$r->status()}).", 502);
+            }
+
+            $j = $r->json();
+            $this->jejak['putaran']++;
+            $this->jejak['model'] = $j['model'] ?? $model;
+            $this->jejak['token_masuk'] += (int) ($j['usage']['prompt_tokens'] ?? 0);
+            $this->jejak['token_keluar'] += (int) ($j['usage']['completion_tokens'] ?? 0);
+            $this->jejak['token_cache'] += (int) ($j['usage']['prompt_tokens_details']['cached_tokens'] ?? 0);
+
+            $pilihan = $j['choices'][0] ?? [];
+            $pesan = $pilihan['message'] ?? [];
+            $panggilan = $pesan['tool_calls'] ?? [];
+
+            if (($pilihan['finish_reason'] ?? null) === 'content_filter') {
+                $this->jejak['status'] = 'ditolak';
+
+                return ['jawaban' => 'Maaf, pertanyaan ini tidak bisa dijawab oleh asisten.', 'langkah' => $langkah];
+            }
+            if (! $panggilan) {
+                // beberapa model terbuka menulis penalarannya di <think>...</think>; jangan ditampilkan
+                $teks = trim(preg_replace('/<think>.*?<\/think>/s', '', (string) ($pesan['content'] ?? '')));
+                $this->jejak['status'] = 'selesai';
+
+                return ['jawaban' => $teks ?: 'Maaf, asisten tidak menghasilkan jawaban.', 'langkah' => $langkah];
+            }
+
+            $messages[] = ['role' => 'assistant', 'content' => $pesan['content'] ?? null, 'tool_calls' => $panggilan];
+            foreach ($panggilan as $p) {
+                $nama = $p['function']['name'] ?? '';
+                $input = json_decode($p['function']['arguments'] ?? '{}', true);
+                if (! is_array($input)) {
+                    // argumen bukan JSON yang sah: beri tahu model supaya memperbaiki panggilannya
+                    $isi = 'Galat: argumen tool bukan JSON yang sah.';
+                    $this->jejak['langkah'][] = ['tool' => $nama, 'input' => [], 'hasil' => $isi, 'galat' => true];
+                } else {
+                    $langkah[] = ['tool' => $nama, 'input' => $input];
+                    [$isi] = $this->jalankanDanCatat($user, $nama, $input);
+                }
+                $messages[] = ['role' => 'tool', 'tool_call_id' => $p['id'] ?? '', 'name' => $nama, 'content' => $isi];
+            }
+        }
+
+        $this->jejak['status'] = 'batas_putaran';
+
+        return ['jawaban' => 'Maaf, pertanyaan ini butuh terlalu banyak langkah. Coba persempit pertanyaannya.', 'langkah' => $langkah];
+    }
+
+    /**
+     * Jalankan tool lalu catat ke jejak log. Hasil tool ikut dicatat supaya angka di jawaban
+     * bisa dicocokkan dengan keluaran tool saat audit.
+     *
+     * @return array{0: string, 1: bool} isi hasil (JSON) dan apakah galat
+     */
+    private function jalankanDanCatat(User $user, string $nama, array $input): array
+    {
+        try {
+            $isi = json_encode($this->jalankan($user, $nama, $input), JSON_UNESCAPED_UNICODE);
+            $galat = false;
+        } catch (\Throwable $e) {
+            report($e);
+            $isi = 'Galat: '.$e->getMessage();
+            $galat = true;
+        }
+        $this->jejak['langkah'][] = [
+            'tool' => $nama,
+            'input' => $input,
+            'hasil' => mb_strlen($isi) > self::MAKS_HASIL_LOG ? mb_substr($isi, 0, self::MAKS_HASIL_LOG).' …(dipotong)' : $isi,
+            'galat' => $galat,
+        ];
+
+        return [$isi, $galat];
     }
 
     /** Jalankan satu tool. Semua kueri dibatasi kebun yang boleh dilihat pengguna. */

@@ -6,6 +6,7 @@ use Anthropic\Core\Exceptions\APIConnectionException;
 use Anthropic\Core\Exceptions\APIStatusException;
 use Anthropic\Core\Exceptions\AuthenticationException;
 use Anthropic\Core\Exceptions\RateLimitException;
+use App\Exceptions\AsistenGagal;
 use App\Models\LogAsisten;
 use App\Services\AsistenPsr;
 use Illuminate\Http\JsonResponse;
@@ -17,7 +18,12 @@ class AsistenController extends Controller
 {
     public function index(): Response
     {
-        return Inertia::render('asisten', ['model' => AsistenPsr::MODEL]);
+        $penyedia = AsistenPsr::penyedia();
+
+        return Inertia::render('asisten', [
+            'model' => AsistenPsr::modelAktif(),
+            'penyedia' => $penyedia === 'claude' ? 'Claude API' : ucfirst($penyedia),
+        ]);
     }
 
     /** Satu pertanyaan ke asisten. Riwayat percakapan dikirim peramban (teks saja), server tidak menyimpannya. */
@@ -37,6 +43,8 @@ class AsistenController extends Controller
         try {
             $hasil = $asisten->tanya($request->user(), $v['riwayat'] ?? [], $v['pertanyaan']);
             $respons = response()->json($hasil);
+        } catch (AsistenGagal $e) {
+            $respons = $this->galat($galat = $e->getMessage(), $e->status);
         } catch (AuthenticationException) {
             $respons = $this->galat($galat = 'Kredensial Claude API belum diatur atau tidak valid. Isi ANTHROPIC_API_KEY di file .env server.', 503);
         } catch (RateLimitException) {

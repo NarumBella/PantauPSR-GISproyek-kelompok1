@@ -15,7 +15,7 @@ Sistem membandingkan tahap peremajaan yang dilaporkan koperasi dengan deret wakt
 | Laporan dan verifikasi | Koperasi melapor tahap, sistem langsung mencocokkan dengan citra, petugas memutuskan |
 | Geotag foto lapangan | Lokasi GPS (EXIF) foto dicek terhadap poligon kebun; foto di luar kebun atau tanpa GPS ditandai |
 | Digitasi poligon | Menggambar dan mengubah batas kebun di peta (admin dan koperasi), divalidasi PostGIS: valid, di dalam Kampar, tidak tumpang tindih |
-| Asisten AI | Tanya-jawab dengan Claude API; semua angka dari tool yang menghitung pasti di PostGIS, sesuai hak akses pengguna (butuh `ANTHROPIC_API_KEY`) |
+| Asisten AI | Tanya-jawab dengan LLM (bawaan Gemini, bisa diganti Groq atau Claude API); semua angka dari tool yang menghitung pasti di PostGIS, sesuai hak akses pengguna |
 | Data survei | Impor CSV dan foto survei, tautan otomatis ke kebun terdekat |
 | Dashboard dan pengguna | Ringkasan per peran, persetujuan akun koperasi, pengaturan peran |
 
@@ -146,13 +146,23 @@ php artisan migrate:fresh --seed
 
 ## Asisten AI (opsional)
 
-Asisten AI memakai Claude API (model `claude-opus-5-5`, berbayar per token). Buat API key di https://console.anthropic.com lalu isi di `.env`:
+Asisten AI memanggil model bahasa dengan *function calling*: model memilih tool, server menghitungnya di PostGIS, lalu model merangkai jawaban. Penyedia diatur di `.env`.
+
+**Gemini (bawaan, ada tingkat gratis).** Buat key di https://aistudio.google.com/apikey (pakai akun Google pribadi), lalu isi:
 
 ```dotenv
-ANTHROPIC_API_KEY=isi-key-anda
+ASISTEN_PENYEDIA=gemini
+ASISTEN_URL=https://generativelanguage.googleapis.com/v1beta/openai
+ASISTEN_MODEL=gemini-3.5-flash-lite
+ASISTEN_API_KEY=isi-key-gemini
+ASISTEN_PENALARAN=low
 ```
 
-Tanpa key, menu Asisten AI tetap terbuka tetapi menampilkan pesan bahwa kredensial belum diatur. Jangan commit key ke Git.
+`gemini-3.5-flash-lite` menjawab sekitar 1,5 detik. `gemini-3.8-flash` di tingkat gratis bisa butuh lebih dari 1 menit per permintaan. Penyedia lain yang kompatibel OpenAI juga bisa dipakai dengan mengganti `ASISTEN_URL` dan `ASISTEN_MODEL`, misalnya Groq (`https://api.groq.com/openai/v1`, model `openai/gpt-oss-120b`) atau Ollama lokal (`http://localhost:11434/v1`, tanpa key).
+
+**Claude API (berbayar per token, model `claude-opus-5-5`).** Isi `ASISTEN_PENYEDIA=claude` dan `ANTHROPIC_API_KEY`.
+
+Tanpa key, menu Asisten AI tetap terbuka tetapi menampilkan pesan bahwa kredensial belum diatur. Jangan commit key ke Git. Setiap pertanyaan tercatat di menu Log Asisten (admin).
 
 ## Deploy
 

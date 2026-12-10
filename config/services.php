@@ -29,6 +29,15 @@ return [
         'key' => env('ANTHROPIC_API_KEY'),
     ],
 
+    // Asisten AI: "claude" memakai ANTHROPIC_API_KEY; selain itu API kompatibel OpenAI (bawaan Gemini, ada tingkat gratis)
+    'asisten' => [
+        'penyedia' => env('ASISTEN_PENYEDIA', 'gemini'),
+        'url' => env('ASISTEN_URL', 'https://generativelanguage.googleapis.com/v1beta/openai'),
+        'model' => env('ASISTEN_MODEL', 'gemini-3.5-flash-lite'),
+        'key' => env('ASISTEN_API_KEY'),
+        'penalaran' => env('ASISTEN_PENALARAN', 'low'),   // reasoning_effort: low, medium, high; kosongkan bila penyedia menolak
+    ],
+
     'resend' => [
         'key' => env('RESEND_KEY'),
     ],
