@@ -1,3 +1,4 @@
+import { AsistenPeta } from '@/components/asisten/asisten-peta';
 import { AlatDigitasi, PanelDigitasi, type ModeDigitasi, type PilihanKebun } from '@/components/digitasi-kebun';
 import GrafikDeret from '@/components/grafik-deret';
 import { LencanaHasil, LencanaLaporan } from '@/components/lencana';
@@ -369,6 +370,9 @@ export default function Peta({ kebun, lapisan, pilih, survei, pilihSurvei, pilih
                             Belum dilaporkan ({jumlah.belum})
                         </div>
                     </div>
+
+                    {/* pintasan Asisten AI di atas peta, di kiri panel daftar kebun */}
+                    {!digitasi && <AsistenPeta kode={fiturDipilih?.properties.kode} className="right-3 bottom-6 lg:right-[456px]" />}
                 </div>
 
                 <aside className="kaca-padat z-[1000] flex flex-col overflow-y-auto rounded-2xl lg:absolute lg:top-3 lg:right-6 lg:bottom-6 lg:w-[420px]">

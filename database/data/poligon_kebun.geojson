@@ -1,0 +1,1312 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S01",
+    "luas_ha": 11.81,
+    "keterangan_batas": "Blok dibatasi jalan utara, jalan setapak timur, jalur rumput selatan, jalan diagonal barat"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.0762143,
+       0.4658624
+      ],
+      [
+       101.0778558,
+       0.4658624
+      ],
+      [
+       101.0778558,
+       0.4625473
+      ],
+      [
+       101.0743475,
+       0.4625473
+      ],
+      [
+       101.0743475,
+       0.4636845
+      ],
+      [
+       101.0762143,
+       0.4658624
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S02",
+    "luas_ha": 4.57,
+    "keterangan_batas": "Blok sawit dewasa; timur berbatasan tanaman muda, utara bukaan lahan"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.3288355,
+       -0.0344396
+      ],
+      [
+       101.3306594,
+       -0.0345469
+      ],
+      [
+       101.3307667,
+       -0.0362635
+      ],
+      [
+       101.329962,
+       -0.036639
+      ],
+      [
+       101.3288355,
+       -0.0363171
+      ],
+      [
+       101.3288355,
+       -0.0344396
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S03",
+    "luas_ha": 6.94,
+    "keterangan_batas": "Blok sawit dewasa di timur jalan tanah; timur dan selatan berbatasan tanaman muda"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.1809063,
+       0.2210886
+      ],
+      [
+       101.1815715,
+       0.2215177
+      ],
+      [
+       101.1818933,
+       0.2206594
+      ],
+      [
+       101.1815715,
+       0.2191574
+      ],
+      [
+       101.1816251,
+       0.2177627
+      ],
+      [
+       101.1806059,
+       0.2177627
+      ],
+      [
+       101.1793184,
+       0.2178699
+      ],
+      [
+       101.1797476,
+       0.2189428
+      ],
+      [
+       101.180284,
+       0.2200157
+      ],
+      [
+       101.1809063,
+       0.2210886
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S04",
+    "luas_ha": 5.41,
+    "keterangan_batas": "Blok sawit dewasa di lereng; utara dibatasi jalan setapak, timur tanaman muda"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.1469817,
+       0.3037748
+      ],
+      [
+       101.1477327,
+       0.3038285
+      ],
+      [
+       101.1491275,
+       0.3039358
+      ],
+      [
+       101.1492884,
+       0.3032384
+      ],
+      [
+       101.1491275,
+       0.301951
+      ],
+      [
+       101.1482692,
+       0.3018437
+      ],
+      [
+       101.1468744,
+       0.3020583
+      ],
+      [
+       101.1469817,
+       0.3037748
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S05",
+    "luas_ha": 7.9,
+    "keterangan_batas": "Blok sawit dewasa; utara jalur bukaan, timur dan barat tanaman muda; batas selatan kurang jelas"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.1513484,
+       -0.1241433
+      ],
+      [
+       101.1527431,
+       -0.1246582
+      ],
+      [
+       101.1527967,
+       -0.12645
+      ],
+      [
+       101.1523676,
+       -0.1273619
+      ],
+      [
+       101.150651,
+       -0.1273619
+      ],
+      [
+       101.1505437,
+       -0.1258599
+      ],
+      [
+       101.1504364,
+       -0.1246797
+      ],
+      [
+       101.1513484,
+       -0.1241433
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S06",
+    "luas_ha": 8.3,
+    "keterangan_batas": "Blok sawit dewasa; barat laut dibatasi jalan setapak, utara dan timur tanaman lebih muda; batas selatan kurang jelas"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.353147,
+       0.2363449
+      ],
+      [
+       101.3543272,
+       0.2369886
+      ],
+      [
+       101.3552928,
+       0.2365058
+      ],
+      [
+       101.355722,
+       0.2357011
+      ],
+      [
+       101.355722,
+       0.2341991
+      ],
+      [
+       101.3544345,
+       0.23377
+      ],
+      [
+       101.353147,
+       0.2341991
+      ],
+      [
+       101.353147,
+       0.2363449
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S07",
+    "luas_ha": 12.29,
+    "keterangan_batas": "Blok tanaman muda yang kontras dengan sawit di sekitarnya"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.3853389,
+       0.2707599
+      ],
+      [
+       101.3859022,
+       0.2707599
+      ],
+      [
+       101.3854301,
+       0.2635596
+      ],
+      [
+       101.3840407,
+       0.2635596
+      ],
+      [
+       101.3840219,
+       0.2657094
+      ],
+      [
+       101.3834426,
+       0.265747
+      ],
+      [
+       101.3853389,
+       0.2707599
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S08",
+    "luas_ha": 14.42,
+    "keterangan_batas": "Petak di antara jalan kebun (utara, timur, selatan) dan jalan diagonal (barat daya)"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.3112724,
+       0.218106
+      ],
+      [
+       101.3153493,
+       0.2181274
+      ],
+      [
+       101.3153493,
+       0.2151234
+      ],
+      [
+       101.3118088,
+       0.2151234
+      ],
+      [
+       101.3113797,
+       0.2163572
+      ],
+      [
+       101.3112724,
+       0.218106
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S09",
+    "luas_ha": 22.13,
+    "keterangan_batas": "Blok di antara jalan kebun barat, timur, utara dan jalan diagonal selatan"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.2783241,
+       0.2311521
+      ],
+      [
+       101.2821436,
+       0.2311736
+      ],
+      [
+       101.2820899,
+       0.2270752
+      ],
+      [
+       101.2796974,
+       0.2262169
+      ],
+      [
+       101.2783349,
+       0.2257878
+      ],
+      [
+       101.2783241,
+       0.2311521
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S10",
+    "luas_ha": 9.29,
+    "keterangan_batas": "Utara jalan kebun, selatan jalan diagonal; batas barat dan timur perkiraan"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.2496567,
+       0.2408724
+      ],
+      [
+       101.2508583,
+       0.2414088
+      ],
+      [
+       101.2537336,
+       0.2414303
+      ],
+      [
+       101.2537336,
+       0.2402287
+      ],
+      [
+       101.2522316,
+       0.2396386
+      ],
+      [
+       101.2508583,
+       0.2392094
+      ],
+      [
+       101.2496567,
+       0.2387803
+      ],
+      [
+       101.2496567,
+       0.2408724
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S11",
+    "luas_ha": 14.9,
+    "keterangan_batas": "Blok sawit gelap yang kontras dengan tanaman muda di barat, utara, dan timur"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.0309386,
+       0.418732
+      ],
+      [
+       101.032387,
+       0.4189466
+      ],
+      [
+       101.0336745,
+       0.4190539
+      ],
+      [
+       101.0342109,
+       0.4173373
+      ],
+      [
+       101.0345328,
+       0.4156207
+      ],
+      [
+       101.0336745,
+       0.414977
+      ],
+      [
+       101.0328162,
+       0.414977
+      ],
+      [
+       101.0318506,
+       0.4154062
+      ],
+      [
+       101.0309386,
+       0.4154062
+      ],
+      [
+       101.0309386,
+       0.418732
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S12",
+    "luas_ha": 10.98,
+    "keterangan_batas": "Utara berbatasan hutan/semak, barat semak; batas timur dan selatan perkiraan"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       100.5324233,
+       0.4361444
+      ],
+      [
+       100.5357492,
+       0.4361444
+      ],
+      [
+       100.5357492,
+       0.4334623
+      ],
+      [
+       100.5324233,
+       0.4334623
+      ],
+      [
+       100.5324233,
+       0.4361444
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S13",
+    "luas_ha": 7.65,
+    "keterangan_batas": "Utara berbatasan blok sawit lebih tua; batas lain perkiraan"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       100.8965707,
+       0.3643488
+      ],
+      [
+       100.898931,
+       0.3643488
+      ],
+      [
+       100.8990383,
+       0.3617739
+      ],
+      [
+       100.8965707,
+       0.3617739
+      ],
+      [
+       100.8965707,
+       0.3643488
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S14",
+    "luas_ha": 6.18,
+    "keterangan_batas": "Utara dibatasi jalan setapak melengkung; batas lain perkiraan"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       100.8985662,
+       0.3785857
+      ],
+      [
+       100.9000683,
+       0.3783389
+      ],
+      [
+       100.9013557,
+       0.3781244
+      ],
+      [
+       100.901463,
+       0.3766009
+      ],
+      [
+       100.9000683,
+       0.3764936
+      ],
+      [
+       100.8986735,
+       0.3766009
+      ],
+      [
+       100.8985662,
+       0.3785857
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S15",
+    "luas_ha": 5.87,
+    "keterangan_batas": "Barat dibatasi jalan setapak, utara tanaman muda; batas timur dan selatan perkiraan"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.4180887,
+       0.2800537
+      ],
+      [
+       101.4195907,
+       0.2800537
+      ],
+      [
+       101.4196444,
+       0.2774252
+      ],
+      [
+       101.4171231,
+       0.2774252
+      ],
+      [
+       101.4177668,
+       0.2782835
+      ],
+      [
+       101.4179814,
+       0.2789272
+      ],
+      [
+       101.4180887,
+       0.2800537
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S16",
+    "luas_ha": 12.79,
+    "keterangan_batas": "Kebun berparit seragam; barat dan selatan dibatasi parit; batas timur dan utara perkiraan"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.4380121,
+       0.284313
+      ],
+      [
+       101.4410377,
+       0.284313
+      ],
+      [
+       101.4410377,
+       0.2808798
+      ],
+      [
+       101.4380121,
+       0.2808798
+      ],
+      [
+       101.4380121,
+       0.284313
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S17",
+    "luas_ha": 11.6,
+    "keterangan_batas": "Timur dan selatan dibatasi jalan tanah; batas barat dan utara perkiraan"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.4558327,
+       0.3492
+      ],
+      [
+       101.4595878,
+       0.3492
+      ],
+      [
+       101.4588368,
+       0.3477838
+      ],
+      [
+       101.4581072,
+       0.3464964
+      ],
+      [
+       101.4567983,
+       0.3457132
+      ],
+      [
+       101.4558327,
+       0.3457668
+      ],
+      [
+       101.4558327,
+       0.3492
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S18",
+    "luas_ha": 9.21,
+    "keterangan_batas": "Utara berbatasan petak tanaman muda; batas lain perkiraan"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.1356628,
+       0.4647144
+      ],
+      [
+       101.138345,
+       0.4647144
+      ],
+      [
+       101.138345,
+       0.461925
+      ],
+      [
+       101.1356628,
+       0.461925
+      ],
+      [
+       101.1356628,
+       0.4647144
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S19",
+    "luas_ha": 12.46,
+    "keterangan_batas": "Selatan dibatasi jalan kebun, timur laut berbatasan bukaan dan tanaman muda; batas barat perkiraan"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.3030756,
+       0.3064141
+      ],
+      [
+       101.3060796,
+       0.3064141
+      ],
+      [
+       101.3060796,
+       0.3030453
+      ],
+      [
+       101.3030756,
+       0.3030453
+      ],
+      [
+       101.3030756,
+       0.3064141
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S20",
+    "luas_ha": 12.3,
+    "keterangan_batas": "Utara dan timur dibatasi jalan setapak, selatan berbatasan semak; batas barat perkiraan"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.3035047,
+       0.3220458
+      ],
+      [
+       101.304363,
+       0.3227431
+      ],
+      [
+       101.3069916,
+       0.3228504
+      ],
+      [
+       101.3071525,
+       0.3220458
+      ],
+      [
+       101.3071525,
+       0.3199
+      ],
+      [
+       101.3045776,
+       0.3199
+      ],
+      [
+       101.3033974,
+       0.3204365
+      ],
+      [
+       101.3035047,
+       0.3220458
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S21",
+    "luas_ha": 5.42,
+    "keterangan_batas": "Blok tanaman muda yang kontras dengan sawit di sekitarnya"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.3171571,
+       0.4819658
+      ],
+      [
+       101.3196261,
+       0.4844347
+      ],
+      [
+       101.3193914,
+       0.4835429
+      ],
+      [
+       101.319551,
+       0.4825103
+      ],
+      [
+       101.3196731,
+       0.4813369
+      ],
+      [
+       101.3195322,
+       0.4806797
+      ],
+      [
+       101.3171571,
+       0.4819658
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S22",
+    "luas_ha": 5.45,
+    "keterangan_batas": "Blok sawit gelap; timur berbatasan tanaman muda, barat daya jalan setapak; batas utara perkiraan"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.3025391,
+       0.4947327
+      ],
+      [
+       101.3032901,
+       0.4951618
+      ],
+      [
+       101.3040411,
+       0.4950545
+      ],
+      [
+       101.3044703,
+       0.4955909
+      ],
+      [
+       101.3053286,
+       0.4956982
+      ],
+      [
+       101.3053286,
+       0.4945181
+      ],
+      [
+       101.3044703,
+       0.4938744
+      ],
+      [
+       101.3040411,
+       0.4930161
+      ],
+      [
+       101.3032901,
+       0.4932307
+      ],
+      [
+       101.3027537,
+       0.4938744
+      ],
+      [
+       101.3025391,
+       0.4947327
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S23",
+    "luas_ha": 11.5,
+    "keterangan_batas": "Utara dibatasi jalan setapak, timur bukaan lahan, selatan jalan; batas barat perkiraan"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.2723911,
+       0.5262098
+      ],
+      [
+       101.2738502,
+       0.5259953
+      ],
+      [
+       101.2751377,
+       0.5257807
+      ],
+      [
+       101.275245,
+       0.5235277
+      ],
+      [
+       101.275245,
+       0.5225085
+      ],
+      [
+       101.2740648,
+       0.5225622
+      ],
+      [
+       101.2723911,
+       0.5229913
+      ],
+      [
+       101.2723911,
+       0.5262098
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S24",
+    "luas_ha": 14.65,
+    "keterangan_batas": "Petak di antara tiga jalan kebun diagonal; titik survei di tepi jalan"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.3306701,
+       0.6832819
+      ],
+      [
+       101.3328159,
+       0.6814367
+      ],
+      [
+       101.3298118,
+       0.6783792
+      ],
+      [
+       101.3277733,
+       0.6803639
+      ],
+      [
+       101.3306701,
+       0.6832819
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S25",
+    "luas_ha": 6.33,
+    "keterangan_batas": "Barat dibatasi jalan desa, utara berbatasan kolam dan semak; batas timur dan selatan perkiraan"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.1786747,
+       0.773826
+      ],
+      [
+       101.179533,
+       0.7742551
+      ],
+      [
+       101.1808205,
+       0.7743624
+      ],
+      [
+       101.1809278,
+       0.7716804
+      ],
+      [
+       101.1793184,
+       0.7715731
+      ],
+      [
+       101.1791039,
+       0.7716804
+      ],
+      [
+       101.1789966,
+       0.7725386
+      ],
+      [
+       101.1788356,
+       0.7730536
+      ],
+      [
+       101.1786747,
+       0.773826
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S26",
+    "luas_ha": 7.37,
+    "keterangan_batas": "Timur dibatasi jalan setapak; batas lain perkiraan"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.0659146,
+       0.8669534
+      ],
+      [
+       101.0667729,
+       0.8656661
+      ],
+      [
+       101.0672021,
+       0.8645934
+      ],
+      [
+       101.0668802,
+       0.863306
+      ],
+      [
+       101.0650563,
+       0.863306
+      ],
+      [
+       101.0648417,
+       0.8653443
+      ],
+      [
+       101.0659146,
+       0.8669534
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S27",
+    "luas_ha": 10.73,
+    "keterangan_batas": "Barat dibatasi jalan kebun lurus, timur jalan setapak, selatan petak tanaman muda; batas utara perkiraan"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       100.7051361,
+       0.6362069
+      ],
+      [
+       100.7062411,
+       0.6360996
+      ],
+      [
+       100.7062948,
+       0.6349195
+      ],
+      [
+       100.7067239,
+       0.6340613
+      ],
+      [
+       100.7075286,
+       0.6327202
+      ],
+      [
+       100.7072067,
+       0.6322911
+      ],
+      [
+       100.7071531,
+       0.6310574
+      ],
+      [
+       100.7051361,
+       0.6310574
+      ],
+      [
+       100.7051361,
+       0.6362069
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S28",
+    "luas_ha": 11.78,
+    "keterangan_batas": "Barat dibatasi jalan setapak, timur dan selatan berbatasan permukiman; batas utara perkiraan"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       100.8357704,
+       0.6378376
+      ],
+      [
+       100.8379161,
+       0.6378376
+      ],
+      [
+       100.8380234,
+       0.6364429
+      ],
+      [
+       100.8383453,
+       0.6350483
+      ],
+      [
+       100.8381307,
+       0.6344046
+      ],
+      [
+       100.8372724,
+       0.6337609
+      ],
+      [
+       100.8359849,
+       0.6336536
+      ],
+      [
+       100.835824,
+       0.634941
+      ],
+      [
+       100.8357167,
+       0.6359065
+      ],
+      [
+       100.8353949,
+       0.6367648
+      ],
+      [
+       100.8357704,
+       0.6378376
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S29",
+    "luas_ha": 5.73,
+    "keterangan_batas": "Petak skema kebun: dibatasi jalan kebun di selatan dan batas baris tanam di utara"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       100.7172382,
+       0.7759823
+      ],
+      [
+       100.7199848,
+       0.7759823
+      ],
+      [
+       100.7199848,
+       0.7742873
+      ],
+      [
+       100.7172382,
+       0.7742873
+      ],
+      [
+       100.7172382,
+       0.7759823
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kode": "S30",
+    "luas_ha": 9.82,
+    "keterangan_batas": "Utara berbatasan tanaman lebih muda; batas lain perkiraan"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       100.6124711,
+       0.3234941
+      ],
+      [
+       100.615797,
+       0.323462
+      ],
+      [
+       100.615797,
+       0.3210802
+      ],
+      [
+       100.6124711,
+       0.3210802
+      ],
+      [
+       100.6124711,
+       0.3234941
+      ]
+     ]
+    ]
+   }
+  }
+ ],
+ "keterangan": "Batas blok kebun ditelusuri dari Esri World Imagery (Desember 2026). Bukan batas persil resmi."
+}

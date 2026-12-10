@@ -41,8 +41,9 @@ class PerbaruiCitraCommand extends Command
         }
 
         $akhir = $this->option('akhir') ?: now()->subMonth()->format('Y-m');
-        $masukan = storage_path('app/citra_masukan.json');
-        $keluaran = storage_path('app/citra_keluaran.json');
+        // nama berkas per proses, supaya beberapa pembaruan bisa berjalan bersamaan
+        $masukan = storage_path('app/citra_masukan_'.getmypid().'.json');
+        $keluaran = storage_path('app/citra_keluaran_'.getmypid().'.json');
         file_put_contents($masukan, json_encode($kebun->map(fn ($k) => [
             'kode' => $k->kode, 'lat' => (float) $k->lat, 'lng' => (float) $k->lng, 'geom' => json_decode($k->geojson, true),
         ])));
