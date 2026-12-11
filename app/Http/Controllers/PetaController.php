@@ -46,7 +46,10 @@ class PetaController extends Controller
             SELECT jenis, nama, sumber,
                    ST_AsGeoJSON(CASE WHEN jenis = 'kabupaten' AND nama = 'Kampar' THEN geom
                                      WHEN jenis = 'kabupaten' THEN ST_SimplifyPreserveTopology(geom, 0.0005)
-                                     WHEN jenis = 'sungai' THEN ST_SimplifyPreserveTopology(geom, 0.0003) ELSE geom END, 5) AS geojson
+                                     WHEN jenis = 'sungai' THEN ST_SimplifyPreserveTopology(geom, 0.0003) ELSE geom END, 5) AS geojson,
+                   -- titik label nama wilayah: titik tengah bila jatuh di dalam poligon, selain itu titik di permukaan poligon
+                   CASE WHEN jenis = 'kabupaten' THEN ST_AsGeoJSON(CASE WHEN ST_Contains(geom, ST_Centroid(geom))
+                        THEN ST_Centroid(geom) ELSE ST_PointOnSurface(geom) END, 5) END AS label
             FROM lapisan_referensi"))
             ->groupBy('jenis')
             ->map(fn ($baris) => [
@@ -54,7 +57,7 @@ class PetaController extends Controller
                 'features' => $baris->map(fn ($b) => [
                     'type' => 'Feature',
                     'geometry' => json_decode($b->geojson),
-                    'properties' => ['nama' => $b->nama, 'sumber' => $b->sumber],
+                    'properties' => ['nama' => $b->nama, 'sumber' => $b->sumber, 'label' => $b->label ? json_decode($b->label)->coordinates : null],
                 ])->values(),
             ]);
 

@@ -22,6 +22,7 @@ import {
     LayerGroup,
     LayersControl,
     MapContainer,
+    Marker,
     Popup,
     TileLayer,
     Tooltip,
@@ -47,6 +48,14 @@ const gayaBatas = (satelit: boolean, lapis: 'pendar' | 'garis') => (f?: Feature)
         ? { color: satelit ? '#fff7d6' : '#0b1f3a', weight: 2.5, opacity: 1, fillOpacity: 0 }
         : { color: satelit ? '#ffffff' : '#0b1f3a', weight: satelit ? 1.2 : 1, opacity: satelit ? 0.75 : 1, dashArray: '4 4', fillOpacity: 0 };
 };
+
+/** Label nama wilayah (teks saja, tanpa ikon): huruf kapital berjarak dengan halo gelap agar terbaca di atas citra. */
+const ikonLabel = (nama: string, kelas: string) =>
+    L.divIcon({
+        className: 'label-wilayah',
+        html: `<span class="${kelas}">${nama.replace(/[<>&"]/g, '')}</span>`,
+        iconSize: [0, 0],
+    });
 
 /** Warna kebun yang belum punya klaim tahap (belum dilaporkan koperasi). */
 const WARNA_BELUM = '#64748b';
@@ -86,7 +95,7 @@ interface PropSurvei {
 
 interface Props {
     kebun: FeatureCollection<Polygon, PropKebun>;
-    lapisan: Record<'kabupaten' | 'hutan' | 'sungai' | 'buffer_sungai', FeatureCollection>;
+    lapisan: Record<'kabupaten' | 'hutan' | 'sungai' | 'buffer_sungai', FeatureCollection> & { kecamatan?: FeatureCollection };
     pilih: number | null;
     survei: FeatureCollection<Point, PropSurvei>;
     pilihSurvei: number | null;
@@ -269,6 +278,44 @@ export default function Peta({ kebun, lapisan, pilih, survei, pilihSurvei, pilih
                                     />
                                 </LayerGroup>
                             </LayersControl.Overlay>
+                            <LayersControl.Overlay checked name="Nama kabupaten">
+                                <LayerGroup>
+                                    {lapisan.kabupaten.features.map((f) => {
+                                        const titik = f.properties?.label as [number, number] | null;
+                                        const nama = String(f.properties?.nama ?? '');
+                                        if (!titik) return null;
+                                        return (
+                                            <Marker
+                                                key={nama}
+                                                position={[titik[1], titik[0]]}
+                                                icon={ikonLabel(nama, nama === 'Kampar' ? 'label-kabupaten label-utama' : 'label-kabupaten')}
+                                                interactive={false}
+                                                keyboard={false}
+                                            />
+                                        );
+                                    })}
+                                </LayerGroup>
+                            </LayersControl.Overlay>
+                            {!!lapisan.kecamatan?.features.length && (
+                                <LayersControl.Overlay checked name="Nama kecamatan (saat diperbesar)">
+                                    <LayerGroup>
+                                        {/* label bertingkat sesuai skala: nama kecamatan baru muncul mulai zoom 11 agar peta tidak penuh tulisan */}
+                                        {zoom >= 11 &&
+                                            lapisan.kecamatan.features.map((f, i) => {
+                                                const [lng, lat] = (f.geometry as Point).coordinates;
+                                                return (
+                                                    <Marker
+                                                        key={i}
+                                                        position={[lat, lng]}
+                                                        icon={ikonLabel(String(f.properties?.nama ?? ''), 'label-kecamatan')}
+                                                        interactive={false}
+                                                        keyboard={false}
+                                                    />
+                                                );
+                                            })}
+                                    </LayerGroup>
+                                </LayersControl.Overlay>
+                            )}
                             <LayersControl.Overlay checked name="Kawasan hutan (contoh)">
                                 <GeoJSON
                                     data={lapisan.hutan}

@@ -34,6 +34,29 @@ class LapisanReferensiSeeder extends Seeder
             ['POLYGON(('.$wkt([...$hutan, $hutan[0]]).'))']);
 
         $this->sungai();
+        $this->kecamatan();
+    }
+
+    /**
+     * Titik nama kecamatan se-Riau dari OpenStreetMap (scripts/kecamatan_osm.py) untuk label daerah di peta.
+     * Hanya titik yang jatuh di dalam batas kabupaten/kota Riau yang dipakai. Aman dijalankan ulang.
+     */
+    public function kecamatan(): void
+    {
+        $berkas = database_path('data/kecamatan_riau_osm.geojson');
+        if (! file_exists($berkas)) {
+            return;
+        }
+        DB::delete("DELETE FROM lapisan_referensi WHERE jenis = 'kecamatan'");
+        foreach (json_decode(file_get_contents($berkas), true)['features'] as $f) {
+            DB::insert(
+                "INSERT INTO lapisan_referensi (jenis, nama, sumber, geom)
+                 SELECT 'kecamatan', ?, 'OpenStreetMap (ODbL)', p.geom
+                 FROM (SELECT ST_SetSRID(ST_GeomFromGeoJSON(?), 4326) AS geom) p
+                 WHERE EXISTS (SELECT 1 FROM lapisan_referensi k WHERE k.jenis = 'kabupaten' AND ST_Contains(k.geom, p.geom))",
+                [$f['properties']['nama'], json_encode($f['geometry'])]
+            );
+        }
     }
 
     /**
