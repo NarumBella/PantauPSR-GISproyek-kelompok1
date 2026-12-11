@@ -1,0 +1,3968 @@
+{
+ "type": "FeatureCollection",
+ "sumber": "OpenStreetMap (ODbL), Overpass API, admin_level 6 di sekitar Provinsi Riau",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Alor Gajah",
+    "osm_id": 4463193
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.106382,
+     2.384259
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Ang Mo Kio",
+    "osm_id": 19910152
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.83883,
+     1.376628
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bagan Sinembah",
+    "osm_id": 10356088
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.426992,
+     1.671567
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bagan Sinembah Raya",
+    "osm_id": 19103383
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.496555,
+     1.836856
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Balai Jaya",
+    "osm_id": 19319167
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.565429,
+     1.74971
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bandar Laksamana",
+    "osm_id": 19390303
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.721335,
+     1.507904
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bandar Petalangan",
+    "osm_id": 10359171
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.191323,
+     0.148631
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bandar Sei Kijang",
+    "osm_id": 10359141
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.717045,
+     0.423576
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bangkinang",
+    "osm_id": 19390620
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.011486,
+     0.431229
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bangkinang Kota",
+    "osm_id": 19390621
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.068866,
+     0.261138
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bangko",
+    "osm_id": 10356332
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.91423,
+     2.413039
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bangko Pusako",
+    "osm_id": 10356320
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.812715,
+     1.746717
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bangun Purba",
+    "osm_id": 7834503
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.175211,
+     0.913266
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bantan",
+    "osm_id": 10362143
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.420527,
+     1.58467
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Batang Asam",
+    "osm_id": 19386152
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.843794,
+     -1.049343
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Batang Cenaku",
+    "osm_id": 10357584
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.199224,
+     -0.770561
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Batang Gansal",
+    "osm_id": 10357588
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.500081,
+     -0.787913
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Batang Peranap",
+    "osm_id": 10357461
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.875332,
+     -0.714831
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Batang Tuaka",
+    "osm_id": 10360140
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.147817,
+     -0.291609
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bathin Solapan",
+    "osm_id": 19390302
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.202814,
+     1.317871
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Batipuah",
+    "osm_id": 17859569
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.46643,
+     -0.484175
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Batipuah Selatan",
+    "osm_id": 17859568
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.471666,
+     -0.588692
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Batu Hampar",
+    "osm_id": 10356089
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.98855,
+     1.949345
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Batu Pahat",
+    "osm_id": 12306081
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.014111,
+     1.91136
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Belakang Padang",
+    "osm_id": 19912774
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.779072,
+     1.058087
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Belat",
+    "osm_id": 19465677
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.495476,
+     0.805284
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Benai",
+    "osm_id": 10356608
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.67162,
+     -0.49476
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bengkalis",
+    "osm_id": 10362137
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.35538,
+     1.598705
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bera",
+    "osm_id": 10744366
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.539751,
+     3.13554
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Betara",
+    "osm_id": 19398445
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.376441,
+     -1.063143
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Binawidya",
+    "osm_id": 17889199
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.384132,
+     0.495118
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bishan",
+    "osm_id": 19910133
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.839487,
+     1.354995
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bonai Darussalam",
+    "osm_id": 7834396
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.817008,
+     1.176781
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Boon Lay",
+    "osm_id": 19910177
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.701127,
+     1.315367
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bram Itam",
+    "osm_id": 19398048
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.332381,
+     -0.981035
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bukit Batok",
+    "osm_id": 19910111
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.753446,
+     1.356061
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bukit Batu",
+    "osm_id": 10362093
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.985936,
+     1.3465
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bukit Kapur",
+    "osm_id": 10359435
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.414994,
+     1.531748
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bukit Merah",
+    "osm_id": 19910191
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.825634,
+     1.274573
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bukit Panjang",
+    "osm_id": 19910112
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.773393,
+     1.366332
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bukit Raya",
+    "osm_id": 18521663
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.463765,
+     0.467193
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bukit Timah",
+    "osm_id": 19910107
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.790901,
+     1.328229
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bulang",
+    "osm_id": 19912776
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.968955,
+     0.962332
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bunga Raya",
+    "osm_id": 11922296
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.04927,
+     0.983182
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Bunut",
+    "osm_id": 10359162
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.118602,
+     0.291936
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Buru",
+    "osm_id": 19465678
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.467038,
+     0.890818
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Central Water Catchment",
+    "osm_id": 19910136
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.804379,
+     1.376001
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Cerenti",
+    "osm_id": 10356619
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.862346,
+     -0.492983
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Choa Chu Kang",
+    "osm_id": 19910113
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.746954,
+     1.38727
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Clementi",
+    "osm_id": 19910125
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.761556,
+     1.316458
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Concong",
+    "osm_id": 10360792
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.616566,
+     -0.280192
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Dayun",
+    "osm_id": 11922386
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.099402,
+     0.652932
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Downtown Core",
+    "osm_id": 19910172
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.855227,
+     1.286542
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Dumai Barat",
+    "osm_id": 10359428
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.399441,
+     1.694441
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Dumai Kota",
+    "osm_id": 19560770
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.439131,
+     1.675312
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Dumai Selatan",
+    "osm_id": 19560769
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.392937,
+     1.639281
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Dumai Timur",
+    "osm_id": 10359429
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.455936,
+     1.64621
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Durai",
+    "osm_id": 19465680
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.665803,
+     0.556917
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Enok",
+    "osm_id": 10359946
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.125253,
+     -0.485534
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Gaung",
+    "osm_id": 10359835
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.063035,
+     -0.053339
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Gaung Anak Serka",
+    "osm_id": 10360231
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.153189,
+     -0.196672
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Geragai",
+    "osm_id": 19402076
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.675802,
+     -1.222606
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Gunung Sahilan",
+    "osm_id": 19390528
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.30985,
+     0.034825
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Gunung Toar",
+    "osm_id": 10356606
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.538874,
+     -0.604835
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Hulu Kuantan",
+    "osm_id": 10356560
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.333212,
+     -0.578101
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Hulu Langat",
+    "osm_id": 12438351
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.845346,
+     3.070948
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Inuman",
+    "osm_id": 10356617
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.800213,
+     -0.499716
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Jasin",
+    "osm_id": 4463195
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.453519,
+     2.293662
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Jelebu",
+    "osm_id": 10976229
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.133528,
+     3.060044
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Jempol",
+    "osm_id": 10976230
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.469247,
+     2.867895
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Johor Bahru",
+    "osm_id": 12306920
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.779428,
+     1.500609
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Jujuhan Ilir",
+    "osm_id": 19360632
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.894312,
+     -1.211825
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Jurong East",
+    "osm_id": 19910110
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.733548,
+     1.324945
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Jurong West",
+    "osm_id": 19910109
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.701547,
+     1.343968
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kabun",
+    "osm_id": 7834595
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.743133,
+     0.471705
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kallang",
+    "osm_id": 19910164
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.864921,
+     1.312306
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kampa",
+    "osm_id": 19390624
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.206149,
+     0.359801
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kampar",
+    "osm_id": 19390619
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.120946,
+     0.265887
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kampar Kiri",
+    "osm_id": 19390527
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.101355,
+     -0.025987
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kampar Kiri Hilir",
+    "osm_id": 19390448
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.451091,
+     0.090762
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kampar Kiri Hulu",
+    "osm_id": 19390526
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.956784,
+     -0.170498
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kampar Kiri Tengah",
+    "osm_id": 19390529
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.348392,
+     0.070954
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kampar Utara",
+    "osm_id": 19390618
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.082694,
+     0.406492
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kandis",
+    "osm_id": 11922206
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.195059,
+     1.022962
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kateman",
+    "osm_id": 10360564
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.706119,
+     0.241338
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kelayang",
+    "osm_id": 10357480
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.10011,
+     -0.440786
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kempas",
+    "osm_id": 10359795
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.83574,
+     -0.435833
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kemuning",
+    "osm_id": 10359489
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.722555,
+     -0.938015
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kepenuhan",
+    "osm_id": 7834418
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.620351,
+     1.136413
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kepenuhan Hulu",
+    "osm_id": 7834491
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.528517,
+     0.999821
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kerinci Kanan",
+    "osm_id": 11922405
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.793061,
+     0.487883
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Keritang",
+    "osm_id": 10359770
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.843623,
+     -0.709235
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kerumutan",
+    "osm_id": 10359212
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.356475,
+     0.010944
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Klang",
+    "osm_id": 12391135
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.394573,
+     3.038429
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kluang",
+    "osm_id": 12306916
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.374151,
+     2.051429
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kota Tinggi",
+    "osm_id": 12306921
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.92472,
+     1.691123
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Koto Gasib",
+    "osm_id": 11922396
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.807731,
+     0.748228
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Koto Kampar Hulu",
+    "osm_id": 19390411
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.547852,
+     0.381312
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kuala Betara",
+    "osm_id": 19398446
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.590367,
+     -0.856257
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kuala Cenaku",
+    "osm_id": 10357582
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.658735,
+     -0.190591
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kuala Indragiri",
+    "osm_id": 10360682
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.506561,
+     -0.315493
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kuala Jambi",
+    "osm_id": 19402077
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.788326,
+     -0.949753
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kuala Kampar",
+    "osm_id": 10359383
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.154083,
+     0.646518
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kuala Langat",
+    "osm_id": 10743362
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.48351,
+     2.811066
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kuala Pilah",
+    "osm_id": 10976220
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.22371,
+     2.723353
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kualuh Hilir",
+    "osm_id": 21391673
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.953345,
+     2.575474
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kuantan Hilir",
+    "osm_id": 10356616
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.783513,
+     -0.497202
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kuantan Mudik",
+    "osm_id": 10356605
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.637855,
+     -0.787301
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kuantan Tengah",
+    "osm_id": 10356607
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.611113,
+     -0.54867
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kubu",
+    "osm_id": 10356315
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.535907,
+     2.064313
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kubu Babussalam",
+    "osm_id": 19103382
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.74096,
+     2.41069
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kulai",
+    "osm_id": 12306919
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.55057,
+     1.664255
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kulim",
+    "osm_id": 8269824
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.536858,
+     0.474195
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kunto Darussalam",
+    "osm_id": 7834656
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.688729,
+     0.935654
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Kuok",
+    "osm_id": 19390623
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.931002,
+     0.326438
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Langgam",
+    "osm_id": 10359137
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.712879,
+     0.040515
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Lim Chu Kang",
+    "osm_id": 19910116
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.718321,
+     1.431151
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Lima Puluh",
+    "osm_id": 18721736
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.458054,
+     0.540702
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Limo Kaum",
+    "osm_id": 17859564
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.567702,
+     -0.471678
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Lintau Buo",
+    "osm_id": 17859557
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.773105,
+     -0.503302
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Lintau Buo Utara",
+    "osm_id": 17859558
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.751507,
+     -0.390426
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Lirik",
+    "osm_id": 10357491
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.270361,
+     -0.284988
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Logas Tanah Darat",
+    "osm_id": 10356524
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.604336,
+     -0.247223
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Lubuk Batu Jaya",
+    "osm_id": 10357490
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.112429,
+     -0.341484
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Lubuk Dalam",
+    "osm_id": 11922403
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.796965,
+     0.596847
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Mandah",
+    "osm_id": 10360833
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.385161,
+     0.062262
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Mandai",
+    "osm_id": 19910137
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.799059,
+     1.427095
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Mandau",
+    "osm_id": 10362059
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.227163,
+     1.253332
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Marbau",
+    "osm_id": 21391671
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.88942,
+     2.26273
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Marpoyan Damai",
+    "osm_id": 17859274
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.436899,
+     0.467149
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Medang Kampai",
+    "osm_id": 10359432
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.583552,
+     1.624655
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Melaka Tengah",
+    "osm_id": 4463194
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.243788,
+     2.192201
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Mempura",
+    "osm_id": 11922373
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.055232,
+     0.811995
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Mendahara",
+    "osm_id": 19398826
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.648317,
+     -0.932825
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Mendahara Ulu",
+    "osm_id": 19398825
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.490591,
+     -1.211418
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Merbau",
+    "osm_id": 10354144
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.352683,
+     1.068199
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Mersing",
+    "osm_id": 12306917
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.915609,
+     2.355911
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Minas",
+    "osm_id": 11922435
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.502879,
+     0.783493
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Moro",
+    "osm_id": 19465681
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.688142,
+     0.77636
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Muar",
+    "osm_id": 12306080
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.78388,
+     2.132332
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Muara Sabak Barat",
+    "osm_id": 19402073
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.815724,
+     -1.211771
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Muara Sabak Timur",
+    "osm_id": 19402074
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.978526,
+     -0.978101
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Museum",
+    "osm_id": 19910179
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.846832,
+     1.29591
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Newton",
+    "osm_id": 19910161
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.8377,
+     1.308482
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Novena",
+    "osm_id": 19910156
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.837854,
+     1.32612
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Orchard",
+    "osm_id": 19910160
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.832944,
+     1.304016
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Outram",
+    "osm_id": 19910166
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.842207,
+     1.281673
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Padang Gantiang",
+    "osm_id": 17859559
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.717141,
+     -0.528912
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Padang Panjang Barat",
+    "osm_id": 17857412
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.385313,
+     -0.467561
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Padang Panjang Timur",
+    "osm_id": 17857413
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.417746,
+     -0.471025
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pagaran Tapah Darussalam",
+    "osm_id": 7834539
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.606237,
+     0.766772
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pangean",
+    "osm_id": 10356611
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.685737,
+     -0.487507
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pangkalan Kerinci",
+    "osm_id": 10359146
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.837453,
+     0.381802
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pangkalan Kuras",
+    "osm_id": 10359154
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.873517,
+     0.032173
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pangkalan Lesung",
+    "osm_id": 10359161
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.131578,
+     -0.012182
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pariangan",
+    "osm_id": 17859563
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.502011,
+     -0.445815
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pasir Limau Kapas",
+    "osm_id": 10356308
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.628749,
+     2.600536
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pasir Penyu",
+    "osm_id": 10357537
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.268179,
+     -0.378359
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Payung Sekaki",
+    "osm_id": 17890495
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.39883,
+     0.528463
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pekaitan",
+    "osm_id": 10356327
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.796145,
+     2.009159
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pekan",
+    "osm_id": 10744375
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.123333,
+     3.303071
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pekanbaru Kota",
+    "osm_id": 18716281
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.44791,
+     0.52038
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pelalawan",
+    "osm_id": 10359163
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.111757,
+     0.438106
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pelangiran",
+    "osm_id": 10360538
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.343864,
+     0.219039
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pendalian IV Koto",
+    "osm_id": 7834616
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.487445,
+     0.497093
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pengabuan",
+    "osm_id": 19398050
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.238941,
+     -0.900182
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Peranap",
+    "osm_id": 10357460
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.985358,
+     -0.652227
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Perhentian Raja",
+    "osm_id": 19390534
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.394795,
+     0.332121
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pinggir",
+    "osm_id": 10362068
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.229558,
+     1.130832
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pioneer",
+    "osm_id": 19910176
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.673176,
+     1.308987
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pontian",
+    "osm_id": 12306918
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.38369,
+     1.516317
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Port Dickson",
+    "osm_id": 10976196
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.867213,
+     2.556366
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pujud",
+    "osm_id": 10355983
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.668345,
+     1.399763
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pulau Burung",
+    "osm_id": 10360420
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.429622,
+     0.446494
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pulau Merbau",
+    "osm_id": 10354162
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.545515,
+     1.084583
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pusako",
+    "osm_id": 11922371
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.158931,
+     0.912231
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Queenstown",
+    "osm_id": 19910126
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.783372,
+     1.286868
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Rakit Kulim",
+    "osm_id": 10357488
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.187772,
+     -0.601575
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Rambah",
+    "osm_id": 7834516
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.251925,
+     0.827528
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Rambah Hilir",
+    "osm_id": 7834500
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.360458,
+     0.96843
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Rambah Samo",
+    "osm_id": 7834522
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.427247,
+     0.824721
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Rambatan",
+    "osm_id": 17859567
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.568719,
+     -0.550739
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Rangsang",
+    "osm_id": 10354509
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.054092,
+     0.928972
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Rangsang Barat",
+    "osm_id": 10354468
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.69778,
+     1.098275
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Rangsang Pesisir",
+    "osm_id": 19390367
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.866159,
+     1.218696
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Rantau Kopar",
+    "osm_id": 10355986
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.043851,
+     1.405565
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Rembau",
+    "osm_id": 10976197
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.113279,
+     2.56448
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Rengat",
+    "osm_id": 10357579
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.51743,
+     -0.20627
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Rengat Barat",
+    "osm_id": 10357547
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.44255,
+     -0.331809
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Reteh",
+    "osm_id": 10360817
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.280871,
+     -0.701873
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Rimba Melintang",
+    "osm_id": 10356057
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.015957,
+     1.778901
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "River Valley",
+    "osm_id": 19910159
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.833275,
+     1.297813
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Rochor",
+    "osm_id": 19910180
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.853825,
+     1.305002
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Rokan IV Koto",
+    "osm_id": 7834624
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.366645,
+     0.578623
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Rompin",
+    "osm_id": 10744374
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.460257,
+     2.919965
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Rumbai",
+    "osm_id": 18493626
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.391103,
+     0.580678
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Rumbai Barat",
+    "osm_id": 18494688
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.39412,
+     0.634143
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Rumbai Timur",
+    "osm_id": 17872023
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.51975,
+     0.618484
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Rumbio Jaya",
+    "osm_id": 19390617
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.146056,
+     0.430405
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Rupat",
+    "osm_id": 10362147
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.730761,
+     1.93271
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Rupat Utara",
+    "osm_id": 10362128
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.451767,
+     2.278615
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Sabak Auh",
+    "osm_id": 11922264
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.107938,
+     1.120867
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Sail",
+    "osm_id": 18608405
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.459982,
+     0.513473
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Salimpaung",
+    "osm_id": 17859561
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.554638,
+     -0.361889
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Salo",
+    "osm_id": 19390622
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.002418,
+     0.312041
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Seberang Kota",
+    "osm_id": 19398049
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.454011,
+     -0.739695
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Seberida",
+    "osm_id": 10357585
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.465619,
+     -0.575936
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Segamat",
+    "osm_id": 12306079
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.992771,
+     2.499989
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Selat Gelam",
+    "osm_id": 19465676
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.413988,
+     0.928231
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Sembawang",
+    "osm_id": 19910135
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.819818,
+     1.453306
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Senapelan",
+    "osm_id": 18724764
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.437837,
+     0.536536
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Sentajo Raya",
+    "osm_id": 21300750
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.555474,
+     -0.404543
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Senyerang",
+    "osm_id": 19398052
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.052385,
+     -0.858123
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Sepang",
+    "osm_id": 10743315
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.682637,
+     2.802809
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Serai Serumpun",
+    "osm_id": 19381309
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.30437,
+     -1.239963
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Seremban",
+    "osm_id": 10976198
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.909765,
+     2.754806
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Siak",
+    "osm_id": 11922252
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.942745,
+     0.883442
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Siak Hulu",
+    "osm_id": 19390536
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.541182,
+     0.356715
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Siak Kecil",
+    "osm_id": 10362076
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.903151,
+     1.122712
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Simpang",
+    "osm_id": 19910139
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.852855,
+     1.443501
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Simpang Kanan",
+    "osm_id": 10356094
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.37671,
+     1.876132
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Sinaboi",
+    "osm_id": 10356326
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.073746,
+     2.410846
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Singapore River",
+    "osm_id": 19910169
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.840577,
+     1.290872
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Singingi",
+    "osm_id": 10356552
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.266755,
+     -0.449568
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Singingi Hilir",
+    "osm_id": 10356515
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.304217,
+     -0.196916
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Southern Islands",
+    "osm_id": 19910174
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.834635,
+     1.236228
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Sugie Besar",
+    "osm_id": 19465682
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.836078,
+     0.83155
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Sukajadi",
+    "osm_id": 18727801
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.438557,
+     0.51666
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Sumay",
+    "osm_id": 19381312
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.436627,
+     -1.191359
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Sungai Apit",
+    "osm_id": 11922321
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.503125,
+     0.930744
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Sungai Batang",
+    "osm_id": 10360822
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.243484,
+     -0.619541
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Sungai Lala",
+    "osm_id": 10357539
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.26492,
+     -0.41349
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Sungai Mandau",
+    "osm_id": 11922207
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.674557,
+     0.989891
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Sungai Sembilan",
+    "osm_id": 10359427
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.204669,
+     1.922863
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Sungai Tarab",
+    "osm_id": 17859562
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.539685,
+     -0.404596
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Sungayang",
+    "osm_id": 17859560
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.621381,
+     -0.386545
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Sungei Kadut",
+    "osm_id": 19910114
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.755636,
+     1.417584
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Talang Muandau",
+    "osm_id": 19390301
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.527747,
+     1.158413
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tambang",
+    "osm_id": 19390535
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.308115,
+     0.373519
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tambusai",
+    "osm_id": 7834452
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.268632,
+     1.10265
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tambusai Utara",
+    "osm_id": 7834410
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.32529,
+     1.286198
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tampin",
+    "osm_id": 10976221
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.419997,
+     2.549889
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tanah Merah",
+    "osm_id": 10360616
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.394682,
+     -0.470768
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tanah Putih",
+    "osm_id": 10356008
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.058211,
+     1.47369
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tanah Putih Tanjung Melawan",
+    "osm_id": 10356020
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.12486,
+     1.715176
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tandun",
+    "osm_id": 7834589
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.646697,
+     0.590719
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tangkak",
+    "osm_id": 12306078
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.64943,
+     2.264818
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tanglin",
+    "osm_id": 19910168
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.818812,
+     1.307613
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tanjuang Ameh",
+    "osm_id": 17859565
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.665151,
+     -0.481174
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tanjuang Baru",
+    "osm_id": 17859566
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.530915,
+     -0.321237
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tanjung Medan",
+    "osm_id": 19319166
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.432141,
+     1.44059
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tapung",
+    "osm_id": 19390410
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.069836,
+     0.599488
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tapung Hilir",
+    "osm_id": 7834735
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.154451,
+     0.782789
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tapung Hulu",
+    "osm_id": 7834727
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.788874,
+     0.806694
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tasik Putri Puyu",
+    "osm_id": 19390368
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.356275,
+     1.250361
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tebing Tinggi",
+    "osm_id": 19398051
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.120866,
+     -1.013068
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tebing Tinggi",
+    "osm_id": 10354282
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.738115,
+     0.987548
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tebing Tinggi Barat",
+    "osm_id": 10354225
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.543174,
+     0.882236
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tebing Tinggi Timur",
+    "osm_id": 10354296
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.818209,
+     0.824318
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Teluk Belengkong",
+    "osm_id": 10360516
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.335438,
+     0.310589
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Teluk Meranti",
+    "osm_id": 10359381
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.719852,
+     0.387955
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tembilahan",
+    "osm_id": 10360096
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.17727,
+     -0.349673
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tembilahan Hulu",
+    "osm_id": 10359972
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.081696,
+     -0.380385
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tempuling",
+    "osm_id": 10359802
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.923475,
+     -0.392615
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tenayan Raya",
+    "osm_id": 18636244
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.536293,
+     0.540064
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tengah",
+    "osm_id": 19910108
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.727366,
+     1.362469
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Toa Payoh",
+    "osm_id": 19910158
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.86243,
+     1.336451
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tuah Madani",
+    "osm_id": 17889200
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.381359,
+     0.460899
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tualang",
+    "osm_id": 11922423
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.624734,
+     0.654265
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tuas",
+    "osm_id": 19910175
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.636694,
+     1.281467
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tungkal Ilir",
+    "osm_id": 19398447
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.570275,
+     -0.79201
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Tungkal Ulu",
+    "osm_id": 19386153
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.128147,
+     -1.128942
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Ujung Batu",
+    "osm_id": 7834540
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.520524,
+     0.680567
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Ukui",
+    "osm_id": 10359155
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.986777,
+     -0.21736
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Ungar",
+    "osm_id": 19465679
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.527035,
+     0.651412
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "VII Koto",
+    "osm_id": 19381311
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.951913,
+     -1.053697
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "VII Koto Ilir",
+    "osm_id": 19381310
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.156414,
+     -1.055204
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Western Islands",
+    "osm_id": 19910173
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.727636,
+     1.227654
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Western Water Catchment",
+    "osm_id": 19910115
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.692571,
+     1.381531
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Woodlands",
+    "osm_id": 19910134
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.788341,
+     1.441752
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "X Koto",
+    "osm_id": 17859570
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.384532,
+     -0.474616
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "XIII Koto Kampar",
+    "osm_id": 19390443
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.834029,
+     0.235717
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Yishun",
+    "osm_id": 19910151
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.83658,
+     1.419264
+    ]
+   }
+  }
+ ]
+}

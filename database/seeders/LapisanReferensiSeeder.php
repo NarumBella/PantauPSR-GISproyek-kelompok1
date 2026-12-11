@@ -39,7 +39,8 @@ class LapisanReferensiSeeder extends Seeder
 
     /**
      * Titik nama kecamatan se-Riau dari OpenStreetMap (scripts/kecamatan_osm.py) untuk label daerah di peta.
-     * Hanya titik yang jatuh di dalam batas kabupaten/kota Riau yang dipakai. Aman dijalankan ulang.
+     * Hanya titik di dalam atau paling jauh 500 m dari batas kabupaten/kota Riau yang dipakai (titik tengah XIII Koto Kampar
+     * jatuh di genangan waduk yang dikeluarkan dari poligon Kampar). Aman dijalankan ulang.
      */
     public function kecamatan(): void
     {
@@ -53,7 +54,7 @@ class LapisanReferensiSeeder extends Seeder
                 "INSERT INTO lapisan_referensi (jenis, nama, sumber, geom)
                  SELECT 'kecamatan', ?, 'OpenStreetMap (ODbL)', p.geom
                  FROM (SELECT ST_SetSRID(ST_GeomFromGeoJSON(?), 4326) AS geom) p
-                 WHERE EXISTS (SELECT 1 FROM lapisan_referensi k WHERE k.jenis = 'kabupaten' AND ST_Contains(k.geom, p.geom))",
+                 WHERE EXISTS (SELECT 1 FROM lapisan_referensi k WHERE k.jenis = 'kabupaten' AND ST_DWithin(k.geom::geography, p.geom::geography, 500))",
                 [$f['properties']['nama'], json_encode($f['geometry'])]
             );
         }
