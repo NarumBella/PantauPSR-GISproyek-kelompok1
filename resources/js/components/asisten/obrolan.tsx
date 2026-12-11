@@ -149,12 +149,26 @@ export function useObrolan() {
         const riwayat = pesan.filter((p) => !p.galat).map(({ role, teks }) => ({ role, teks }));
         setPesan((p) => [...p, { role: 'user', teks: pertanyaan }]);
         setMenunggu(true);
-        try {
-            const r = await fetch(route('asisten.tanya'), {
+        const kirimSekali = () =>
+            fetch(route('asisten.tanya'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-XSRF-TOKEN': tokenXsrf() },
                 body: JSON.stringify({ pertanyaan, riwayat: riwayat.slice(-20) }),
             });
+        try {
+            let r = await kirimSekali();
+            // 419 = token CSRF sudah tidak cocok (halaman lama terbuka). Ambil token baru dari server lalu kirim ulang sekali.
+            if (r.status === 419) {
+                const segar = await fetch(route('asisten'), { headers: { Accept: 'text/html' } });
+                r = new URL(segar.url).pathname.startsWith('/login') ? r : await kirimSekali();
+            }
+            if (r.status === 419 || r.status === 401) {
+                setPesan((p) => [
+                    ...p,
+                    { role: 'assistant', teks: 'Sesi login sudah berakhir. Muat ulang halaman (F5) lalu masuk lagi.', galat: true },
+                ]);
+                return;
+            }
             const data = await r.json();
             setPesan((p) => [
                 ...p,
